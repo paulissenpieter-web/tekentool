@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tekentool</title>
-<meta name="app-version" content="267">
+<title>Flux</title>
+<!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="app-version" content="268">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -492,6 +494,7 @@ main:has(#tab-sch:not([hidden])) .tabs button,main:has(#tab-bed:not([hidden])) .
 #start[hidden]{display:none}
 #start .stw{max-width:980px;width:100%}
 #start h1{font-size:30px;margin-bottom:6px}
+#start .brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}#start .brand svg{width:64px;height:64px;flex:none}#start .brand b{font-size:34px;letter-spacing:.5px}
 #start .stc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
 .stk{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-size:14px;line-height:1.4}
 .stk b{font-size:17px;font-weight:600}.stk span{color:var(--mute)}
@@ -548,6 +551,7 @@ main:has(#tab-sch:not([hidden])) .stool,main:has(#tab-sit:not([hidden])) .stool,
 <body>
 <div id="start" role="dialog" aria-modal="true" aria-labelledby="st-t">
   <div class="stw">
+    <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#101418"/><g transform="translate(60 60) scale(.8) translate(-60 -68)"><path d="M60 70L106 92L60 114L14 92z" fill="#4b535d" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 54L106 76L60 98L14 76z" fill="#8a929c" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 38L106 60L60 82L14 60z" fill="#ffffff" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 22L106 44L60 66L14 44z" fill="#ffd34d" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(.46 .22 -.46 .22 60 22)"><path d="M25 0V100M0 25H100" stroke="#eab92b" stroke-width="2.4"/><path d="M50 0V100M0 50H100" stroke="#eab92b" stroke-width="2.4"/><path d="M75 0V100M0 75H100" stroke="#eab92b" stroke-width="2.4"/><path d="M25 78V55H75V25" fill="none" stroke="#101418" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="78" r="9" fill="#ffffff"/><circle cx="75" cy="25" r="9" fill="#38b6ff"/></g></g></svg><b>Flux</b></div>
     <h1 id="st-t">Wat wil je tekenen?</h1>
     <p class="mute">Kies het soort schema. Je symbolen en je basisbibliotheek zijn in elke keuze dezelfde.</p>
     <div class="stc">
@@ -2752,7 +2756,7 @@ $('s-gs').oninput=()=>{const g=gsS();$('s-pat').setAttribute('width',g);$('s-pat
 let PN=null;try{PN=localStorage.getItem('projnaam-v1')||null}catch(e){}
 function setPN(n,fromInput){
   PN=n||null;try{PN?localStorage.setItem('projnaam-v1',PN):localStorage.removeItem('projnaam-v1')}catch(e){}
-  document.title=(PN||'Nieuw document')+' – Tekentool';
+  document.title=(PN||'Nieuw document')+' – Flux';
   const i=$('s-pn');if(i&&!fromInput)i.value=PN||'';
 }
 $('s-pn').oninput=e=>setPN(e.target.value.trim(),true);
@@ -4618,7 +4622,7 @@ const inp=document.createElement('input');inp.type='file';inp.accept='.html,text
 b.onclick=()=>{inp.value='';inp.click()};
 inp.onchange=()=>{const fl=inp.files[0];if(!fl)return;const rd=new FileReader();
   rd.onload=async()=>{const t=String(rd.result);
-    if(!/<title>Tekentool<\/title>/.test(t)||t.length<100000){alert('Dit lijkt geen geldig Tekentool-bestand.');return}
+    if(!/<title>(Flux|Tekentool)<\/title>/.test(t)||t.length<100000){alert('Dit lijkt geen geldig Flux-bestand.');return}
     const nv=(/name="app-version" content="(\d+)"/.exec(t)||[])[1]||'?';
     if(!confirm('Bijwerken van versie '+cur+' naar versie '+nv+'? Het programma start daarna opnieuw op. Je projecten en symbolen blijven bewaard.'))return;
     try{await api.installUpdate(t)}catch(e){alert('Bijwerken is mislukt.')}};
