@@ -6,7 +6,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="284">
+<meta name="app-version" content="285">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -4456,7 +4456,7 @@ function simStart(){if(doc==='b'){esStart();return}if(doc==='e'||doc==='p'){duoS
   const nt=SIM.model.valves.filter(v=>(v.l==='rol'||v.l==='knik'||v.r==='rol'||v.r==='knik')&&!(v.s.trg&&v.s.trg.c)).length;msg('Simulatie actief: klik op een bediening (hand, drukknop…). Blauwe leidingen staan onder druk.'+(nt?' Let op: '+nt+' rol-/knikventiel(en) zonder cilinder; kies bij eigenschappen "Bediend door".':''));
   SIM.raf=requestAnimationFrame(simLoop)}
 (()=>{const r=document.getElementById('b-sp');if(r)r.oninput=()=>{SIM.speed=r.value/10;document.getElementById('b-spv').textContent=Math.round(r.value*10)+'%'}})();
-function simStop(){if(!SIM.on)return;DUO=null;ACT=null;XS.y=new Set();XS.pos={};SIM.on=false;SIM.el=false;SIM.ew=null;SIM.eon=null;SIM.est=null;cancelAnimationFrame(SIM.raf);cv.classList.remove('sim');$('b-sim').setAttribute('aria-pressed','false');render();symPal();msg('')}
+function simStop(){if(!SIM.on)return;DUO=null;{const pn=document.getElementById('es-panel');if(pn)pn.remove()}ACT=null;XS.y=new Set();XS.pos={};SIM.on=false;SIM.el=false;SIM.ew=null;SIM.eon=null;SIM.est=null;cancelAnimationFrame(SIM.raf);cv.classList.remove('sim');$('b-sim').setAttribute('aria-pressed','false');render();symPal();msg('')}
 function simDown(e){if(SIM.el){esDown(e);return}const h=e.target.closest&&e.target.closest('.by[data-id]');if(!h)return;const s=pg().syms.find(y=>y.id===+h.dataset.id),d=s&&DD(s);if(!d||!d.cmp||d.cmp.t!=='valve')return;
   const o=Object.assign({},CMPB.valve.def,s.opt||d.cmp.o),p=toP(e),a=-(s.rot||0)*Math.PI/180,lx=(p.x-s.x)*Math.cos(a)-(p.y-s.y)*Math.sin(a);
   const cand=['l','r'].filter(k=>MANK.includes(o[k])||o[k]==='rol'||o[k]==='knik');if(!cand.length)return;
@@ -4595,21 +4595,37 @@ function duoStart(){
     m.coils.forEach(e=>{SIM.rec[e.s.id]={T:e.s.vt!=null?e.s.vt:ST_VERTR,raw:false,t:0,off:0,had:false,imp:false,prev:false,dl:e.dl,isImp:!!e.imp}});
     for(let i=0;i<4;i++){esStep(0);XS.y=new Set(m.coils.filter(e=>isYSp(e.s)&&SIM.eon.has(e.s.id)).map(e=>e.s.id));const pb=BAGS.p;XS.pos=pb.pos;}});
   BAGS.e=takeBag();ACT=null;DUO={t0:0};putBag(BAGS[cur]);ACT=cur;
-  cv.classList.add('sim');$('b-sim').setAttribute('aria-pressed','true');render();symPal();
-  msg(cur==='p'?'Simulatie actief (elektrisch en pneumatisch samen): bedien in het elektrisch schema, kijk hier naar de ventielen en cilinders. Blauwe leidingen staan onder druk.':'Simulatie actief (elektrisch en pneumatisch samen): klik op schakelaars en drukknoppen. Oranje draden staan onder spanning. Wissel naar het pneumatisch schema om de cilinders te zien bewegen.');
+  cv.classList.add('sim');$('b-sim').setAttribute('aria-pressed','true');render();symPal();duoPanel();
+  msg(cur==='p'?'Simulatie actief (elektrisch en pneumatisch samen): bedien de schakelaars met het bedieningspaneel rechts en kijk naar de ventielen en cilinders. Blauwe leidingen staan onder druk.':'Simulatie actief (elektrisch en pneumatisch samen): klik op schakelaars en drukknoppen. Oranje draden staan onder spanning. Wissel naar het pneumatisch schema om de cilinders te zien bewegen.');
   SIM.raf=requestAnimationFrame(duoLoop)}
 function duoLoop(ts){if(!DUO)return;if($('tab-bed').hidden){simStop();return}
   const sp=SIM.speed,disp=doc,dt=Math.min(.1,(ts-(DUO.t0||ts))/1000);DUO.t0=ts;let ch=false;
   useBag('e');SIM.speed=sp;withDoc('e',()=>{if(esStep(dt)||SIM.dirty){SIM.dirty=false;ch=true}XS.y=new Set(SIM.em.coils.filter(e=>isYSp(e.s)&&SIM.eon.has(e.s.id)).map(e=>e.s.id))});
   useBag('p');SIM.speed=sp;withDoc('p',()=>{if(simStep(dt)||SIM.dirty){SIM.dirty=false;ch=true}});XS.pos=SIM.pos;
   useBag(disp);const raf=requestAnimationFrame(duoLoop);SIM.raf=raf;
-  if(ch)render()}
+  if(ch)render();duoPanel()}
 const yList=()=>peekDoc('e',()=>{const o=[];B.pages.forEach(g=>(g.syms||[]).forEach(s=>{if(isYSp(s))o.push({id:s.id,nm:s.rl?s.rl.l+s.rl.n:'Y'+(o.length+1)})}));return o.sort((a,b)=>a.nm.localeCompare(b.nm,'nl',{numeric:true}))});
 const cylList=()=>peekDoc('p',()=>B.pages.flatMap(g=>(g.syms||[]).filter(y=>{const d=DD(y);return d&&d.cmp&&(d.cmp.t==='cyl'||d.cmp.t==='rodl')}).map((y,i)=>({id:y.id,nm:y.label||('Cilinder '+(i+1))}))));
 function yUI(it,m){const sd=[['l','links'],['r','rechts']].filter(([k])=>ELK.includes(m[k]));if(!sd.length)return'';const ys=yList();
   return `<div class="cmp"><b>Elektrische bediening (simulatie)</b>${sd.map(([k,t])=>`<label>Spoel ${t} <select data-yc="${k}"><option value="">Geen spoel</option>${ys.map(y=>`<option value="${y.id}"${it['y'+k]===y.id?' selected':''}>${esc(y.nm)}</option>`).join('')}</select></label>`).join('')}${ys.length?'':'<p class="mute" style="font-size:12px;margin:4px 0 0">Teken eerst een ventielspoel in het elektrisch schema.</p>'}</div>`}
 function cyUI(it){if(doc!=='e')return'';const k=esKind(it);if(!k||(k.t!=='push'&&k.t!=='tog'))return'';const cy=cylList(),t=Object.assign({c:null,e:'u'},it.cy);
   return `<div class="cmp"><b>Eindschakelaar (simulatie)</b><label>Bediend door <select data-cy="c"><option value="">Geen cilinder</option>${cy.map(y=>`<option value="${y.id}"${t.c===y.id?' selected':''}>${esc(y.nm)}</option>`).join('')}</select></label><label>In eindstand <select data-cy="e"><option value="u"${t.e==='u'?' selected':''}>Uitgeschoven</option><option value="i"${t.e==='i'?' selected':''}>Ingeschoven</option></select></label></div>`}
+
+/* bedieningspaneel: schakelaars van het elektrisch schema bedienen terwijl het pneumatisch schema in beeld is */
+function duoPanel(){let el=document.getElementById('es-panel');
+  if(!DUO||doc!=='p'||!BAGS.e){if(el)el.remove();return}
+  const E=BAGS.e,ids=[];
+  const items=withDoc('e',()=>E.em.els.filter(x=>(x.t==='push'||x.t==='tog'||x.t==='prot')&&!(x.s.cy&&x.s.cy.c!=null)).map(x=>{const d=DD(x.s);return{id:x.s.id,t:x.t,nm:x.s.label||(x.s.rl?x.s.rl.l+x.s.rl.n:'')||(d?d.name:'schakelaar')}}));
+  const lamps=withDoc('e',()=>E.em.els.filter(x=>x.t==='load'&&isLamp(DD(x.s))).map(x=>({id:x.s.id,c:x.s.lc||LCOL[0][1],nm:x.s.label||'lamp'})));
+  const key=JSON.stringify([items,lamps]);
+  if(!el){el=document.createElement('div');el.id='es-panel';el.style.cssText='position:fixed;right:14px;top:178px;z-index:40;background:var(--bg,#fff);color:var(--fg,#222);border:1px solid #8886;border-radius:12px;padding:10px 12px;box-shadow:0 4px 18px #0003;font:13px system-ui,sans-serif;max-width:220px;max-height:60vh;overflow:auto';document.body.appendChild(el)}
+  if(el.dataset.k!==key){el.dataset.k=key;
+    el.innerHTML=`<div style="font-weight:700;margin-bottom:6px">Bedieningspaneel</div>${items.length?'':'<div style="opacity:.7">Geen schakelaars of drukknoppen in het elektrisch schema.</div>'}<div style="display:grid;gap:6px">${items.map(i=>`<button type="button" data-es="${i.id}" data-t="${i.t}" style="padding:8px 10px;border-radius:8px;border:1px solid #8888;background:#f1f3f5;color:#222;font:600 13px system-ui;cursor:pointer;text-align:left;touch-action:none">${i.t==='push'?'● ':'⇅ '}${esc(i.nm)}</button>`).join('')}</div>${lamps.length?`<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${lamps.map(l=>`<span data-esl="${l.id}" title="${esc(l.nm)}" style="width:20px;height:20px;border-radius:50%;border:2px solid ${l.c};background:transparent;display:inline-block"></span>`).join('')}</div>`:''}`;
+    el.querySelectorAll('button[data-es]').forEach(b=>{const id=+b.dataset.es;
+      if(b.dataset.t==='push'){const dn=ev=>{ev.preventDefault();BAGS.e.mom[id]=true;BAGS.e.dirty=true;b.dataset.h=performance.now();const up=()=>{window.removeEventListener('pointerup',up,true);window.removeEventListener('pointercancel',up,true);const w=Math.max(0,140-(performance.now()-(+b.dataset.h||0)));setTimeout(()=>{BAGS.e.mom[id]=false;BAGS.e.dirty=true},w)};window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',up,true)};b.addEventListener('pointerdown',dn)}
+      else b.addEventListener('click',()=>{BAGS.e.sw[id]=!BAGS.e.sw[id];BAGS.e.dirty=true})})}
+  el.querySelectorAll('button[data-es]').forEach(b=>{const id=+b.dataset.es,on=b.dataset.t==='push'?!!E.mom[id]:!!E.sw[id];b.style.background=on?'#e8590c':'#f1f3f5';b.style.color=on?'#fff':'#222'});
+  el.querySelectorAll('[data-esl]').forEach(s=>{const on=E.eon&&E.eon.has(+s.dataset.esl),l=lamps.find(q=>q.id===+s.dataset.esl);s.style.background=on?l.c:'transparent';s.style.boxShadow=on?`0 0 8px ${l.c}`:'none'})}
 
 function setMode(m){if(SIM.on)simStop();mode=m;armed=m==='place'?armed:null;wd=null;if(m!=='sel')sel.clear();render();symPal()}
 $('b-sim').onclick=()=>SIM.on?simStop():simStart();$('b-sel').onclick=()=>setMode('sel');$('b-wire').onclick=()=>setMode('wire');$('b-txt').onclick=()=>setMode('text');
@@ -4780,7 +4796,7 @@ window.__bedPrint={pages:(n)=>peekDoc(n||doc,()=>B.pages.map((g,i)=>({id:g.id,na
   svg:(i,n)=>peekDoc(n||doc,()=>{const g=B.pages[i];return`<svg class="bcvp" xmlns="${NS}" viewBox="0 0 ${PW} ${PH}"><rect class="obd" width="${PW}" height="${PH}"/>${pageInner(g,null,true)}</svg>`})};
 /* tonen */
 function showTab(n){setTimeout(wl,0);
-  useDoc(n);if(DUO&&(n==='p'||n==='e'))useBag(n);
+  useDoc(n);if(DUO&&(n==='p'||n==='e')){useBag(n);duoPanel()}
   ['tab-sym','tab-sch','tab-sit','tab-leg','tab-prn'].forEach(i=>$(i).hidden=true);$('tab-bed').hidden=false;
   ['t-sym','t-sch','t-sit','t-leg','t-prn','t-bed','t-el'].forEach(i=>$(i).removeAttribute('aria-current'));$(n==='e'?'t-el':'t-bed').setAttribute('aria-current','true');
   Object.keys(B.sl).forEach(k=>{if(lib.some(s=>(s.cat||'').trim()+'/'+s.name===k))snapSym(k)});resolve();
