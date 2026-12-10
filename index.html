@@ -6,7 +6,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="277">
+<meta name="app-version" content="278">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -4298,14 +4298,14 @@ function autoName(s){
   let n=+m[2];while(used.has(L+n))n++;
   s.vals[ix]=m[1]+n}
 function cutWire(s){
-  const ii=symPts(s);if(ii.length<2||ii.length%2)return false;
+  const ii=symPts(s);if(ii.length<2)return false;
   const mkPairs=()=>{const all=ii.map(i=>({...ptPos(s,i),i})),used=new Set(),pairs=[];
     for(const ax of ['x','y'])for(const p of all){if(used.has(p.i))continue;const o=all.filter(q=>!used.has(q.i)&&q!==p&&Math.abs(q[ax]-p[ax])<1);if(o.length===1&&!used.has(o[0].i)){const oo=all.filter(q=>!used.has(q.i)&&q!==o[0]&&Math.abs(q[ax]-o[0][ax])<1);if(oo.length===1){used.add(p.i);used.add(o[0].i);pairs.push([p,o[0]])}}}
     return pairs};
   let pairs=mkPairs();
   /* magnetisch: ligt het symbool op een wire maar net ernaast, schuif het dan erop */
-  {const g=pg(),tol=Math.max(5,B.raster*1.5);let best=null;
-    pairs.forEach(P=>{if(Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y)<2)return;
+  {const g=pg(),tol=Math.max(5,B.raster*1.5),own=g.wires.some(w=>w.pts.some(q=>q.r&&q.r.s===s.id));let best=null;
+    if(!own)pairs.forEach(P=>{if(Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y)<2)return;
       g.wires.forEach(w=>{if(w.pts.some(q=>q.r&&q.r.s===s.id))return;
         for(let j=0;j<w.pts.length-1;j++){const A=w.pts[j],Bp=w.pts[j+1],hz=Math.abs(A.y-Bp.y)<.6,vt=Math.abs(A.x-Bp.x)<.6;if(!hz&&!vt)continue;
           const ax=hz?'x':'y',ox=hz?'y':'x',lo=Math.min(A[ax],Bp[ax])-.6,hi=Math.max(A[ax],Bp[ax])+.6;
@@ -4654,7 +4654,7 @@ cv.addEventListener('pointermove',e=>{
 function up(e){if(SIM.on){simUp();pan=null;drag=null;return}
   if(pan){pan=null;return}
   if(drag&&drag.k==='seg'&&drag.u){const dk=drag;drag=null;resolve();drag=dk}
-  if(drag&&drag.k==='move'&&drag.u){const g=pg();let cut=false;g.syms.filter(y=>sel.has(y.id)).forEach(y=>{if(!g.wires.some(w=>w.pts.some(q=>q.r&&q.r.s===y.id))&&cutWire(y))cut=true});if(cut)resolve()}
+  if(drag&&drag.k==='move'&&drag.u){const g=pg();let cut=false;g.syms.filter(y=>sel.has(y.id)).forEach(y=>{if(cutWire(y))cut=true});if(cut)resolve()}
   if(drag&&(drag.k==='move'||drag.k==='seg')&&drag.u)save();
   if(drag&&drag.k==='rs')save();
   if(drag&&drag.k==='beh'){const x1=snapG(mouse.x),y1=snapG(mouse.y),w=Math.abs(x1-drag.x0),h=Math.abs(y1-drag.y0);
