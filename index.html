@@ -6,7 +6,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="268">
+<meta name="app-version" content="269">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -2004,6 +2004,22 @@ function autoKl(it){
 const klAutoOn=it=>it.kauto===true||(it.kauto==null&&!(it.kl&&it.kl.length));
 const effKl=it=>{if(typeOf(it.sym)!=='leiding')return it.kl||[];if(klAutoOn(it)){const a=autoKl(it);if(a)return a}return it.kl||[]};
 const kcOf=it=>{if((it.kl||[]).includes('eigen')){it.kc=(it.kc||[]).concat(it.klc||'#888888');it.kl=it.kl.filter(k=>k!=='eigen')}return it.kc||(it.kc=[])};
+const PLW=[['A','A – in de wand'],['B','B – op de wand'],['C','C – in de lucht'],['D','D – in de grond']];
+function plSvg(it){
+  if(typeOf(it.sym)!=='leiding'||!it.pl)return'';
+  const ls=(it.sym.shapes||[]).filter(q=>q.t==='line');if(!ls.length)return'';
+  const l=ls.reduce((a,b)=>Math.hypot(b.x2-b.x1,b.y2-b.y1)>Math.hypot(a.x2-a.x1,a.y2-a.y1)?b:a);
+  const x0=(l.x1+l.x2)/2,ya=Math.min(l.y1,l.y2),L=Math.abs(l.y2-l.y1),st='fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round"';
+  const sym=y=>{
+    if(it.pl=='A')return`<path d="M${x0-14} ${y-7}V${y+7}M${x0-14} ${y-7}H${x0-4}M${x0-14} ${y}H${x0-4}M${x0-14} ${y+7}H${x0-4}" ${st}/>`;
+    if(it.pl=='B')return`<path d="M${x0-4} ${y-7}V${y+7}M${x0-14} ${y-7}H${x0-4}M${x0-14} ${y}H${x0-4}M${x0-14} ${y+7}H${x0-4}" ${st}/>`;
+    if(it.pl=='D')return`<path d="M${x0-16} ${y-8}V${y+8}M${x0-11} ${y-6}V${y+6}M${x0-6} ${y-4}V${y+4}" ${st}/>`;
+    return`<circle cx="${x0}" cy="${y}" r="6" ${st}/>`};
+  const y1=ya+L*.22,y2=ya+L*.78;
+  let o=sym(y1);if(L>=70&&it.pl!='C')o+=sym(y2);
+  if(it.buis)o+=`<circle cx="${it.pl=='C'?x0-14:x0-9}" cy="${y1+(it.pl=='C'?14:21)}" r="6" ${st}/>`;
+  return`<g transform="translate(${it.x} ${it.y}) rotate(${it.rot}) translate(${-it.e.x} ${-it.e.y})" pointer-events="none">${o}</g>`;
+}
 function kleurSvg(it){
   const ks=effKl(it),kc=kcOf(it);if(!ks.length&&!kc.length)return'';
   const cols=KLR.filter(k=>ks.includes(k[0])).map(k=>k[1]).concat(kc);
@@ -2313,7 +2329,7 @@ function itemSvg(it,ghost){
   const body=`<g transform="translate(${it.x} ${it.y}) rotate(${it.rot}) translate(${-it.e.x} ${-it.e.y})">${shapes.map(s=>el(s,-1,0)).join('')}</g>`;
   const hit=ghost?'':`<polygon points="${c.map(q=>q.join(',')).join(' ')}" fill="#000" fill-opacity="0" pointer-events="all"/>`;
   const lab=it.label?`<text x="${(Math.min(...xs)+Math.max(...xs))/2}" y="${Math.max(...ys)+11}" font-size="9" text-anchor="middle">${esc(it.label)}</text>`:'';
-  return `<g data-id="${it.id}" class="${!ghost&&(it.id===selId||(selOwner===selId&&selSet.has(it.id)))?'sel':''}">${hit}${extra}${body}${lab}${dispSvg(it)}${kleurSvg(it)}</g>`;
+  return `<g data-id="${it.id}" class="${!ghost&&(it.id===selId||(selOwner===selId&&selSet.has(it.id)))?'sel':''}">${hit}${extra}${body}${lab}${dispSvg(it)}${plSvg(it)}${kleurSvg(it)}</g>`;
 }
 function childX(tg,it){
   const sibs=sch.links.filter(l=>l.a===tg.it.id&&l.ai===tg.i).map(l=>get(l.b)).filter(Boolean);
@@ -2471,9 +2487,10 @@ function props(){
     return `<span>${esc(r.k)}</span><input data-vi="${i}" value="${esc(cur)}" ${(m=>m&&m[1]===r.k&&autoL.get(it.id))(/^\{([^}]*)\}$/.exec((it.sym.disp||{}).letter||''))?`placeholder="${autoL.get(it.id)} (automatisch)"`:''} aria-label="${esc(r.k)}">`;
   }).join('');
   const kk=effKl(it),kauto=klAutoOn(it)&&!!autoKl(it),klHtml=typeOf(it.sym)=='leiding'?`<div class="ph">Kleuren van de geleiders</div><div class="klp"><button type="button" data-kla class="${kauto?'on':''}" aria-pressed="${kauto}" title="Kleuren automatisch bepalen uit het aantal geleiders en de beschermingsgeleider (ja/nee)">Auto</button><button type="button" data-klp="3G" title="bruin, blauw, geel/groen">3G</button><button type="button" data-klp="5G" title="bruin, blauw, geel/groen, zwart, grijs">5G</button><button type="button" data-klp="" title="Alle kleuren wissen">Wis</button></div><div class="klr">${KLR.map(([n,c])=>`<label class="klb" title="${esc(n)}"><input type="checkbox" data-kl="${esc(n)}" aria-label="${esc(n)}" ${kk.includes(n)?'checked':''}><span class="sw" style="background:${c||'linear-gradient(135deg,#f2d600 50%,#1f9d3a 50%)'}"></span></label>`).join('')}</div><div class="klr kce">${kcOf(it).map((c,k)=>`<span class="klb" title="Eigen kleur"><input type="color" data-kci="${k}" value="${esc(c)}" aria-label="Eigen kleur ${k+1}"><button type="button" class="kx" data-kcx="${k}" aria-label="Eigen kleur ${k+1} verwijderen">×</button></span>`).join('')}<button type="button" class="kadd" data-kca title="Eigen kleur toevoegen" aria-label="Eigen kleur toevoegen">+</button></div>`:'';
+  const plHtml=typeOf(it.sym)=='leiding'?`<div class="ph">Plaatsingswijze</div><div class="klp" style="flex-wrap:wrap;gap:8px;align-items:center"><select data-pl aria-label="Plaatsingswijze"><option value="">Geen</option>${PLW.map(([k,n])=>`<option value="${k}" ${it.pl==k?'selected':''}>${n}</option>`).join('')}</select><label class="klb"><input type="checkbox" data-buis ${it.buis?'checked':''}> In buis</label></div>`:'';
   const hasD=Object.values(it.sym.disp||{}).some(v=>String(v).trim());
   const infoHtml=rows?`<div class="ph">Gegevens</div><div class="itab">${rows}</div>${hasD?'':'<p class="mute" style="margin:10px 12px">Er is nog geen weergave ingesteld: open dit symbool in de symbolengenerator, vul "Weergave op het schema" in en klik op Opslaan in bibliotheek.</p>'}`:'';
-  $('s-props').innerHTML=`<div class="ph">${esc(it.sym.name)}</div>${it.n!=null?`<div class="itab"><span>Laag</span><span class="rv">${it.n}</span></div>`:''}${infoHtml||'<p class="mute" style="margin:10px 12px">Dit symbool heeft geen gegevens. Voeg ze toe in de symbolengenerator in het tekenvenster van dit symbool.</p>'}${klHtml}${dispTxt(it,'name')?`<div class="ph">Naam bovenaan de kring</div><div class="klp"><button type="button" data-hn class="${it.hn?'':'on'}" aria-pressed="${!it.hn}" title="Toon of verberg de naam bovenaan de kring (enkel voor deze kring)">${it.hn?'Naam tonen':'Naam verbergen'}</button></div>`:''}${typeOf(it.sym)=='automaat'?`<div class="ph">Naam</div><div class="klp"><button type="button" data-nrot title="Draait de naam van deze automaat 90° (nog eens klikken draait verder)">Naam −90° draaien</button></div>`:''}`;
+  $('s-props').innerHTML=`<div class="ph">${esc(it.sym.name)}</div>${it.n!=null?`<div class="itab"><span>Laag</span><span class="rv">${it.n}</span></div>`:''}${infoHtml||'<p class="mute" style="margin:10px 12px">Dit symbool heeft geen gegevens. Voeg ze toe in de symbolengenerator in het tekenvenster van dit symbool.</p>'}${klHtml}${plHtml}${dispTxt(it,'name')?`<div class="ph">Naam bovenaan de kring</div><div class="klp"><button type="button" data-hn class="${it.hn?'':'on'}" aria-pressed="${!it.hn}" title="Toon of verberg de naam bovenaan de kring (enkel voor deze kring)">${it.hn?'Naam tonen':'Naam verbergen'}</button></div>`:''}${typeOf(it.sym)=='automaat'?`<div class="ph">Naam</div><div class="klp"><button type="button" data-nrot title="Draait de naam van deze automaat 90° (nog eens klikken draait verder)">Naam −90° draaien</button></div>`:''}`;
 }
 function persist(){layout();const j=JSON.stringify(sch);try{localStorage.setItem(S,j)}catch(e){}$('s-js').value=j}
 
@@ -2795,6 +2812,8 @@ $('s-clr').onclick=e=>{
 $('s-props').addEventListener('input',e=>{
   const it=get(selId);if(!it)return;const t=e.target;
   if(t.dataset.kl!=null){it.kl=effKl(it).slice();it.kauto=false;const k=t.dataset.kl,i=it.kl.indexOf(k);if(t.checked&&i<0)it.kl.push(k);if(!t.checked&&i>=0)it.kl.splice(i,1);persist();draw();return}
+  if(t.dataset.pl!=null){pushU();it.pl=t.value;persist();draw();return}
+  if(t.dataset.buis!=null){pushU();it.buis=t.checked;persist();draw();return}
   if(t.dataset.kci!=null){kcOf(it)[+t.dataset.kci]=t.value;persist();draw();return}
   if(t.dataset.k=='label'){it.label=t.value;draw()}
   else if(t.dataset.pi!=null){it.sym.shapes[+t.dataset.pi][t.dataset.pk]=t.value}
