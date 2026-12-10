@@ -6,7 +6,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="272">
+<meta name="app-version" content="273">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -432,7 +432,9 @@ main:has(#tab-sch:not([hidden])) .tabs button,main:has(#tab-bed:not([hidden])) .
 #tab-bed .pcb .lt{font-size:22px;font-weight:700;line-height:1.25;color:inherit}
 #tab-bed .pls{max-height:none;min-height:0;overflow-y:auto}
 #tab-bed .pcs .none{padding:10px 6px;font-size:10px;color:var(--mute);text-align:center}
-#o-tools[hidden],#b-syms[hidden]{display:none}
+#o-tools[hidden],#b-syms[hidden],#b-tools[hidden]{display:none}
+#b-spw[hidden]{display:none!important}
+#bcv .by.son{filter:drop-shadow(0 0 5px #ffb703) drop-shadow(0 0 2px #ffb703)}#bcv .sdot{stroke:#444;stroke-width:1.2;pointer-events:none}
 #b-syms .osh{padding:8px 12px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
 #b-syms .osg{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));padding:4px}
 #b-syms .bsy{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;padding:6px 4px;border:0;border-radius:6px;background:transparent}
@@ -3883,7 +3885,7 @@ function tidy(P){let ch=true;while(ch&&P.length>2){ch=false;
   for(let j=1;j<P.length-1;j++){const a=P[j-1],b=P[j],c=P[j+1];
     if(!b.r&&((Math.abs(a.y-b.y)<.5&&Math.abs(b.y-c.y)<.5)||(Math.abs(a.x-b.x)<.5&&Math.abs(b.x-c.x)<.5))){P.splice(j,1);ch=true;break}}}}
 function loadDoc(n){let o=null;try{o=JSON.parse(localStorage.getItem(DK[n])||'null')}catch(e){}B=DEF();if(valid(o)){norm(o);try{B.pages.forEach(g=>(g.wires||[]).forEach(w=>tidy(w.pts)))}catch(e){}}if(n==='p'&&!B.pdef){B.pdef=1;if(B.pages.every(g=>!g.syms.length&&!g.wires.length)){B.sz=300;B.raster=15}}}
-function wl(){document.querySelectorAll('.wl').forEach(e=>e.textContent=doc==='p'?'Leiding':'Draad');const sb=document.getElementById('b-sim');if(sb)sb.hidden=doc!=='p';const sw=document.getElementById('b-spw');if(sw)sw.hidden=doc!=='p'}
+function wl(){document.querySelectorAll('.wl').forEach(e=>e.textContent=doc==='p'?'Leiding':'Draad');const sb=document.getElementById('b-sim');if(sb)sb.hidden=false;const sw=document.getElementById('b-spw');if(sw)sw.hidden=doc!=='p'}
 function useDoc(n){if(n===doc)return false;save();doc=n;setTimeout(wl,0);K=DK[n];loadDoc(n);try{undo.length=0}catch(e){}sel.clear();wd=null;armed=null;mode='sel';$('tab-bed').classList.toggle('kp',n==='p');return true}
 function peekDoc(n,fn){if(n===doc)return fn();const kB=B,kd=doc,kK=K;doc=n;K=DK[n];loadDoc(n);try{return fn()}finally{B=kB;doc=kd;K=kK}}
 let hovId=null,rmoved=false,sel=new Set(),mode='sel',armed=null,rotA=0,drag=null,wd=null,mouse={x:0,y:0},undo=[],spaceDown=false,pan=null,typing=false,vb={x:-20,y:-20,w:PW+40};
@@ -3892,7 +3894,7 @@ const msg=t=>{$('b-msg').textContent=t||'';clearTimeout(msg.t);if(t)msg.t=setTim
 const pushU=()=>{undo.push(JSON.stringify({pages:B.pages,sl:B.sl,cur:B.cur,nid:B.nid}));if(undo.length>100)undo.shift()};
 function doUndo(){if(!undo.length)return msg('Niets om ongedaan te maken.');const o=JSON.parse(undo.pop());B.pages=o.pages;B.sl=o.sl;B.cur=Math.min(o.cur,o.pages.length-1);B.nid=o.nid;sel.clear();wd=null;render();save()}
 /* geometrie */
-const SIM={on:false,pos:{},tog:{},mom:{},mem:{},val:{},wp:new Set(),speed:.5};
+const SIM={on:false,el:false,ew:null,eon:null,est:null,pos:{},tog:{},mom:{},mem:{},val:{},wp:new Set(),speed:.5};
 window.__SIM=SIM;
 const dcache=new Map();
 function DDo(d,opt){if(!d||!d.cmp||!CMPB[d.cmp.t])return d;const o=opt||d.cmp.o||CMPB[d.cmp.t].def,k=d.name+'|'+d.cmp.t+JSON.stringify(o);let q=dcache.get(k);if(!q){const b=CMPB[d.cmp.t].build(o);q=Object.assign({},d,{shapes:b.shapes,box:b.box},b.info?{info:b.info}:{});if(o.pos!=null)q.box=DDo(d,Object.assign({},o,{pos:undefined})).box;if(dcache.size>200)dcache.clear();dcache.set(k,q)}return q}
@@ -3926,11 +3928,12 @@ function pinLbl(s,p,t,i){const d=DD(s),h=d&&d.shapes[i];let horiz=false;
 function symSvg(s,on,ghost){
   const d=DD(s);if(!d)return'';const [cx,cy]=cen(d),k=kf(s),b=d.box,a=s.rot||0;
   const body=d.shapes.map(h=>h.t==='pt'?'':el(h,-1,0)).join('');
-  let o=`<g class="by${on?' on':''}${ghost?' gh':''}" ${ghost?'':`data-id="${s.id}"`} transform="translate(${s.x} ${s.y}) rotate(${a}) scale(${k}) translate(${-cx} ${-cy})">${body}${SIM.on&&!ghost&&d.cmp&&d.cmp.t==='valve'&&SIM.val[s.id]!=null?`<rect x="${40*SIM.val[s.id]}" y="0" width="40" height="40" fill="#1f6fe0" opacity=".16" pointer-events="none"/>`:''}${ghost?'':`<rect class="byh" x="${b[0]-8}" y="${b[1]-8}" width="${b[2]+16}" height="${b[3]+16}"/>`}${on?`<rect class="oyb" x="${b[0]-4}" y="${b[1]-4}" width="${b[2]+8}" height="${b[3]+8}"/>`:''}</g>`;
+  let o=`<g class="by${on?' on':''}${ghost?' gh':''}${SIM.on&&!ghost&&SIM.eon&&SIM.eon.has(s.id)?' son':''}" ${ghost?'':`data-id="${s.id}"`} transform="translate(${s.x} ${s.y}) rotate(${a}) scale(${k}) translate(${-cx} ${-cy})">${body}${SIM.on&&!ghost&&d.cmp&&d.cmp.t==='valve'&&SIM.val[s.id]!=null?`<rect x="${40*SIM.val[s.id]}" y="0" width="40" height="40" fill="#1f6fe0" opacity=".16" pointer-events="none"/>`:''}${ghost?'':`<rect class="byh" x="${b[0]-8}" y="${b[1]-8}" width="${b[2]+16}" height="${b[3]+16}"/>`}${on?`<rect class="oyb" x="${b[0]-4}" y="${b[1]-4}" width="${b[2]+8}" height="${b[3]+8}"/>`:''}</g>`;
   if(!ghost&&window.__dispG&&d.disp&&Object.keys(d.disp).length)o+=`<g transform="translate(${s.x} ${s.y}) scale(${k})">${window.__dispG(Object.assign({},d,{disp:Object.fromEntries(Object.entries(d.disp||{}).filter(([k,v])=>!/\{aansluiting \d+\}/.test(String(v))&&!((relKind(s)||swKind(s))&&k==='xnaam')).map(([k,v])=>[k,relKind(s)||swKind(s)?String(v).split('{naam}').join(''):v]))}),s.vals||(d.info||[]).map(r=>r.d||''),a,cx,cy)}</g>`;
   if(!ghost){let pn=0;d.shapes.forEach((h,i)=>{if(h.t!=='pt')return;pn++;const ix=(d.info||[]).findIndex(r=>r.k==='aansluiting '+pn);if((relKind(s)==='main'||relKind(s)==='aux')&&s.pn&&s.pn[pn-1]){const p=ptPos(s,i);o+=pinLbl(s,p,s.pn[pn-1],i);return}if(ix<0){if(relKind(s)==='coil'&&pn<=2){const p=ptPos(s,i);o+=pinLbl(s,p,"A"+pn,i)}return}const v=String(((s.vals||[])[ix]!=null?(s.vals||[])[ix]:(d.info[ix].d||''))).trim();if(!v)return;const p=ptPos(s,i);o+=pinLbl(s,p,v,i)})}
   if(!ghost&&(relKind(s)||swKind(s))){const ni=(d.info||[]).findIndex(r=>r.k==='naam'),nv=String(relKind(s)?(s.rn||''):(ni>=0&&s.vals&&s.vals[ni]!=null?s.vals[ni]:(ni>=0?d.info[ni].d||'':''))).trim();
     if(nv){const w3=((a%180?b[3]:b[2])/2)*k+10;o+=`<text x="${s.x-w3}" y="${s.y+7}" text-anchor="end" style="font:700 22px sans-serif;fill:#000">${esc(nv)}</text>`}}
+  if(SIM.on&&!ghost&&SIM.est&&SIM.est.has(s.id)){const q=a%180!==0,hw=(q?b[3]:b[2])/2*k,hh=(q?b[2]:b[3])/2*k;o+=`<circle class="sdot" cx="${s.x+hw+8}" cy="${s.y-hh+4}" r="6" fill="${SIM.est.get(s.id)?'#2fb344':'#fff'}"/>`}
   if(s.label&&!ghost){const w2=(a%180?b[3]:b[2])/2*k+6;o+=`<text class="bl" x="${s.x+w2}" y="${s.y}">${esc(s.label)}</text>`}
   return o;
 }
@@ -4060,7 +4063,7 @@ function relGroupN(it){if(it.rel==null)return 0;const k=relKind(it);let n=0;B.pa
 function relCoils(){const o=[];B.pages.forEach((pgx,pi)=>(pgx.syms||[]).forEach(s=>{if(relKind(s)==='coil'&&s.rl)o.push({id:s.id,nm:s.rl.l+s.rl.n,pi})}));return o.sort((a,b)=>a.nm.localeCompare(b.nm,'nl',{numeric:true}))}
 function pageInner(g,sl,forPrint){try{relSync()}catch(e){}
   const AC=autoCols(g),AS=doc==='p'?pneuStyles(g):new Map();
-  const w=g.wires.map(x=>`<g class="bw${!forPrint&&sl&&sl.has(x.id)?' on':''}" ${forPrint?'':`data-id="${x.id}"`}>${forPrint?'':`<path class="bwh" d="${wpath(x)}"/>`}<path class="bwl" d="${wpath(x)}"${(()=>{const c=(SIM.on&&SIM.wp.has(x.id)?'#1f6fe0':null)||cs(x.c)||(doc==='p'?'':AC.get(x.id)),st=x.st||(doc==='p'?(AS.get(x.id)||'d1'):''),ds=st==='d1'?'14 8':st==='d2'?'3 6':'';return (c||ds)?` style="${c?'stroke:'+c+';':''}${ds?'stroke-dasharray:'+ds+';':''}"`:''})()}/></g>`).join('');
+  const w=g.wires.map(x=>`<g class="bw${!forPrint&&sl&&sl.has(x.id)?' on':''}" ${forPrint?'':`data-id="${x.id}"`}>${forPrint?'':`<path class="bwh" d="${wpath(x)}"/>`}<path class="bwl" d="${wpath(x)}"${(()=>{const c=(SIM.on&&SIM.ew&&SIM.ew.get(x.id))||(SIM.on&&SIM.wp.has(x.id)?'#1f6fe0':null)||cs(x.c)||(doc==='p'?'':AC.get(x.id)),st=x.st||(doc==='p'?(AS.get(x.id)||'d1'):''),ds=st==='d1'?'14 8':st==='d2'?'3 6':'';return (c||ds)?` style="${c?'stroke:'+c+';':''}${ds?'stroke-dasharray:'+ds+';':''}"`:''})()}/></g>`).join('');
   const j=junctions(g).map(p=>`<circle class="bjn" cx="${p.x}" cy="${p.y}" r="3.6"${(cs(p.c)||AC.get(p.id))?` style="fill:${cs(p.c)||AC.get(p.id)}"`:''}/>`).join('');
   const t=g.texts.map(x=>`<text class="btx${!forPrint&&sl&&sl.has(x.id)?' on':''}" ${forPrint?'':`data-id="${x.id}"`} x="${x.x}" y="${x.y}" font-size="${x.z||18}">${esc(x.s)}</text>`).join('');
   const R=(g.pots||[]).map(p=>{const y=potY(p),on=!forPrint&&sl&&sl.has(p.id);return`<g class="bpot${on?' on':''}" ${forPrint?'':`data-id="${p.id}"`}>${forPrint?'':`<path class="bwh" d="M${RX0} ${y}H${RX1}"/>`}<path class="bpl" d="M${RX0} ${y}H${RX1}"${potCol(p)?` style="stroke:${potCol(p)}"`:''}/><text class="bpt2" x="${RX0}" y="${y-7}"${potCol(p)?` style="fill:${potCol(p)}"`:''}>${esc(potLabel(p))}</text></g>`}).join('');
@@ -4417,25 +4420,112 @@ function simLoop(ts){if(!SIM.on)return;if(SIM.page!==B.cur||doc!=='p'){simStop()
   const dt=Math.min(.1,(ts-(SIM.t0||ts))/1000);SIM.t0=ts;
   if(simStep(dt)||SIM.dirty){SIM.dirty=false;render()}
   SIM.raf=requestAnimationFrame(simLoop)}
-function simStart(){if(doc!=='p')return;mode='sel';wd=null;armed=null;sel.clear();
-  Object.assign(SIM,{on:true,pos:{},tog:{},mom:{},mem:{},val:{},wp:new Set(),sig:'',t0:0,page:B.cur,held:null,dirty:true});
+function simStart(){if(doc!=='p'){esStart();return}mode='sel';wd=null;armed=null;sel.clear();
+  Object.assign(SIM,{on:true,el:false,ew:null,eon:null,est:null,pos:{},tog:{},mom:{},mem:{},val:{},wp:new Set(),sig:'',t0:0,page:B.cur,held:null,dirty:true});
   SIM.model=simBuild(pg());for(let i=0;i<4;i++)simStep(0);
   cv.classList.add('sim');$('b-sim').setAttribute('aria-pressed','true');render();symPal();
   const nt=SIM.model.valves.filter(v=>(v.l==='rol'||v.l==='knik'||v.r==='rol'||v.r==='knik')&&!(v.s.trg&&v.s.trg.c)).length;msg('Simulatie actief: klik op een bediening (hand, drukknop…). Blauwe leidingen staan onder druk.'+(nt?' Let op: '+nt+' rol-/knikventiel(en) zonder cilinder; kies bij eigenschappen "Bediend door".':''));
   SIM.raf=requestAnimationFrame(simLoop)}
 (()=>{const r=document.getElementById('b-sp');if(r)r.oninput=()=>{SIM.speed=r.value/10;document.getElementById('b-spv').textContent=Math.round(r.value*10)+'%'}})();
-function simStop(){if(!SIM.on)return;SIM.on=false;cancelAnimationFrame(SIM.raf);cv.classList.remove('sim');$('b-sim').setAttribute('aria-pressed','false');render();symPal();msg('')}
-function simDown(e){const h=e.target.closest&&e.target.closest('.by[data-id]');if(!h)return;const s=pg().syms.find(y=>y.id===+h.dataset.id),d=s&&DD(s);if(!d||!d.cmp||d.cmp.t!=='valve')return;
+function simStop(){if(!SIM.on)return;SIM.on=false;SIM.el=false;SIM.ew=null;SIM.eon=null;SIM.est=null;cancelAnimationFrame(SIM.raf);cv.classList.remove('sim');$('b-sim').setAttribute('aria-pressed','false');render();symPal();msg('')}
+function simDown(e){if(SIM.el){esDown(e);return}const h=e.target.closest&&e.target.closest('.by[data-id]');if(!h)return;const s=pg().syms.find(y=>y.id===+h.dataset.id),d=s&&DD(s);if(!d||!d.cmp||d.cmp.t!=='valve')return;
   const o=Object.assign({},CMPB.valve.def,s.opt||d.cmp.o),p=toP(e),a=-(s.rot||0)*Math.PI/180,lx=(p.x-s.x)*Math.cos(a)-(p.y-s.y)*Math.sin(a);
   const cand=['l','r'].filter(k=>MANK.includes(o[k])||o[k]==='rol'||o[k]==='knik');if(!cand.length)return;
   const sd=cand.length===1?cand[0]:(lx<0?'l':'r'),k=o[sd],id=s.id;
   if(['handv','hendel'].includes(k))SIM.tog[id+sd]=!SIM.tog[id+sd];
   else{SIM.mom[id+sd]=true;SIM.held={id,sd,t:performance.now()};const r=()=>{window.removeEventListener('pointerup',r,true);window.removeEventListener('pointercancel',r,true);window.removeEventListener('blur',r);simUp()};window.addEventListener('pointerup',r,true);window.addEventListener('pointercancel',r,true);window.addEventListener('blur',r)}
   SIM.dirty=true}
-function simUp(){const h=SIM.held;if(!h)return;SIM.held=null;const rel=()=>{SIM.mom[h.id+h.sd]=false;SIM.dirty=true},w=Math.max(0,140-(performance.now()-(h.t||0)));if(w>0)setTimeout(rel,w);else rel()}
+function simUp(){if(SIM.el){esUp();return}const h=SIM.held;if(!h)return;SIM.held=null;const rel=()=>{SIM.mom[h.id+h.sd]=false;SIM.dirty=true},w=Math.max(0,140-(performance.now()-(h.t||0)));if(w>0)setTimeout(rel,w);else rel()}
 function trgUI(it,m){if(!(m.l==='rol'||m.l==='knik'||m.r==='rol'||m.r==='knik'))return'';
   const cy=pg().syms.filter(y=>{const d=DD(y);return d&&d.cmp&&(d.cmp.t==='cyl'||d.cmp.t==='rodl')}),t=Object.assign({c:null,e:'u'},it.trg);
   return `<div class="cmp"><b>Rolbediening (simulatie)</b><label>Bediend door <select data-trg="c"><option value="">Geen cilinder</option>${cy.map((y,i)=>`<option value="${y.id}"${t.c===y.id?' selected':''}>${esc(y.label||('Cilinder '+(i+1)))}</option>`).join('')}</select></label><label>In eindstand <select data-trg="e"><option value="u"${t.e==='u'?' selected':''}>Uitgeschoven</option><option value="i"${t.e==='i'?' selected':''}>Ingeschoven</option></select></label></div>`}
+
+
+/* ===== simulatie (elektrisch schema) ===== */
+const ST_VERTR=3,GLN=/^(N|PE|0V|M|GND|24V-|-24V)$/i,glk=n=>GLN.test(String(n).trim());
+function esKind(s){const d=DD(s);if(!d)return null;const n=(d.name||'').toLowerCase(),c=(d.cat||'').toLowerCase(),np=symPts(s).length,rk=relKind(s);
+  if(/veiligheidsrelais/.test(n))return null;
+  if(rk==='coil')return{t:'coil',dl:/vertraagd in/.test(n)?'in':/vertraagd uit/.test(n)?'uit':'',imp:/impuls/.test(n)};
+  if(rk==='main'||rk==='aux')return{t:'cont',nc:/verbreek/.test(n),chg:/wissel/.test(n)&&np>=3,dl:/vertraagd in/.test(n)?'in':/vertraagd uit/.test(n)?'uit':''};
+  if(/noodstop/.test(n))return{t:'tog',nc:true};
+  if(/drukknop|druktoets/.test(n))return{t:'push',nc:/\bnc\b|verbreek/.test(n)};
+  if(/automaat|smeltveiligheid|thermisch|differentieel|motorbeveiliging|aardingsonderbreker/.test(n))return{t:'prot'};
+  if(/schakelaar/.test(n))return{t:'tog',nc:false,chg3:np===3};
+  if(/verlichting|motoren|toestellen/.test(c)||/lamp|lichtpunt|spot|motor|zoemer|buzzer|spoel|toestel|verwarming|ventilator/.test(n))return{t:'load'};
+  return null}
+function esBuild(){
+  const par=new Map(),f=k=>{if(!par.has(k))par.set(k,k);let r=k;while(par.get(r)!==r)r=par.get(r);let c=k;while(par.get(c)!==r){const nx=par.get(c);par.set(c,r);c=nx}return r},u=(a,b)=>{a=f(a);b=f(b);if(a!==b)par.set(a,b)};
+  const pk=(sid,i)=>'p'+sid+':'+i,rails=new Set(),els=[],W=[];
+  const onSeg=(p,w)=>{for(let j=0;j<w.pts.length-1;j++){const a=w.pts[j],b=w.pts[j+1];if(Math.abs(a.y-b.y)<.6&&Math.abs(p.y-a.y)<.6&&p.x>=Math.min(a.x,b.x)-.6&&p.x<=Math.max(a.x,b.x)+.6)return true;if(Math.abs(a.x-b.x)<.6&&Math.abs(p.x-a.x)<.6&&p.y>=Math.min(a.y,b.y)-.6&&p.y<=Math.max(a.y,b.y)+.6)return true}return false};
+  B.pages.forEach((g,pi)=>{
+    const ws=g.wires||[],wk=i=>'w'+pi+':'+i;
+    for(let i=0;i<ws.length;i++)for(let j=i+1;j<ws.length;j++){const A=ws[i],C=ws[j];if([A.pts[0],A.pts[A.pts.length-1]].some(p=>onSeg(p,C))||[C.pts[0],C.pts[C.pts.length-1]].some(p=>onSeg(p,A)))u(wk(i),wk(j))}
+    ws.forEach((w,i)=>{W.push({id:w.id,k:wk(i)});[w.pts[0],w.pts[w.pts.length-1]].forEach(p=>{
+      if(p.r&&p.r.s!=null)u(wk(i),pk(p.r.s,p.r.i));
+      if(p.r&&p.r.pp!=null){const q=(g.pps||[]).find(y=>y.id===p.r.pp);if(q){if(q.v)u(wk(i),'v'+q.id);else{const nm=String(q.name||'').trim();if(nm){rails.add(nm);u(wk(i),'R:'+nm)}}}}
+      (g.pots||[]).forEach(r=>{if(Math.abs(p.y-potY(r))<.6&&p.x>=RX0-.6&&p.x<=RX1+.6){const nm=String(r.name||'').trim();if(nm){rails.add(nm);u(wk(i),'R:'+nm)}}})})});
+    (g.pots||[]).forEach(r=>{const nm=String(r.name||'').trim();if(nm){rails.add(nm);f('R:'+nm)}});
+    (g.pps||[]).forEach(q=>{if(!q.v){const nm=String(q.name||'').trim();if(nm){rails.add(nm);f('R:'+nm)}}});
+    pinJoins(g).forEach(c=>u(pk(c.a.s,c.a.i),pk(c.b.s,c.b.i)));
+    (g.syms||[]).forEach(s=>{const k=esKind(s);if(!k)return;const pts=symPts(s);if(pts.length<2)return;
+      const e=Object.assign({s,pins:pts.map(i=>pk(s.id,i))},k);
+      e.pairs=[];for(let i=0;i+1<e.pins.length;i+=2)e.pairs.push([e.pins[i],e.pins[i+1]]);
+      if(k.t==='cont'){e.coil=s.rel;
+        if(k.chg){const pn=s.pn||[],dg=i=>pn[i]?+String(pn[i]).slice(-1):0,r=[0,1,2];
+          const ic=pn.findIndex(x=>/1$/.test(x)),inc=pn.findIndex(x=>/2$/.test(x)),ino=pn.findIndex(x=>/4$/.test(x));
+          e.roles=(ic>=0&&inc>=0&&ino>=0)?[ic,inc,ino]:r}}
+      els.push(e)})});
+  return{f,els,coils:els.filter(e=>e.t==='coil'),rails:[...rails],W}}
+const esAct=(rec,mode)=>{if(rec.isImp)return rec.imp;if(mode==='in')return rec.raw&&rec.t>=ST_VERTR;if(mode==='uit')return rec.raw||(rec.had&&rec.off<ST_VERTR);return rec.raw};
+const esContAct=e=>{const rec=SIM.rec[e.coil];return rec?esAct(rec,e.dl||rec.dl):false};
+function esSolve(m){
+  const adj=new Map(),ad=(a,b)=>{if(a===b)return;if(!adj.has(a))adj.set(a,[]);if(!adj.has(b))adj.set(b,[]);adj.get(a).push(b);adj.get(b).push(a)};
+  m.els.forEach(e=>{const id=e.s.id;let pairs=null,cl=false;
+    if(e.t==='push'){const a=!!SIM.mom[id];cl=e.nc?!a:a;if(cl)pairs=e.pairs}
+    else if(e.t==='tog'){const a=!!SIM.sw[id];if(e.chg3){cl=a;pairs=[[e.pins[0],e.pins[a?2:1]]]}else{cl=e.nc?!a:a;if(cl)pairs=e.pairs}}
+    else if(e.t==='prot'){cl=!SIM.sw[id];if(cl)pairs=e.pairs}
+    else if(e.t==='cont'){const a=esContAct(e);if(e.chg){cl=a;pairs=[[e.pins[e.roles[0]],e.pins[a?e.roles[2]:e.roles[1]]]]}else{cl=e.nc?!a:a;if(cl)pairs=e.pairs}}
+    else return;
+    e.closed=cl;if(pairs)pairs.forEach(([x,y])=>ad(m.f(x),m.f(y)))});
+  const reach=new Map();
+  m.rails.forEach(nm=>{const st=m.f('R:'+nm),seen=new Set([st]),q=[st];while(q.length){const n=q.pop();if(!reach.has(n))reach.set(n,new Set());reach.get(n).add(nm);(adj.get(n)||[]).forEach(x=>{if(!seen.has(x)){seen.add(x);q.push(x)}})}});
+  const en=new Set();
+  m.els.forEach(e=>{if(e.t!=='coil'&&e.t!=='load')return;const rs=[...new Set(e.pins.map(m.f))];
+    for(let a=0;a<rs.length&&!en.has(e.s.id);a++)for(let b=a+1;b<rs.length;b++){const A=reach.get(rs[a]),Bn=reach.get(rs[b]);if(!A||!Bn)continue;
+      if([...A].some(x=>[...Bn].some(y=>x!==y&&!(glk(x)&&glk(y))))){en.add(e.s.id);break}}});
+  const shorts=new Set(),shN=new Set();
+  reach.forEach((set,root)=>{const arr=[...set];if(arr.length>1&&arr.some(x=>arr.some(y=>x!==y&&!(glk(x)&&glk(y))))){shorts.add(root);arr.forEach(x=>shN.add(x))}});
+  const ew=new Map();
+  m.W.forEach(w=>{const r=m.f(w.k),set=reach.get(r);if(!set)return;ew.set(w.id,shorts.has(r)?'#d00000':[...set].some(x=>!glk(x))?'#e8590c':'#2f6fd6')});
+  return{en,ew,shN}}
+function esStep(dt){
+  const m=SIM.em;let r;
+  for(let it=0;it<14;it++){r=esSolve(m);let ch=false;m.coils.forEach(e=>{const rec=SIM.rec[e.s.id],nv=r.en.has(e.s.id);if(rec.raw!==nv){rec.raw=nv;ch=true}});if(!ch)break}
+  m.coils.forEach(e=>{const rec=SIM.rec[e.s.id];
+    if(rec.raw){rec.t+=dt;rec.off=0;rec.had=true}else{rec.off+=dt;rec.t=0}
+    if(rec.raw&&!rec.prev&&rec.isImp){rec.imp=!rec.imp;SIM.dirty=true}rec.prev=rec.raw});
+  const est=new Map();m.els.forEach(e=>{if(e.t!=='coil'&&e.t!=='load')est.set(e.s.id,!!e.closed)});
+  const sig=JSON.stringify([[...r.en].sort(),[...est],[...r.ew],Object.values(SIM.rec).map(x=>x.imp)]),ch=sig!==SIM.sig;
+  SIM.sig=sig;SIM.eon=r.en;SIM.ew=r.ew;SIM.est=est;
+  const sh=[...r.shN].sort().join(' – ');if(sh!==SIM.short){SIM.short=sh;msg(sh?'Kortsluiting tussen '+sh+'!':'')}
+  return ch}
+function esLoop(ts){if(!SIM.on||!SIM.el)return;if(doc!==SIM.doc){simStop();return}
+  const dt=Math.min(.1,(ts-(SIM.t0||ts))/1000);SIM.t0=ts;
+  if(esStep(dt)||SIM.dirty){SIM.dirty=false;render()}
+  SIM.raf=requestAnimationFrame(esLoop)}
+function esStart(){mode='sel';wd=null;armed=null;sel.clear();
+  const m=esBuild();
+  Object.assign(SIM,{on:true,el:true,doc,em:m,pos:{},val:{},mem:{},tog:{},sw:{},mom:{},rec:{},wp:new Set(),ew:new Map(),eon:new Set(),est:new Map(),sig:'',t0:0,held:null,dirty:true,short:''});
+  m.coils.forEach(e=>{SIM.rec[e.s.id]={raw:false,t:0,off:0,had:false,imp:false,prev:false,dl:e.dl,isImp:!!e.imp}});
+  for(let i=0;i<4;i++)esStep(0);
+  cv.classList.add('sim');$('b-sim').setAttribute('aria-pressed','true');render();symPal();
+  if(!SIM.short)msg('Simulatie actief: klik op schakelaars en drukknoppen. Oranje draden staan onder spanning, een gloed betekent dat een lamp, motor of spoel werkt.'+(m.rails.length?'':' Let op: er is nog geen potentiaal (rail) getekend.'));
+  SIM.raf=requestAnimationFrame(esLoop)}
+function esDown(e){const h=e.target.closest&&e.target.closest('.by[data-id]');if(!h)return;const id=+h.dataset.id,el=SIM.em.els.find(x=>x.s.id===id);if(!el)return;
+  if(el.t==='push'){SIM.mom[id]=true;SIM.held={id,t:performance.now()};const r=()=>{window.removeEventListener('pointerup',r,true);window.removeEventListener('pointercancel',r,true);window.removeEventListener('blur',r);esUp()};window.addEventListener('pointerup',r,true);window.addEventListener('pointercancel',r,true);window.addEventListener('blur',r)}
+  else if(el.t==='tog'||el.t==='prot')SIM.sw[id]=!SIM.sw[id];
+  SIM.dirty=true}
+function esUp(){const h=SIM.held;if(!h)return;SIM.held=null;const rel=()=>{SIM.mom[h.id]=false;SIM.dirty=true},w=Math.max(0,140-(performance.now()-(h.t||0)));if(w>0)setTimeout(rel,w);else rel()}
 
 function setMode(m){if(SIM.on)simStop();mode=m;armed=m==='place'?armed:null;wd=null;if(m!=='sel')sel.clear();render();symPal()}
 $('b-sim').onclick=()=>SIM.on?simStop():simStart();$('b-sel').onclick=()=>setMode('sel');$('b-wire').onclick=()=>setMode('wire');$('b-txt').onclick=()=>setMode('text');
