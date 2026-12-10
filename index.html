@@ -6,7 +6,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="279">
+<meta name="app-version" content="280">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -3933,6 +3933,7 @@ function symSvg(s,on,ghost){
   if(!ghost){let pn=0;d.shapes.forEach((h,i)=>{if(h.t!=='pt')return;pn++;const ix=(d.info||[]).findIndex(r=>r.k==='aansluiting '+pn);if((relKind(s)==='main'||relKind(s)==='aux')&&s.pn&&s.pn[pn-1]){const p=ptPos(s,i);o+=pinLbl(s,p,s.pn[pn-1],i);return}if(ix<0){if(relKind(s)==='coil'&&pn<=2){const p=ptPos(s,i);o+=pinLbl(s,p,"A"+pn,i)}return}const v=String(((s.vals||[])[ix]!=null?(s.vals||[])[ix]:(d.info[ix].d||''))).trim();if(!v)return;const p=ptPos(s,i);o+=pinLbl(s,p,v,i)})}
   if(!ghost&&(relKind(s)||swKind(s))){const ni=(d.info||[]).findIndex(r=>r.k==='naam'),nv=String(relKind(s)?(s.rn||''):(ni>=0&&s.vals&&s.vals[ni]!=null?s.vals[ni]:(ni>=0?d.info[ni].d||'':''))).trim();
     if(nv){const w3=((a%180?b[3]:b[2])/2)*k+10;o+=`<text x="${s.x-w3}" y="${s.y+7}" text-anchor="end" style="font:700 22px sans-serif;fill:#000">${esc(nv)}</text>`}}
+  if(SIM.on&&SIM.el&&!ghost&&relKind(s)==='coil'){const c=esCount(s.id);if(c){const q=a%180!==0,hw=(q?b[3]:b[2])/2*k,hh=(q?b[2]:b[3])/2*k,run=c.md==='in'?c.r>0:(c.r>0&&c.r<c.T);o+=`<text x="${s.x+hw+10}" y="${s.y+hh+22}" style="font:700 20px sans-serif;fill:${run?'#d97706':(c.md==='in'?'#2fb344':'#666')}">${run?'\u23f1 ':''}${c.r.toFixed(1)} s / ${c.T} s</text>`}}
   if(SIM.on&&!ghost&&SIM.est&&SIM.est.has(s.id)){const q=a%180!==0,hw=(q?b[3]:b[2])/2*k,hh=(q?b[2]:b[3])/2*k;o+=`<circle class="sdot" cx="${s.x+hw+8}" cy="${s.y-hh+4}" r="6" fill="${SIM.est.get(s.id)?'#2fb344':'#fff'}"/>`}
   if(s.label&&!ghost){const w2=(a%180?b[3]:b[2])/2*k+6;o+=`<text class="bl" x="${s.x+w2}" y="${s.y}">${esc(s.label)}</text>`}
   return o;
@@ -4234,7 +4235,7 @@ function props(){
   const el0=$('b-props');if(!ids.length){el0.innerHTML='';return}
   if(ids.length>1){el0.innerHTML=`<div class="bp"><h2>${ids.length} items geselecteerd</h2>${ids.some(i=>colable(find(i)))?colHtml(''):''}<button id="bp-rot">Draai 90°</button> <button id="bp-del">Verwijderen</button></div>`;return}
   const it=find(ids[0]),g=pg();
-  if(g.syms.includes(it)){const d=DD(it);el0.innerHTML=`<div class="bp"><h2>${esc(d?d.name:'Symbool')}</h2><label>Label <input id="bp-lab" value="${esc(it.label||'')}" placeholder="bv. K1, S2, Q3" autocomplete="off"></label><label>Grootte % <input id="bp-sz" type="number" min="20" max="400" step="10" value="${it.sz||100}"></label>${cmpUI(it,d)}${(()=>{const rk=relKind(it);if(rk==='coil'&&it.rl)return `<label>Letter <select id="bp-rl"><option${it.rl.l==='K'?' selected':''}>K</option><option${it.rl.l==='Q'?' selected':''}>Q</option></select></label><label>Volgnummer <input id="bp-rn" type="number" min="1" step="1" value="${it.rl.n}"></label>`;
+  if(g.syms.includes(it)){const d=DD(it);el0.innerHTML=`<div class="bp"><h2>${esc(d?d.name:'Symbool')}</h2><label>Label <input id="bp-lab" value="${esc(it.label||'')}" placeholder="bv. K1, S2, Q3" autocomplete="off"></label><label>Grootte % <input id="bp-sz" type="number" min="20" max="400" step="10" value="${it.sz||100}"></label>${cmpUI(it,d)}${(()=>{const rk=relKind(it);if(rk==='coil'&&it.rl)return `<label>Letter <select id="bp-rl"><option${it.rl.l==='K'?' selected':''}>K</option><option${it.rl.l==='Q'?' selected':''}>Q</option></select></label><label>Volgnummer <input id="bp-rn" type="number" min="1" step="1" value="${it.rl.n}"></label>${/vertraagd/i.test(d?d.name:'')?`<label>Vertraging (s) <input id="bp-vt" type="number" min="0.1" max="3600" step="0.5" value="${it.vt!=null?it.vt:3}"></label>`:''}`;
  if(rk==='main'||rk==='aux'){const cs=relCoils(),multi=B.pages.length>1;return `<label>Hoort bij relais <select id="bp-rel"><option value="">— kies een relais —</option>${cs.map(c=>`<option value="${c.id}"${it.rel===c.id?' selected':''}>${esc(c.nm)}${multi?' (p. '+(c.pi+1)+')':''}</option>`).join('')}</select></label><label>Volgorde contact <select id="bp-cp"><option value="0">Automatisch</option>${Array.from({length:Math.max(relGroupN(it),it.cpos||0,2)},(_,i)=>i+1).map(n=>`<option value="${n}"${it.cpos===n?' selected':''}>Contact ${n}</option>`).join('')}</select></label>`}return''})()}${(d&&d.info||[]).map((r,i)=>{const rk=relKind(it),mpn=/^aansluiting (\d+)$/.exec(r.k);if(mpn&&+mpn[1]>d.shapes.filter(q=>q.t==='pt').length)return'';if((rk==='coil'&&(r.k==='naam'||r.k==='aansluiting 1'||r.k==='aansluiting 2'))||((rk==='main'||rk==='aux')&&(r.k==='naam'||/^aansluiting \d+$/.test(r.k))))return'';const v=it.vals&&it.vals[i]!=null?it.vals[i]:(r.d||'');return`<label>${esc(r.k)} ${r.t==='dd'||r.t==='jn'?`<select data-vi="${i}">${(r.t==='jn'?['Ja','Nee']:(r.o||[])).map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input data-vi="${i}" value="${esc(v)}" autocomplete="off">`}</label>`}).join('')}<button id="bp-rot">Draai 90°</button> <button id="bp-del">Verwijderen</button></div>`}
   else if((g.bhs||[]).includes(it)){el0.innerHTML=`<div class="bp"><h2>Behuizing</h2><label>Naam (mag leeg) <input id="bp-bn" value="${esc(it.name||'')}" placeholder="bv. Verdeelbord" autocomplete="off"></label><label>Breedte <input id="bp-bw" type="number" min="10" step="10" value="${Math.round(it.w)}"></label><label>Hoogte <input id="bp-bh" type="number" min="10" step="10" value="${Math.round(it.h)}"></label>${colHtml(it.c)}<button id="bp-del">Verwijderen</button></div>`}
   else if((g.pots||[]).includes(it)){el0.innerHTML=`<div class="bp"><h2>Potentiaal</h2><label>Naam ${potSel('bp-pn',it.name)}</label>${potAcDc(it)}<label>Plaats <select id="bp-ps"><option value="t"${it.side==='t'?' selected':''}>Bovenaan</option><option value="b"${it.side==='b'?' selected':''}>Onderaan</option></select></label><label>Afstand tot de rand <input id="bp-po" type="number" min="5" step="10" value="${it.off}"></label>${colHtml(it.c)}<button id="bp-del">Verwijderen</button></div>`}
@@ -4265,6 +4266,7 @@ $('b-props').addEventListener('input',e=>{
   else if(e.target.id==='bp-dc')it.dc=e.target.checked;
   else if(e.target.id==='bp-po')it.off=Math.max(5,Math.min(PH/2,+e.target.value||30));
   else if(e.target.id==='bp-ps')it.side=e.target.value;
+  else if(e.target.id==='bp-vt')it.vt=Math.max(.1,Math.min(3600,+e.target.value||3));
   else if(e.target.id==='bp-sz')it.sz=Math.max(20,Math.min(400,+e.target.value||100));
   else if(e.target.id==='bp-tx')it.s=e.target.value;
   else if(e.target.id==='bp-tz')it.z=Math.max(8,Math.min(80,+e.target.value||18));
@@ -4494,7 +4496,11 @@ function esBuild(){
         if(w.length)e.wind=w;else if(e.pins.length===2||/1fase/i.test(d.name||''))e.wind=[[0,1]]}
       els.push(e)})});
   return{f,els,coils:els.filter(e=>e.t==='coil'),rails:[...rails],W}}
-const esAct=(rec,mode)=>{if(rec.isImp)return rec.imp;if(mode==='in')return rec.raw&&rec.t>=ST_VERTR;if(mode==='uit')return rec.raw||(rec.had&&rec.off<ST_VERTR);return rec.raw};
+const esAct=(rec,mode)=>{if(rec.isImp)return rec.imp;if(mode==='in')return rec.raw&&rec.t>=rec.T;if(mode==='uit')return rec.raw||(rec.had&&rec.off<rec.T);return rec.raw};
+function esCount(id){const rec=SIM.rec&&SIM.rec[id];if(!rec||rec.isImp)return null;let md=rec.dl;if(!md&&SIM.em)for(const e of SIM.em.els)if(e.t==='cont'&&e.coil===id&&e.dl){md=e.dl;break}
+  if(md==='in')return rec.raw?{r:Math.max(0,rec.T-rec.t),T:rec.T,md}:null;
+  if(md==='uit')return(!rec.raw&&rec.had)?{r:Math.max(0,rec.T-rec.off),T:rec.T,md}:(rec.raw?{r:rec.T,T:rec.T,md}:null);
+  return null}
 const esContAct=e=>{const rec=SIM.rec[e.coil];return rec?esAct(rec,e.dl||rec.dl):false};
 function esSolve(m){
   const adj=new Map(),ad=(a,b)=>{if(a===b)return;if(!adj.has(a))adj.set(a,[]);if(!adj.has(b))adj.set(b,[]);adj.get(a).push(b);adj.get(b).push(a)};
@@ -4535,7 +4541,7 @@ function esStep(dt){
     if(rec.raw){rec.t+=dt;rec.off=0;rec.had=true}else{rec.off+=dt;rec.t=0}
     if(rec.raw&&!rec.prev&&rec.isImp){rec.imp=!rec.imp;SIM.dirty=true}rec.prev=rec.raw});
   const est=new Map();m.els.forEach(e=>{if(e.t!=='coil'&&e.t!=='load')est.set(e.s.id,!!e.closed)});
-  const sig=JSON.stringify([[...r.en].sort(),[...est],[...r.ew],Object.values(SIM.rec).map(x=>x.imp)]),ch=sig!==SIM.sig;
+  const sig=JSON.stringify([[...r.en].sort(),[...est],[...r.ew],Object.values(SIM.rec).map(x=>x.imp),m.coils.map(e=>{const c=esCount(e.s.id);return c?c.r.toFixed(1):''})]),ch=sig!==SIM.sig;
   SIM.sig=sig;SIM.eon=r.en;SIM.ew=r.ew;SIM.est=est;
   const sh=[...r.shN].sort().join(' – ');if(sh!==SIM.short){SIM.short=sh;msg(sh?'Kortsluiting tussen '+sh+'!':'')}
   return ch}
@@ -4546,7 +4552,7 @@ function esLoop(ts){if(!SIM.on||!SIM.el)return;if(doc!==SIM.doc){simStop();retur
 function esStart(){mode='sel';wd=null;armed=null;sel.clear();
   const m=esBuild();
   Object.assign(SIM,{on:true,el:true,doc,em:m,pos:{},val:{},mem:{},tog:{},sw:{},mom:{},rec:{},wp:new Set(),ew:new Map(),eon:new Set(),est:new Map(),sig:'',t0:0,held:null,dirty:true,short:''});
-  m.coils.forEach(e=>{SIM.rec[e.s.id]={raw:false,t:0,off:0,had:false,imp:false,prev:false,dl:e.dl,isImp:!!e.imp}});
+  m.coils.forEach(e=>{SIM.rec[e.s.id]={T:e.s.vt!=null?e.s.vt:ST_VERTR,raw:false,t:0,off:0,had:false,imp:false,prev:false,dl:e.dl,isImp:!!e.imp}});
   for(let i=0;i<4;i++)esStep(0);
   cv.classList.add('sim');$('b-sim').setAttribute('aria-pressed','true');render();symPal();
   if(!SIM.short)msg('Simulatie actief: klik op schakelaars en drukknoppen. Oranje draden staan onder spanning, een gloed betekent dat een lamp, motor of spoel werkt.'+(m.rails.length?'':' Let op: er is nog geen potentiaal (rail) getekend.'));
