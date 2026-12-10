@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tekentool</title>
-<meta name="app-version" content="264">
+<meta name="app-version" content="265">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -910,7 +910,7 @@ const $=id=>document.getElementById(id), K='symbolen-v1';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const HINT={sel:'Klik op een onderdeel om het te selecteren en sleep het om te verplaatsen.',line:'Klik en sleep om een lijn te trekken, of klik eerst het beginpunt en daarna het eindpunt. Esc annuleert.',circle:'Klik op het middelpunt en sleep voor de straal.',oval:'Sleep van hoek naar hoek om een ovaal te tekenen. Een geselecteerde cirkel kun je uitrekken aan de vierkantjes.',arc:'Sleep de middellijn van de halve cirkel. Kies bij de eigenschappen aan welke kant de boog komt.',rect:'Klik en sleep om een rechthoek te trekken.',tri:'Klik en sleep om een driehoek te trekken. De punt staat bovenaan; draai hem met de hoek bij de eigenschappen.',star:'Klik op het midden en sleep voor de grootte van de ster. Bij de eigenschappen kies je het aantal armen, of vink Sterretje uit voor een gewone ster.',text:'Klik waar de tekst moet komen.',pt:'Klik om een aansluitpunt te plaatsen. Het nummer telt automatisch op.'};
 const PM=()=>({huis:'e',bed:'b',pneu:'p'})[window.__prog||'huis']||'e';
-const PMODES=()=>({huis:['e','s','b','p'],bed:['e','s','b','p'],pneu:['p','b']})[window.__prog||'huis']||['e','s'];
+const PMODES=()=>({huis:['e','s','b','p'],bed:['e','s','b','p'],pneu:['e','s','b','p']})[window.__prog||'huis']||['e','s'];
 let ms=new Set(),msArr=null,mq2=null,mv2=null;
 const multi=()=>sel===null&&ms.size>1&&msArr===sh;
 const inSel=i=>i===sel||(multi()&&ms.has(i));
@@ -1000,7 +1000,7 @@ function labMark(){
 }
 function modeUI(){
   document.querySelectorAll('#l-btns button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.l>0&&+b.dataset.l===labTool)));
-  document.querySelectorAll('#modebar button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.m===mode));b.hidden=!PMODES().includes(b.dataset.m);if(b.dataset.m==='b')b.textContent=window.__prog==='pneu'?'Elektrisch schema':'Bedradingsschema'});
+  document.querySelectorAll('#modebar button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.m===mode));b.hidden=!PMODES().includes(b.dataset.m);if(b.dataset.m==='b')b.textContent='Bedradingsschema'});
   $('inf-mode').textContent='Je bewerkt nu de gegevens voor het '+({e:'eendraadsschema',s:'situatieschema',b:'bedradingsschema',p:'pneumatisch schema'})[mode]+(mode==='e'?'.':'. Ze beginnen als kopie van het eendraadsschema en zijn daarna los van elkaar.');
   $('hint').hidden=$('hint2').hidden=mode==='b';$('itip').hidden=mode!=='b';document.querySelectorAll('#altbox [data-cp]').forEach(b=>b.hidden=b.dataset.cp===mode);$('sit-hint').hidden=true;$('w-copy').hidden=true;
   $('wallbox').hidden=mode!=='s';$('w-on').checked=wOn;$('w-sides').hidden=!wOn;
