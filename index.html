@@ -6,7 +6,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="270">
+<meta name="app-version" content="271">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -708,6 +708,7 @@ main:has(#tab-sch:not([hidden])) .stool,main:has(#tab-sit:not([hidden])) .stool,
         </div>
       </div>
       <span class="sep"></span>
+      <button id="b-nw" title="Begin een nieuw leeg document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9 14h6"/></svg>Nieuw</button>
       <button id="b-sv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Opslaan</button>
       <button id="b-op"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Openen</button><input type="file" id="b-fi" accept=".json,application/json" hidden>
     </div>
@@ -4466,9 +4467,9 @@ cv.addEventListener('pointerdown',e=>{
     pushU();const q0=alignPos(armed,B.sz,rotA,p.x,p.y);{const mg=magOff([{key:armed,x:q0.x,y:q0.y,rot:rotA,sz:B.sz}],0,0);q0.x+=mg[0];q0.y+=mg[1]}const s={id:B.nid++,key:armed,x:q0.x,y:q0.y,rot:rotA,sz:B.sz,label:'',vals:(B.sl[armed].info||[]).map(r=>r.d||'')};pg().syms.push(s);autoName(s);cutWire(s);resolve();save();render();return}
   if(mode==='text'){pushU();const t={id:B.nid++,x:snapG(p.x),y:snapG(p.y),s:'Tekst',z:18};pg().texts.push(t);sel=new Set([t.id]);mode='sel';save();render();symPal();setTimeout(()=>{const i=$('bp-tx');if(i){i.focus();i.select()}},30);return}
   if(mode==='beh'){drag={k:'beh',x0:snapG(p.x),y0:snapG(p.y)};cv.setPointerCapture(e.pointerId);return}
-  if(mode==='pot'){pushU();const g=pg(),side=p.y<PH/2?'t':'b',n=g.pots.filter(r=>r.side===side).length,r={id:B.nid++,side,off:30+n*30,name:POTN[g.pots.length%POTN.length]};g.pots.push(r);reorderPots(g,side);resolve();sel=new Set([r.id]);mode='sel';save();render();symPal();setTimeout(()=>{const i=$('bp-pn');if(i)i.focus()},30);return}
+  if(mode==='pot'){pushU();const g=pg(),side=p.y<PH/2?'t':'b',n=g.pots.filter(r=>r.side===side).length,r={id:B.nid++,side,off:30+n*30,name:POTN[g.pots.length%POTN.length]};g.pots.push(r);reorderPots(g,side);resolve();sel=new Set([r.id]);save();render();symPal();return}
   if(mode==='vp'){pushU();const q={id:B.nid++,x:snapG(p.x),y:snapG(p.y),v:1};pg().pps.push(q);save();render();return}
-  if(mode==='pp'){pushU();const q={id:B.nid++,x:snapG(p.x),y:snapG(p.y),name:'L1',rot:0};pg().pps.push(q);sel=new Set([q.id]);mode='sel';save();render();symPal();setTimeout(()=>{const i=$('bp-ppn');if(i)i.focus()},30);return}
+  if(mode==='pp'){pushU();const q={id:B.nid++,x:snapG(p.x),y:snapG(p.y),name:'L1',rot:0};pg().pps.push(q);sel=new Set([q.id]);save();render();symPal();return}
   if(mode==='wire'){
     const q=snapPt(p);
     if(!wd){wd={pts:[q]};ov();return}
@@ -4576,6 +4577,14 @@ $('b-sv').onclick=async()=>{
   const data=JSON.stringify(pn?{programma:'pneumatica',versie:1,soorten:pl.soorten,symbolen:pl.symbolen,pneumatisch:peekDoc('p',()=>B),elektrisch:peekDoc('e',()=>B),afdruk:window.__prn?window.__prn.get():undefined}:{programma:'bedradingsschema',versie:1,soorten:pl.soorten,symbolen:pl.symbolen,bedrading:B,afdruk:window.__prn?window.__prn.get():undefined},null,1),fn=(pn?'pneumatica ':'bedradingsschema ')+stamp()+'.json';
   try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:fn,data});msg('Opgeslagen als '+fn+'.')}catch(e){msg(e&&e.code==='declined'?'Opslaan geannuleerd.':'Opslaan is niet gelukt.')}
 };
+$('b-nw').onclick=e=>{
+  const b=e.currentTarget;
+  if(b.dataset.sure){
+    clearTimeout(b.t);delete b.dataset.sure;b.lastChild.textContent='Nieuw';
+    try{if(window.__prog==='pneu'){localStorage.removeItem(DK.p);localStorage.removeItem(DK.e)}else localStorage.removeItem(DK[doc])}catch(x){}
+    loadDoc(doc);try{undo.length=0}catch(x){}sel.clear();wd=null;armed=null;mode='sel';save();
+    render();symPal();fit();ov();msg('Nieuw document.');return}
+  b.dataset.sure='1';b.lastChild.textContent='Zeker? Klik nogmaals';b.t=setTimeout(()=>{delete b.dataset.sure;b.lastChild.textContent='Nieuw'},4000)};
 $('b-op').onclick=()=>$('b-fi').click();
 $('b-fi').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -4660,14 +4669,16 @@ if(!skip){
   if(cur&&cur.length>20){ls('eendraad-vorig-v1',cur);ls('projnaam-vorig-v1',ls('projnaam-v1')||'')}
   const nw=document.getElementById('s-nw');
   if(nw){nw.click();nw.click();const m=document.getElementById('s-msg')||document.getElementById('msg');}
+  ['bedrading-v1','pneumatica-v1','pneumatica-el-v1'].forEach(k=>{const v=ls(k);if(v&&v.length>20)ls(k.replace('-v1','-vorig-v1'),v);ls(k,null)});
+  const bn=document.getElementById('b-nw');if(bn){bn.click();bn.click()}
 }
 const bk=ls('eendraad-vorig-v1');
 const b=document.createElement('button');b.id='t-vorig';b.type='button';b.textContent='Vorige sessie';b.style.cssText='font-size:13px;color:var(--mute)';
 b.title='Haal het schema terug waar je vorige keer mee bezig was';
 const tabs=document.querySelector('.tabs'),upd=document.getElementById('t-upd');
-if(bk&&tabs){tabs.insertBefore(b,upd||null)}
+if((bk||['bedrading','pneumatica','pneumatica-el'].some(k=>ls(k+'-vorig-v1')))&&tabs){tabs.insertBefore(b,upd||null)}
 b.onclick=()=>{if(!confirm('Het huidige schema vervangen door het schema van je vorige sessie?'))return;
-  ls('eendraad-v1',bk);const n=ls('projnaam-vorig-v1');if(n)ls('projnaam-v1',n);else ls('projnaam-v1',null);
+  if(bk)ls('eendraad-v1',bk);['bedrading','pneumatica','pneumatica-el'].forEach(k=>{const v=ls(k+'-vorig-v1');if(v)ls(k+'-v1',v)});const n=ls('projnaam-vorig-v1');if(n)ls('projnaam-v1',n);else ls('projnaam-v1',null);
   try{sessionStorage.setItem('geen-nieuw','1')}catch(e){}location.reload()};
 })();
 </script>
