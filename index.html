@@ -6,7 +6,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="287">
+<meta name="app-version" content="288">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -3967,12 +3967,21 @@ function reorderPots(g,side){
 }
 const railWires=g=>(g.pots||[]).map(p=>({pts:[{x:RX0,y:potY(p)},{x:RX1,y:potY(p)}]}));
 const refPartner=q=>{if(q.to==null)return null;for(let i=0;i<B.pages.length;i++){const r=(B.pages[i].pps||[]).find(y=>y.id===q.to&&y.rf);if(r)return{pi:i,q:r}}return null};
-const refLabel=q=>{const P=refPartner(q);return q.n!=null&&P?{a:'V'+q.n,b:'\u2192 blad '+(P.pi+1)}:{a:'V?',b:'niet gekoppeld'}};
+const refLabel=q=>{const P=refPartner(q);return q.n!=null&&P?{a:String(q.n),b:'\u2192 blad '+(P.pi+1)}:{a:'?',b:'niet gekoppeld'}};
 let RF={id:null,t:0};
-function goRef(q){const P=refPartner(q);if(!P)return;B.cur=P.pi;sel=new Set([P.q.id]);wd=null;render();save();msg('Verwijzing V'+q.n+': je bent nu op blad '+(P.pi+1)+'.')}
-function refSvg(q,on,fp,g){const a=((q.rot||0)%360+360)%360,L=refLabel(q),bad=L.a==='V?',vert=a===90||a===270;
-  const tx=vert?q.x+18:q.x+(a===0?22:-22),ty=vert?q.y+(a===90?28:-22):q.y-18,an=vert?'start':(a===0?'start':'end');
-  return `<g class="bpp bref${on?' on':''}" ${fp?'':`data-id="${q.id}"`}><g transform="translate(${q.x} ${q.y}) rotate(${a})">${fp?'':'<rect class="byh" x="-4" y="-16" width="56" height="32"/>'}<path class="bpl" d="M0 0H44M28 -12L44 0L28 12M14 -12L30 0L14 12" style="fill:none;stroke-linecap:round;stroke-linejoin:round${bad?';stroke-dasharray:none;opacity:.55':''}"/></g><text class="bpt2" x="${tx}" y="${ty}" text-anchor="${an}" style="font-weight:700;font-size:15px">${esc(L.a)}</text><text class="bpt2" x="${tx}" y="${ty+13}" text-anchor="${an}" style="font-size:11px;opacity:.8">${esc(L.b)}</text></g>`}
+function goRef(q){const P=refPartner(q);if(!P)return;B.cur=P.pi;sel=new Set([P.q.id]);wd=null;render();save();msg('Verwijzing '+q.n+': je bent nu op blad '+(P.pi+1)+'.')}
+const REFL=56;
+function refSync(g){(g.pps||[]).forEach(q=>{if(!q.rf||q.pot==null)return;const r=(g.pots||[]).find(y=>y.id===q.pot);if(!r){delete q.pot;return}q.y=potY(r);q.x=q.side==='r'?RX1-REFL:RX0+REFL;q.rot=((q.side==='r'?0:180)+(q.role==='to'?180:0))%360})}
+function refSvg(q,on,fp,g){const a=((q.rot||0)%360+360)%360,L=refLabel(q),bad=L.a==='?',to=q.role==='to';
+  const pr=q.pot!=null&&(g.pots||[]).find(y=>y.id===q.pot),col=pr&&potCol(pr)?potCol(pr):'';
+  const st=`fill:none;stroke-linecap:round;stroke-linejoin:round${col?';stroke:'+col:''}${bad?';opacity:.55':''}`;
+  const rd=a*Math.PI/180,ex=Math.round(Math.cos(rd))*(to?-1:1),ey=Math.round(Math.sin(rd))*(to?-1:1),hz=Math.abs(ex)>0;
+  let tx,ty,an,sx,sy;
+  if(!to){if(hz){tx=q.x+ex*24;ty=q.y-20;an='middle';sx=tx;sy=q.y+34}else{tx=q.x+18;ty=q.y+ey*24;an='start';sx=tx;sy=ty+14}}
+  else{if(hz){tx=q.x+(ex<0?14:-14);ty=q.y-14;an=ex<0?'start':'end'}else{tx=q.x+16;ty=q.y+(ey<0?16:-8);an='start'}sx=tx;sy=ty}
+  const glyph=to?`<path class="bpl" d="M-40 0H0M-52 -12L-38 0L-52 12M-38 -12L-24 0L-38 12" style="${st}"/><circle cx="0" cy="0" r="7" fill="#e03131" stroke="none"/>`:`<path class="bpl" d="M0 0H44M28 -12L44 0L28 12M14 -12L30 0L14 12" style="${st}"/>`;
+  const hit=to?'<rect class="byh" x="-60" y="-16" width="70" height="32"/>':'<rect class="byh" x="-4" y="-16" width="56" height="32"/>';
+  return `<g class="bpp bref${on?' on':''}" ${fp?'':`data-id="${q.id}"`}><g transform="translate(${q.x} ${q.y}) rotate(${a})">${fp?'':hit}${glyph}</g><text class="bpt2" x="${tx}" y="${ty}" text-anchor="${an}" style="font-weight:700;font-size:16px${col?';fill:'+col:''}">${esc(L.a)}</text>${to?'':`<text class="bpt2" x="${sx}" y="${sy}" text-anchor="${an}" style="font-size:11px;opacity:.8">${esc(L.b)}</text>`}</g>`}
 function ppSvg(q,on,fp,g){
   if(q.rf)return refSvg(q,on,fp,g);
   if(q.v)return `<g class="bpp bvp${on?' on':''}" ${fp?'':`data-id="${q.id}"`}>${fp?'':`<circle class="byh" cx="${q.x}" cy="${q.y}" r="13"/>`}<circle class="bvd" cx="${q.x}" cy="${q.y}" r="7"${cs(q.c)?` style="fill:${cs(q.c)}"`:''}/></g>`;
@@ -4079,12 +4088,12 @@ function relSync(){
 }
 function relGroupN(it){if(it.rel==null)return 0;const k=relKind(it);let n=0;B.pages.forEach(pgx=>(pgx.syms||[]).forEach(s=>{if(s.rel===it.rel&&relKind(s)===k)n++}));return n}
 function relCoils(){const o=[];B.pages.forEach((pgx,pi)=>(pgx.syms||[]).forEach(s=>{if(relKind(s)==='coil'&&s.rl&&!isYSp(s))o.push({id:s.id,nm:s.rl.l+s.rl.n,pi})}));return o.sort((a,b)=>a.nm.localeCompare(b.nm,'nl',{numeric:true}))}
-function pageInner(g,sl,forPrint){try{relSync()}catch(e){}
+function pageInner(g,sl,forPrint){try{relSync()}catch(e){}try{refSync(g)}catch(e){}
   const AC=autoCols(g),AS=doc==='p'?pneuStyles(g):new Map();
   const w=g.wires.map(x=>`<g class="bw${!forPrint&&sl&&sl.has(x.id)?' on':''}" ${forPrint?'':`data-id="${x.id}"`}>${forPrint?'':`<path class="bwh" d="${wpath(x)}"/>`}<path class="bwl" d="${wpath(x)}"${(()=>{const c=(SIM.on&&SIM.ew&&SIM.ew.get(x.id))||(SIM.on&&SIM.wp.has(x.id)?'#1f6fe0':null)||cs(x.c)||(doc==='p'?'':AC.get(x.id)),st=x.st||(doc==='p'?(AS.get(x.id)||'d1'):''),ds=st==='d1'?'14 8':st==='d2'?'3 6':'';return (c||ds)?` style="${c?'stroke:'+c+';':''}${ds?'stroke-dasharray:'+ds+';':''}"`:''})()}/></g>`).join('');
   const j=junctions(g).map(p=>`<circle class="bjn" cx="${p.x}" cy="${p.y}" r="3.6"${(cs(p.c)||AC.get(p.id))?` style="fill:${cs(p.c)||AC.get(p.id)}"`:''}/>`).join('');
   const t=g.texts.map(x=>`<text class="btx${!forPrint&&sl&&sl.has(x.id)?' on':''}" ${forPrint?'':`data-id="${x.id}"`} x="${x.x}" y="${x.y}" font-size="${x.z||18}">${esc(x.s)}</text>`).join('');
-  const R=(g.pots||[]).map(p=>{const y=potY(p),on=!forPrint&&sl&&sl.has(p.id);return`<g class="bpot${on?' on':''}" ${forPrint?'':`data-id="${p.id}"`}>${forPrint?'':`<path class="bwh" d="M${RX0} ${y}H${RX1}"/>`}<path class="bpl" d="M${RX0} ${y}H${RX1}"${potCol(p)?` style="stroke:${potCol(p)}"`:''}/><text class="bpt2" x="${RX0}" y="${y-7}"${potCol(p)?` style="fill:${potCol(p)}"`:''}>${esc(potLabel(p))}</text></g>`}).join('');
+  const R=(g.pots||[]).map(p=>{const y=potY(p),on=!forPrint&&sl&&sl.has(p.id);let ax=RX0,bx=RX1;(g.pps||[]).forEach(q=>{if(q.rf&&q.pot===p.id){if(q.side==='r')bx=Math.min(bx,q.x);else ax=Math.max(ax,q.x)}});return`<g class="bpot${on?' on':''}" ${forPrint?'':`data-id="${p.id}"`}>${forPrint?'':`<path class="bwh" d="M${ax} ${y}H${bx}"/>`}<path class="bpl" d="M${ax} ${y}H${bx}"${potCol(p)?` style="stroke:${potCol(p)}"`:''}/><text class="bpt2" x="${RX0}" y="${y-7}"${potCol(p)?` style="fill:${potCol(p)}"`:''}>${esc(potLabel(p))}</text></g>`}).join('');
   const PPs=(g.pps||[]).map(q=>ppSvg(q,!forPrint&&sl&&sl.has(q.id),forPrint,g)).join('');
   const BHs=(g.bhs||[]).map(b=>bhSvg(b,!forPrint&&sl&&sl.has(b.id),forPrint)).join('');
   const pj='';
@@ -4257,7 +4266,7 @@ function props(){
   else if((g.bhs||[]).includes(it)){el0.innerHTML=`<div class="bp"><h2>Behuizing</h2><label>Naam (mag leeg) <input id="bp-bn" value="${esc(it.name||'')}" placeholder="bv. Verdeelbord" autocomplete="off"></label><label>Breedte <input id="bp-bw" type="number" min="10" step="10" value="${Math.round(it.w)}"></label><label>Hoogte <input id="bp-bh" type="number" min="10" step="10" value="${Math.round(it.h)}"></label>${colHtml(it.c)}<button id="bp-del">Verwijderen</button></div>`}
   else if((g.pots||[]).includes(it)){el0.innerHTML=`<div class="bp"><h2>Potentiaal</h2><label>Naam ${potSel('bp-pn',it.name)}</label>${potAcDc(it)}<label>Plaats <select id="bp-ps"><option value="t"${it.side==='t'?' selected':''}>Bovenaan</option><option value="b"${it.side==='b'?' selected':''}>Onderaan</option></select></label><label>Afstand tot de rand <input id="bp-po" type="number" min="5" step="10" value="${it.off}"></label>${colHtml(it.c)}<button id="bp-del">Verwijderen</button></div>`}
   else if((g.pps||[]).includes(it)&&it.rf){const L=refLabel(it),P=refPartner(it),others=B.pages.map((pgx,i)=>({pgx,i})).filter(o=>o.i!==B.cur),free=[];others.forEach(o=>(o.pgx.pps||[]).forEach(r=>{if(r.rf&&refPartner(r)==null&&r.id!==it.id)free.push({id:r.id,t:'Blad '+(o.i+1)+' \u2013 bestaand vrij punt'})}));
-    el0.innerHTML=`<div class="bp"><h2>Verwijzing ${P?esc(L.a):''}</h2><p class="mute" style="font-size:13px;margin:0 0 8px">${P?'Verwijst naar een punt op blad '+(P.pi+1)+'. Dubbelklik op de pijl om erheen te gaan. In de simulatie zijn beide punten elektrisch verbonden.':'Nog niet gekoppeld.'}</p>${P?`<button id="bp-rfgo">Ga naar blad ${P.pi+1}</button> <button id="bp-rfun">Ontkoppelen</button>`:(others.length?`<label>Koppelen aan <select id="bp-rf"><option value="">\u2014 kies \u2014</option>${free.map(f=>`<option value="r:${f.id}">${esc(f.t)}</option>`).join('')}${others.map(o=>`<option value="n:${o.i}">Nieuw punt op blad ${o.i+1}</option>`).join('')}</select></label>`:'<p class="mute" style="font-size:13px">Voeg eerst een tweede blad toe (knop Toevoegen) om een verwijzing te maken.</p>')}<div style="margin-top:8px"><button id="bp-rot">Draai 90\u00b0</button> <button id="bp-del">Verwijderen</button></div></div>`}
+    el0.innerHTML=`<div class="bp"><h2>Verwijzing ${P?esc(L.a):''}</h2><p class="mute" style="font-size:13px;margin:0 0 8px">${P?'Verwijst naar een punt op blad '+(P.pi+1)+'. Dubbelklik op de pijl om erheen te gaan. In de simulatie zijn beide punten elektrisch verbonden.':'Nog niet gekoppeld.'}</p><label>Weergave <select id="bp-rfrole"><option value="from"${it.role==='to'?'':' selected'}>Verwijzing (pijl weg van de draad)</option><option value="to"${it.role==='to'?' selected':''}>Doelpunt (pijl naar het punt)</option></select></label>${P?`<button id="bp-rfgo">Ga naar blad ${P.pi+1}</button> <button id="bp-rfun">Ontkoppelen</button>`:(others.length?`<label>Koppelen aan <select id="bp-rf"><option value="">\u2014 kies \u2014</option>${free.map(f=>`<option value="r:${f.id}">${esc(f.t)}</option>`).join('')}${others.map(o=>`<option value="n:${o.i}">Nieuw punt op blad ${o.i+1}</option>`).join('')}</select></label>`:'<p class="mute" style="font-size:13px">Voeg eerst een tweede blad toe (knop Toevoegen) om een verwijzing te maken.</p>')}<div style="margin-top:8px"><button id="bp-rot">Draai 90\u00b0</button> <button id="bp-del">Verwijderen</button></div></div>`}
   else if((g.pps||[]).includes(it)&&it.v){el0.innerHTML=`<div class="bp"><h2>Verbindingspunt</h2>${colHtml(it.c)}<button id="bp-del">Verwijderen</button></div>`}
   else if((g.pps||[]).includes(it)){el0.innerHTML=`<div class="bp"><h2>Potentiaalpunt</h2><label>Naam ${potSel('bp-ppn',it.name)}</label>${potAcDc(it)}${colHtml(it.c)}<button id="bp-rot">Draai 90°</button> <button id="bp-del">Verwijderen</button></div>`}
   else if(g.wires.includes(it)){el0.innerHTML=`<div class="bp"><h2>${doc==='p'?'Leiding':'Draad'}</h2><p class="mute" style="font-size:13px;margin:0 0 8px">${it.pts.length} punten</p>${doc==='p'?`<label>Soort leiding <select id="bp-st">${[['','Automatisch (volgens aansluiting)'],['d1','Gestippeld (lang) – stuurleiding'],['d2','Gestippeld (kort) – afvoer- of ontluchtingsleiding'],['s','Volgetrokken – werk- of persleiding']].map(([v,t])=>`<option value="${v}"${(it.st||'')===v?' selected':''}>${t}</option>`).join('')}</select></label>`:''}${colHtml(it.c)}<button id="bp-del">Verwijderen</button></div>`}
@@ -4287,10 +4296,11 @@ $('b-props').addEventListener('input',e=>{
   else if(e.target.id==='bp-dc')it.dc=e.target.checked;
   else if(e.target.id==='bp-po')it.off=Math.max(5,Math.min(PH/2,+e.target.value||30));
   else if(e.target.id==='bp-ps')it.side=e.target.value;
+  else if(e.target.id==='bp-rfrole'){const v=e.target.value==='to'?'to':'from';if((it.role||'from')!==v){pushU();it.role=v;if(it.pot==null)it.rot=((it.rot||0)+180)%360;save();render()}}
   else if(e.target.id==='bp-rf'){const v=e.target.value;if(v){pushU();const nn=()=>{let m=0;B.pages.forEach(g2=>(g2.pps||[]).forEach(r=>{if(r.rf&&r.n>m)m=r.n}));return m+1};let T=null;
       if(v[0]==='r'){const id=+v.slice(2);B.pages.forEach(g2=>{const r=(g2.pps||[]).find(y=>y.id===id);if(r)T=r})}
-      else{const pi=+v.slice(2),g2=B.pages[pi];if(g2){T={id:B.nid++,x:it.x,y:it.y,rot:((it.rot||0)+180)%360,rf:1,n:null,to:null};(g2.pps=g2.pps||[]).push(T)}}
-      if(T){const n=nn();it.n=T.n=n;it.to=T.id;T.to=it.id;save();render();msg('Gekoppeld als V'+n+'. Ga naar het andere blad (dubbelklik op de pijl) en zet het nieuwe punt op de juiste plaats.')}}}
+      else{const pi=+v.slice(2),g2=B.pages[pi];if(g2){T={id:B.nid++,x:it.x,y:it.y,rot:((it.rot||0)+180)%360,rf:1,n:null,to:null,role:it.role==='to'?'from':'to'};if(it.pot!=null){T.rot=((T.role==='to'?180:0)+0)%360}(g2.pps=g2.pps||[]).push(T)}}
+      if(T){if(v[0]==='r'&&(T.role||'from')===(it.role||'from')){T.role=(it.role||'from')==='to'?'from':'to';if(T.pot==null)T.rot=((T.rot||0)+180)%360}const n=nn();it.n=T.n=n;it.to=T.id;T.to=it.id;save();render();msg('Gekoppeld als '+n+'. Ga naar het andere blad (dubbelklik op de pijl) en zet het nieuwe punt op de juiste plaats.')}}}
   else if(e.target.id==='bp-lc'){it.lc=e.target.value}
   else if(e.target.id==='bp-vt')it.vt=Math.max(.1,Math.min(3600,+e.target.value||3));
   else if(e.target.id==='bp-sz')it.sz=Math.max(20,Math.min(400,+e.target.value||100));
@@ -4510,6 +4520,7 @@ function esBuild(){
       if(p.r&&p.r.pp!=null){const q=(g.pps||[]).find(y=>y.id===p.r.pp);if(q){if(q.v||q.rf)u(wk(i),'v'+q.id);else{const nm=String(q.name||'').trim();if(nm){rails.add(nm);u(wk(i),'R:'+nm)}}}}
       (g.pots||[]).forEach(r=>{if(Math.abs(p.y-potY(r))<.6&&p.x>=RX0-.6&&p.x<=RX1+.6){const nm=String(r.name||'').trim();if(nm){rails.add(nm);u(wk(i),'R:'+nm)}}})})});
     (g.pots||[]).forEach(r=>{const nm=String(r.name||'').trim();if(nm){rails.add(nm);f('R:'+nm)}});
+    (g.pps||[]).forEach(q=>{if(q.rf&&q.pot!=null){const r=(g.pots||[]).find(y=>y.id===q.pot),nm=r&&String(r.name||'').trim();if(nm){rails.add(nm);u('v'+q.id,'R:'+nm)}}});
     (g.pps||[]).forEach(q=>{if(!q.v&&!q.rf){const nm=String(q.name||'').trim();if(nm){rails.add(nm);f('R:'+nm)}}});
     pinJoins(g).forEach(c=>u(pk(c.a.s,c.a.i),pk(c.b.s,c.b.i)));
     ws.forEach((w,i)=>[w.pts[0],w.pts[w.pts.length-1]].forEach(p=>{if(p.r)return;(g.syms||[]).forEach(y=>symPts(y).forEach(ix=>{const q=ptPos(y,ix);if(Math.abs(q.x-p.x)<1.5&&Math.abs(q.y-p.y)<1.5)u(wk(i),pk(y.id,ix))}))}));
@@ -4677,7 +4688,12 @@ cv.addEventListener('pointerdown',e=>{
   if(mode==='beh'){drag={k:'beh',x0:snapG(p.x),y0:snapG(p.y)};cv.setPointerCapture(e.pointerId);return}
   if(mode==='pot'){pushU();const g=pg(),side=p.y<PH/2?'t':'b',n=g.pots.filter(r=>r.side===side).length,r={id:B.nid++,side,off:30+n*30,name:POTN[g.pots.length%POTN.length]};g.pots.push(r);reorderPots(g,side);resolve();sel=new Set([r.id]);save();render();symPal();return}
   if(mode==='vp'){pushU();const q={id:B.nid++,x:snapG(p.x),y:snapG(p.y),v:1};pg().pps.push(q);save();render();return}
-  if(mode==='rf'){pushU();const q={id:B.nid++,x:snapG(p.x),y:snapG(p.y),rot:0,rf:1,n:null,to:null};pg().pps.push(q);sel=new Set([q.id]);save();render();symPal();return}
+  if(mode==='rf'){pushU();const g=pg(),q={id:B.nid++,x:snapG(p.x),y:snapG(p.y),rot:0,rf:1,n:null,to:null};
+    let done=false;
+    (g.pots||[]).forEach(r=>{if(done)return;const y=potY(r);if(Math.abs(p.y-y)<18&&p.x>=RX0-30&&p.x<=RX1+30){q.pot=r.id;q.side=p.x<(RX0+RX1)/2?'l':'r';q.y=y;q.x=q.side==='r'?RX1-REFL:RX0+REFL;q.rot=q.side==='r'?0:180;done=true}});
+    if(!done){let best=null,bd=22;g.wires.forEach(w=>[0,w.pts.length-1].forEach(ix=>{const pt=w.pts[ix];if(pt.r)return;if(g.syms.some(s=>symPts(s).some(i=>{const o=ptPos(s,i);return Math.hypot(o.x-pt.x,o.y-pt.y)<1.5})))return;const d=Math.hypot(pt.x-p.x,pt.y-p.y);if(d<bd){bd=d;best={w,ix,pt}}}));
+      if(best){const nb=best.w.pts[best.ix?best.ix-1:1],dx=best.pt.x-nb.x,dy=best.pt.y-nb.y;q.x=best.pt.x;q.y=best.pt.y;q.rot=Math.abs(dx)>=Math.abs(dy)?(dx>=0?0:180):(dy>=0?90:270);best.pt.r={pp:q.id}}}
+    g.pps.push(q);sel=new Set([q.id]);save();render();symPal();return}
   if(mode==='pp'){pushU();const q={id:B.nid++,x:snapG(p.x),y:snapG(p.y),name:'L1',rot:0};pg().pps.push(q);sel=new Set([q.id]);save();render();symPal();return}
   if(mode==='wire'){
     const q=snapPt(p);
