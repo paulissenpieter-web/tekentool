@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tekentool</title>
-<meta name="app-version" content="266">
+<meta name="app-version" content="267">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -70,10 +70,13 @@ textarea{font-family:ui-monospace,Menlo,monospace;font-size:12px;margin:10px 0 8
 dialog{border:1px solid var(--line);border-radius:10px;padding:0;background:var(--panel);color:var(--ink);width:min(940px,96vw);max-height:94vh;overflow:auto}
 dialog::backdrop{background:rgba(10,16,22,.55)}
 .tabs #t-sym{order:100;margin-left:auto!important;align-self:center;border:1.5px solid var(--acc);border-radius:8px;padding:5px 14px;color:var(--acc);font-weight:600;background:var(--panel);cursor:pointer}.tabs #t-sym:hover{background:var(--acc);color:#fff}
-#libdlg{width:min(1100px,96vw);height:min(86vh,820px);flex-direction:column;overflow:hidden}#libdlg[open]{display:flex}
+#libdlg{width:min(1100px,96vw);height:min(86vh,820px);min-width:560px;min-height:340px;max-width:100vw;max-height:100vh;resize:both;flex-direction:column;overflow:hidden}#libdlg[open]{display:flex}
 #libdlg #tab-sym{display:block!important}#libdlg #symhead h1{display:none}#libdlg #symhead{position:static;background:none;padding:0 0 6px;margin:0;justify-content:flex-end}#libdlg .cvis{font-size:12px}
 .ldh{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line)}.ldh h2{margin:0;font-size:18px;flex:1}.ldh input{width:min(300px,40%)}
-#libx{font-size:22px;line-height:1;padding:2px 10px;border:0;background:none;color:var(--mute);cursor:pointer}
+.ldh{cursor:move;user-select:none}.ldh input,.ldh button{cursor:auto}.ldh .wb{display:flex;margin:-14px -20px -14px 0;align-self:stretch}
+.wb button{width:46px;border:0;border-radius:0;background:none;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}.wb button:hover{background:var(--line)}.wb #libx:hover{background:#c42b1c;color:#fff}.wb svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.1}
+#libdlg.max{width:100vw!important;height:100vh!important;left:0!important;top:0!important;margin:0!important;border-radius:0;border:0;resize:none}
+#libpill{position:fixed;left:16px;bottom:16px;z-index:60;display:none;align-items:center;gap:8px;border:1.5px solid var(--acc);background:var(--panel);color:var(--acc);border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}#libpill.on{display:flex}
 .ltabs{display:flex;gap:4px;padding:8px 20px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ltabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 14px;cursor:pointer;color:var(--ink)}
 .ltabs button[aria-selected=true]{border-bottom-color:var(--acc);font-weight:600;color:var(--acc)}
@@ -554,8 +557,9 @@ main:has(#tab-sch:not([hidden])) .stool,main:has(#tab-sit:not([hidden])) .stool,
     </div>
   </div>
 </div>
+<button type="button" id="libpill" title="Symbolenbibliotheek terugzetten"><svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg>Symbolen</button>
 <dialog id="libdlg" aria-labelledby="ld-t">
-  <div class="ldh"><h2 id="ld-t">Symbolenbibliotheek</h2><input id="lsearch" type="search" placeholder="Zoek een symbool…" aria-label="Zoek een symbool" autocomplete="off"><button type="button" id="libx" aria-label="Sluiten">&times;</button></div>
+  <div class="ldh"><h2 id="ld-t">Symbolenbibliotheek</h2><input id="lsearch" type="search" placeholder="Zoek een symbool…" aria-label="Zoek een symbool" autocomplete="off"><span class="wb"><button type="button" id="libmin" aria-label="Minimaliseren" title="Minimaliseren"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></button><button type="button" id="libmax" aria-label="Maximaliseren" title="Maximaliseren"><svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg></button><button type="button" id="libx" aria-label="Sluiten" title="Sluiten"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button></span></div>
   <div class="ltabs" role="tablist" aria-label="Soort schema"><button role="tab" data-lf="all">Alle symbolen <i></i></button><button role="tab" data-lf="e">Eendraads <i></i></button><button role="tab" data-lf="s">Situatieschema <i></i></button><button role="tab" data-lf="b">Bedradingsschema <i></i></button><button role="tab" data-lf="p">Pneumatisch <i></i></button></div>
   <div class="lbody">
   <section id="tab-sym">
@@ -1440,8 +1444,19 @@ $('lsearch').oninput=e=>{LQ=e.target.value.trim().toLowerCase();renderLib()};
 $('libx').onclick=()=>$('libdlg').close();
 function openLib(){
   const p=window.__prog||'huis';LF=p==='pneu'?'p':p==='bed'?'b':(!$('tab-sit').hidden?'s':'e');LQ='';$('lsearch').value='';
-  renderLib();if(!$('libdlg').open)$('libdlg').showModal();
+  renderLib();$('libpill').classList.remove('on');if(!$('libdlg').open){$('libdlg').showModal();clampLib()}
 }
+function clampLib(){const d=$('libdlg');if(d.classList.contains('max')||!d.style.left)return;const r=d.getBoundingClientRect(),w=innerWidth,h=innerHeight;let x=Math.min(Math.max(0,r.left),Math.max(0,w-Math.min(r.width,w)));let y=Math.min(Math.max(0,r.top),Math.max(0,h-Math.min(r.height,h)));if(r.right<80||r.left>w-80||r.top>h-40||r.top<0){x=Math.max(0,(w-r.width)/2);y=Math.max(0,(h-r.height)/2)}d.style.left=x+'px';d.style.top=y+'px'}
+(()=>{const d=$('libdlg'),hd=d.querySelector('.ldh');let dr=null;
+  hd.addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('input,button')||d.classList.contains('max'))return;const r=d.getBoundingClientRect();d.style.margin='0';d.style.position='fixed';d.style.left=r.left+'px';d.style.top=r.top+'px';dr={dx:e.clientX-r.left,dy:e.clientY-r.top};hd.setPointerCapture(e.pointerId);e.preventDefault()});
+  hd.addEventListener('pointermove',e=>{if(!dr)return;const w=d.offsetWidth;d.style.left=Math.min(innerWidth-80,Math.max(80-w,e.clientX-dr.dx))+'px';d.style.top=Math.min(innerHeight-40,Math.max(0,e.clientY-dr.dy))+'px'});
+  const end=()=>{dr=null};hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);
+  const tog=()=>{const m=d.classList.toggle('max');$('libmax').title=m?'Terugzetten':'Maximaliseren';$('libmax').innerHTML=m?'<svg viewBox="0 0 12 12"><rect x="1.5" y="3.5" width="7" height="7" rx="1"/><path d="M3.5 3.5V2.5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-1"/></svg>':'<svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg>'};
+  $('libmax').onclick=tog;hd.addEventListener('dblclick',e=>{if(!e.target.closest('input,button'))tog()});
+  $('libmin').onclick=()=>{d.close();$('libpill').classList.add('on')};
+  $('libpill').onclick=()=>{$('libpill').classList.remove('on');if(!d.open){d.showModal();clampLib()}};
+  addEventListener('resize',()=>{if(d.open)clampLib()});
+})();
 $('t-sym').onclick=openLib;
 $('lib').onclick=e=>{
   {const h=e.target.closest('h2[data-cn]');if(h&&!e.target.closest('.cdh')){const c=h.dataset.cn;if(CCOL[c])delete CCOL[c];else CCOL[c]=1;try{localStorage.setItem('catcol-v1',JSON.stringify(CCOL))}catch(x){}renderLib();return}}
