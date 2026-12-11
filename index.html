@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="nl">
 <head>
-<script>try{var __s=localStorage.getItem("flux-stijl-v1");if(__s)document.documentElement.setAttribute("data-stijl",__s)}catch(e){}</script>
+<script>try{var __s=localStorage.getItem("flux-stijl-v1");if(__s===null)__s="nacht";if(__s&&__s!=="klassiek")document.documentElement.setAttribute("data-stijl",__s)}catch(e){var __s0=1;document.documentElement.setAttribute("data-stijl","nacht")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="292">
+<meta name="app-version" content="293">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -524,6 +524,37 @@ main:has(#tab-sch:not([hidden])) .tabs button,main:has(#tab-bed:not([hidden])) .
 .rec li button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px;padding:7px 10px}
 .rec li small{color:var(--mute);white-space:nowrap}
 #h-eig{margin-top:16px}#h-eig summary{cursor:pointer;font-weight:600;font-size:14px}#h-eig .hk{margin-top:10px;max-width:640px}
+
+/* ===== Home (werkplekken) ===== */
+#start{align-items:flex-start;padding:26px 20px 40px}#start .stw{max-width:980px;margin:0 auto;width:100%}
+#start .hstrip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 14px;box-shadow:0 6px 22px rgba(20,40,80,.10);margin-bottom:12px}
+#start .slogo{width:34px;height:34px;flex:none}#start .hn{font-weight:600}#start .hstrip .sp{flex:1}#start .hstrip .ok{font-size:13px;color:var(--mute)}
+#start .hstrip button{border-radius:999px;padding:6px 16px}
+#start h1{text-align:center;font-size:34px;letter-spacing:-.6px;margin:28px 0 4px;position:static;width:auto;height:auto;clip:auto;overflow:visible}
+#start .sub{text-align:center;margin:0 0 24px}
+#start #h-prj{margin:0 auto 6px;max-width:980px;border-radius:18px}
+.big{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:760px){.big{grid-template-columns:1fr}}
+.tile{position:relative;text-align:left;border:0;color:#fff;border-radius:22px;padding:26px;min-height:210px;display:flex;flex-direction:column;gap:6px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,80,.18);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.tile:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(20,40,80,.3)}
+.tile .bd{width:54px;height:54px;border-radius:16px;padding:12px;margin-bottom:8px;background:rgba(255,255,255,.2);color:#fff}
+.tile b{font-size:21px;max-width:60%}.tile>span{color:rgba(255,255,255,.9);max-width:55%;font-size:14.5px}
+.tile .st{margin-top:auto;padding-top:10px}.tile .st .chip{display:inline-block;background:rgba(255,255,255,.22);color:#fff;font-style:normal;font-weight:600;font-size:12.5px;padding:3px 12px;border-radius:999px;margin:0}
+.tile .art{position:absolute;right:14px;bottom:10px;width:150px;height:130px;opacity:.9;color:rgba(255,255,255,.95)}
+.tile.k1{background:linear-gradient(135deg,#f59e0b,#ef4444)}.tile.k2{background:linear-gradient(135deg,#2563eb,#06b6d4)}.tile.k3{background:linear-gradient(135deg,#16a34a,#84cc16)}.tile.k4{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.ic{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+@keyframes flow{to{stroke-dashoffset:-24}}@keyframes pist{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
+@keyframes bolt{0%,60%,100%{opacity:1}70%{opacity:.25}80%{opacity:1}90%{opacity:.4}}
+@keyframes sl1{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}@keyframes sl2{0%,100%{transform:translateX(8px)}50%{transform:translateX(-4px)}}@keyframes sl3{0%,100%{transform:translateX(-2px)}50%{transform:translateX(9px)}}
+@keyframes pulse{0%,100%{r:2.6}50%{r:4}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.flow{stroke-dasharray:6 6;animation:flow 1.1s linear infinite}.pis{animation:pist 1.8s ease-in-out infinite}.bolt{animation:bolt 3s infinite}
+.s1{animation:sl1 3s ease-in-out infinite}.s2{animation:sl2 3.4s ease-in-out infinite}.s3{animation:sl3 2.8s ease-in-out infinite}.nd{animation:pulse 1.6s ease-in-out infinite}
+.tile:hover .bd .ic{animation:float 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.flow,.pis,.bolt,.s1,.s2,.s3,.nd,.tile:hover .bd .ic{animation:none}}
+#start .hbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+#start .rec{flex-direction:row;flex-wrap:wrap;max-height:none;overflow:visible;gap:8px}
+#start .rec li button{width:auto;border-radius:12px;padding:6px 14px}
+#start #h-eig{margin-top:22px;border-radius:14px}
 .hlg{display:flex;align-items:center;gap:8px}.hlg img{max-height:44px;max-width:120px;background:#fff;border:1px solid var(--line);padding:2px}
 #prj-new{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel);color:var(--ink);min-width:320px}
 #prj-new::backdrop{background:rgba(0,0,0,.4)}#prj-new form{display:flex;flex-direction:column;gap:10px}
@@ -820,43 +851,37 @@ html[data-stijl="zon"] .stk:hover{box-shadow:0 0 0 2px #f5a524!important}
 </head>
 <body>
 <div id="start" role="dialog" aria-modal="true" aria-labelledby="st-t">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-huis" viewBox="0 0 48 48"><path d="M6 23 24 7l18 16"/><path d="M10 20v21h28V20"/><path class="bolt" d="M26 16l-7 11h6l-3 9 9-12h-6z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pneu" viewBox="0 0 48 48"><rect x="4" y="15" width="26" height="18" rx="3"/><g class="pis"><path d="M30 24h14"/><rect x="26" y="18" width="4" height="12" fill="currentColor"/><path d="M44 20v8"/></g><path d="M12 15V8M20 33v7"/><circle cx="12" cy="7" r="1.5" fill="currentColor"/><circle cx="20" cy="41" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-bed" viewBox="0 0 48 48"><circle class="nd" cx="8" cy="12" r="3" fill="currentColor"/><circle class="nd" cx="40" cy="36" r="3" fill="currentColor"/><path class="flow" d="M11 12h14v24h12"/><path class="flow" d="M8 15v12h10M40 33V20H30"/></symbol>
+<symbol id="i-set" viewBox="0 0 48 48"><path d="M5 12h38M5 24h38M5 36h38" opacity=".35"/><g class="s1"><circle cx="14" cy="12" r="4.5" fill="var(--hk,#fff)"/></g><g class="s2"><circle cx="26" cy="24" r="4.5" fill="var(--hk,#fff)"/></g><g class="s3"><circle cx="18" cy="36" r="4.5" fill="var(--hk,#fff)"/></g></symbol>
+</defs></svg>
   <div class="stw">
-    <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#101418"/><g transform="translate(60 60) scale(.8) translate(-60 -68)"><path d="M60 70L106 92L60 114L14 92z" fill="#4b535d" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 54L106 76L60 98L14 76z" fill="#8a929c" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 38L106 60L60 82L14 60z" fill="#ffffff" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 22L106 44L60 66L14 44z" fill="#ffd34d" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(.46 .22 -.46 .22 60 22)"><path d="M25 0V100M0 25H100" stroke="#eab92b" stroke-width="2.4"/><path d="M50 0V100M0 50H100" stroke="#eab92b" stroke-width="2.4"/><path d="M75 0V100M0 75H100" stroke="#eab92b" stroke-width="2.4"/><path d="M25 78V55H75V25" fill="none" stroke="#101418" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="78" r="9" fill="#ffffff"/><circle cx="75" cy="25" r="9" fill="#38b6ff"/></g></g></svg><b>Flux</b></div>
-    <h1 id="st-t" class="sr">Flux</h1>
-    <p class="mute" id="h-sub">Je werk wordt automatisch bewaard. Kies hieronder een tekenmodus of begin een nieuw project.</p>
-    <div class="hg">
-      <section class="hc" id="h-prj">
-        <h2>Project</h2>
-        <label class="hl">Projectnaam<input id="h-naam" maxlength="60" autocomplete="off" placeholder="Naamloos project"></label>
-        <p class="mute hs" id="h-stat"></p>
-        <h3>Klant</h3>
-        <div class="hk">
-          <label class="hl">Naam<input id="h-kn" data-k="naam" maxlength="80" autocomplete="off"></label>
-          <label class="hl">Referentie<input id="h-kr" data-k="ref" maxlength="40" autocomplete="off"></label>
-          <label class="hl w2">Adres<input id="h-ka" data-k="adres" maxlength="120" autocomplete="off"></label>
-          <label class="hl">Telefoon<input id="h-kt" data-k="tel" maxlength="40" autocomplete="off"></label>
-          <label class="hl">E-mail<input id="h-ke" data-k="mail" maxlength="80" autocomplete="off"></label>
-          <label class="hl w2">Opmerking<textarea id="h-ko" data-k="opm" rows="2" maxlength="500"></textarea></label>
-        </div>
-        <div class="hb"><button id="h-new" class="pri" type="button">Nieuw project</button><button id="h-open" type="button">Openen…</button><button id="h-save" type="button">Opslaan als…</button><button id="h-back" type="button" hidden>Verder tekenen</button></div>
-        <input type="file" id="h-fi" accept=".flx,.flxsym,.json,application/json" hidden>
-      </section>
-      <div class="hr">
-        <section class="hc">
-          <h2>Tekenmodus</h2>
-          <div class="stc">
-            <button id="st-huis" class="stk"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 44V22L32 6l24 16v22zM26 44V30h12v14"/></svg><b>Huishoudelijk elektrisch schema</b><span>Eendraadsschema, situatieschema, legende.</span><i class="chip" data-st="huis"></i></button>
-            <button id="st-pneu" class="stk"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="8" y="14" width="48" height="20"/><path d="M24 14v20M4 24h4M56 24h4M32 34v10"/></svg><b>(Elektro)pneumatisch schema</b><span>Pneumatisch en elektrisch schema, gekoppeld.</span><i class="chip" data-st="pneu"></i></button>
-            <button id="st-bed" class="stk"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 12h16v24h16V12h24"/><circle cx="20" cy="12" r="2.6"/><circle cx="36" cy="36" r="2.6"/></svg><b>Bedradingsschema</b><span>Symbolen verbinden met draden op een blad.</span><i class="chip" data-st="bed"></i></button>
-            <button id="st-set" class="stk" type="button"><svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="32" cy="24" r="8"/><path d="M32 6v6M32 36v6M14 24h6M44 24h6M19 11l4 4M41 33l4 4M19 37l4-4M41 15l4-4"/></svg><b>Instellingen</b><span>Kies de stijl van het programma.</span><i class="chip on" id="st-setc"></i></button>
-          </div>
-        </section>
-        <section class="hc">
-          <h2>Recente projecten</h2>
-          <ul id="h-rec" class="rec"></ul>
-        </section>
+    <div class="hstrip"><svg class="slogo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#101418"/><g transform="translate(60 60) scale(.8) translate(-60 -68)"><path d="M60 70L106 92L60 114L14 92z" fill="#4b535d" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 54L106 76L60 98L14 76z" fill="#8a929c" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 38L106 60L60 82L14 60z" fill="#ffffff" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 22L106 44L60 66L14 44z" fill="#ffd34d" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(.46 .22 -.46 .22 60 22)"><path d="M25 0V100M0 25H100" stroke="#eab92b" stroke-width="2.4"/><path d="M50 0V100M0 50H100" stroke="#eab92b" stroke-width="2.4"/><path d="M75 0V100M0 75H100" stroke="#eab92b" stroke-width="2.4"/><path d="M25 78V55H75V25" fill="none" stroke="#101418" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="78" r="9" fill="#ffffff"/><circle cx="75" cy="25" r="9" fill="#38b6ff"/></g></g></svg><span class="hn" id="h-sn">Naamloos project</span><span class="mute" id="h-sk"></span><span class="sp"></span><span class="ok" id="h-ok"></span><button type="button" id="h-pg" class="sec" aria-expanded="false">Projectgegevens</button><button type="button" id="h-open" class="sec">Openen…</button><button type="button" id="h-new" class="sec">Nieuw project</button><button type="button" id="h-back" class="sec" hidden>Verder tekenen</button></div>
+    <section class="hc" id="h-prj" hidden>
+      <div class="hk">
+        <label class="hl w2">Projectnaam<input id="h-naam" maxlength="60" autocomplete="off" placeholder="Naamloos project"></label>
+        <label class="hl">Klantnaam<input id="h-kn" data-k="naam" maxlength="80" autocomplete="off"></label>
+        <label class="hl">Referentie<input id="h-kr" data-k="ref" maxlength="40" autocomplete="off"></label>
+        <label class="hl w2">Adres<input id="h-ka" data-k="adres" maxlength="120" autocomplete="off"></label>
+        <label class="hl">Telefoon<input id="h-kt" data-k="tel" maxlength="40" autocomplete="off"></label>
+        <label class="hl">E-mail<input id="h-ke" data-k="mail" maxlength="80" autocomplete="off"></label>
+        <label class="hl w2">Opmerking<textarea id="h-ko" data-k="opm" rows="2" maxlength="500"></textarea></label>
       </div>
+      <p class="mute hs" id="h-stat"></p>
+      <div class="hb"><button id="h-save" type="button">Opslaan als…</button></div>
+    </section>
+    <input type="file" id="h-fi" accept=".flx,.flxsym,.json,application/json" hidden>
+    <h1 id="st-t"><span id="h-gr">Goedemorgen</span>, wat ga je maken?</h1>
+    <p class="sub mute">Kies een werkplek. Alles wordt automatisch bewaard.</p>
+    <div class="big">
+      <button id="st-huis" class="tile k1" type="button"><div class="bd"><svg class="ic"><use href="#i-huis"/></svg></div><b>Woning &amp; installatie</b><span>Eendraadsschema, situatieschema en legende voor elke woning.</span><div class="st"><i class="chip" data-st="huis"></i></div><svg class="ic art"><use href="#i-huis"/></svg></button>
+      <button id="st-pneu" class="tile k2" type="button"><div class="bd"><svg class="ic"><use href="#i-pneu"/></svg></div><b>Pneumatiek</b><span>Cilinders, ventielen en een gekoppeld elektrisch schema.</span><div class="st"><i class="chip" data-st="pneu"></i></div><svg class="ic art"><use href="#i-pneu"/></svg></button>
+      <button id="st-bed" class="tile k3" type="button"><div class="bd"><svg class="ic"><use href="#i-bed"/></svg></div><b>Bedrading</b><span>Draden trekken en de schakeling live testen.</span><div class="st"><i class="chip" data-st="bed"></i></div><svg class="ic art"><use href="#i-bed"/></svg></button>
+      <button id="st-set" class="tile k4" type="button"><div class="bd"><svg class="ic"><use href="#i-set"/></svg></div><b>Instellingen</b><span>Stijl, eigen gegevens en logo voor je titelblok.</span><div class="st"><i class="chip on" id="st-setc"></i></div><svg class="ic art"><use href="#i-set"/></svg></button>
     </div>
+    <div class="hbar"><span class="mute">Recent:</span><ul id="h-rec" class="rec"></ul></div>
     <details class="hc" id="h-eig">
       <summary>Eigen gegevens <span class="mute">(bedrijf of school, maker en logo voor het titelblok)</span></summary>
       <div class="hk">
@@ -5383,10 +5408,13 @@ async function home(){
   const f=filled(),act=document.activeElement&&document.activeElement.id;
   if(act!=='h-naam')$('h-naam').value=meta.naam||'';
   [['h-kn','naam'],['h-kr','ref'],['h-ka','adres'],['h-kt','tel'],['h-ke','mail'],['h-ko','opm']].forEach(([id,k])=>{if(act!==id)$(id).value=meta.klant[k]||''});
-  const st=(c,t)=>{const e=document.querySelector(`.chip[data-st="${c}"]`);e.textContent=t||'leeg';e.classList.toggle('on',!!t)};
+  const st=(c,t)=>{const e=document.querySelector(`.chip[data-st="${c}"]`);e.textContent=t?'Ingevuld · '+t:'Nog leeg · begin hier';e.classList.toggle('on',!!t)};
   st('huis',[f.sch?'eendraadsschema':'',f.sit.length?f.sit.length+' situatieblad'+(f.sit.length>1?'en':''):''].filter(Boolean).join(' · '));
   st('pneu',[f.p.length?'pneumatisch':'',f.e.length?'elektrisch':''].filter(Boolean).join(' · '));
   st('bed',f.b.length?f.b.length+' blad'+(f.b.length>1?'en':''):'');
+  {const h=new Date().getHours();$('h-gr').textContent=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';
+   $('h-sn').textContent=meta.naam||'Naamloos project';$('h-sk').textContent=meta.klant.naam||'';
+   $('h-ok').textContent=state==='ok'?'✓ Bewaard om '+new Date(lastSave).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'}):''}
   $('h-stat').textContent=state==='ok'?'✓ Automatisch bewaard '+fmt(lastSave)+(api&&meta.file?' – Documenten\\Flux\\Projecten\\'+meta.file:api?'':' – in deze browser'):'Wordt automatisch bewaard zodra je iets tekent.';
   $('h-back').hidden=!window.__prog;
   const l=$('h-en');if(act!=='h-en')l.value=eigen.naam||'';if(act!=='h-em')$('h-em').value=eigen.maker||'';
@@ -5398,6 +5426,7 @@ async function home(){
 $('h-rec').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)openRecent($('h-rec')._r[+b.dataset.i])};
 $('h-naam').oninput=e=>{meta.naam=e.target.value.trim();saveMeta();const i=$('s-pn');if(i){i.value=meta.naam;i.dispatchEvent(new Event('input'))}syncName()};
 document.querySelectorAll('#h-prj [data-k]').forEach(i=>i.oninput=()=>{meta.klant[i.dataset.k]=i.value;saveMeta()});
+$('h-pg').onclick=()=>{const p=$('h-prj');p.hidden=!p.hidden;$('h-pg').setAttribute('aria-expanded',String(!p.hidden))};
 $('h-new').onclick=()=>askNew('home');$('h-open').onclick=openDlg;$('h-save').onclick=saveAs;
 $('h-back').onclick=()=>{$('start').hidden=true};
 $('h-en').oninput=e=>{eigen.naam=e.target.value;saveEigen()};$('h-em').oninput=e=>{eigen.maker=e.target.value;saveEigen()};
@@ -5437,11 +5466,11 @@ home();syncName();
 /* ---- instellingen: stijl ---- */
 (()=>{
 const $=id=>document.getElementById(id);
-const ST=[{id:'klassiek',naam:'Klassiek',sub:'De huidige lichte stijl',sw:['#eef0ec','#e9edf6','#1f5fbf','#eef0ec','#ffffff']}].concat([{"id":"fjord","naam":"Fjord","sub":"Licht en koel met blauwe balken","sw":["#1d4ed8","#f3f7fc","#2563eb","#eaf0f7","#ffffff"]},{"id":"studio","naam":"Studio donker","sub":"Antraciet met turquoise accent","sw":["#0c1015","#10151a","#2dd4bf","#12171d","#1b222b"]},{"id":"zand","naam":"Zandsteen","sub":"Warm crème met terracotta","sw":["#3a2e26","#f0e7da","#d9622b","#f4efe7","#fffdf9"]},{"id":"bos","naam":"Bos","sub":"Saliegroen met donkergroene balk","sw":["#14532d","#dbe8de","#15803d","#e8efe9","#fbfdfb"]},{"id":"indigo","naam":"Indigo verloop","sub":"Indigo-paarse verlopen, ronde knoppen","sw":["#5b2bd6","#ece9fb","#6d4aff","#f1f0fa","#ffffff"]},{"id":"oceaan","naam":"Oceaan","sub":"Frisse petrol- en turquoisetinten","sw":["#0f4c5c","#d7ecee","#0e8a96","#e6f4f4","#ffffff"]},{"id":"grafiet","naam":"Grafiet","sub":"Strak en zakelijk: grijstinten met oranje accent","sw":["#262626","#e2e2e2","#f97316","#ececec","#ffffff"]},{"id":"koraal","naam":"Koraal","sub":"Zacht roze en koraal, vrolijk en modern","sw":["#f0506e","#fbe3e4","#f0506e","#fdf1f0","#ffffff"]},{"id":"nacht","naam":"Middernacht","sub":"Diep marineblauw met zachte blauwpaarse gloed","sw":["#070b18","#0f1530","#7c9cff","#0b1020","#141a30"]},{"id":"zon","naam":"Zonsopgang","sub":"Marineblauwe balk met zonnig amber, duidelijk en vriendelijk","sw":["#1f2a44","#fdeec6","#f5a524","#fff8e6","#ffffff"]}]);
-let cur='klassiek';try{cur=localStorage.getItem('flux-stijl-v1')||'klassiek'}catch(e){}
+const ST=[{id:'klassiek',naam:'Klassiek',sub:'De witte basisstijl',sw:['#eef0ec','#e9edf6','#1f5fbf','#eef0ec','#ffffff']}].concat([{"id":"fjord","naam":"Fjord","sub":"Licht en koel met blauwe balken","sw":["#1d4ed8","#f3f7fc","#2563eb","#eaf0f7","#ffffff"]},{"id":"studio","naam":"Studio donker","sub":"Antraciet met turquoise accent","sw":["#0c1015","#10151a","#2dd4bf","#12171d","#1b222b"]},{"id":"zand","naam":"Zandsteen","sub":"Warm crème met terracotta","sw":["#3a2e26","#f0e7da","#d9622b","#f4efe7","#fffdf9"]},{"id":"bos","naam":"Bos","sub":"Saliegroen met donkergroene balk","sw":["#14532d","#dbe8de","#15803d","#e8efe9","#fbfdfb"]},{"id":"indigo","naam":"Indigo verloop","sub":"Indigo-paarse verlopen, ronde knoppen","sw":["#5b2bd6","#ece9fb","#6d4aff","#f1f0fa","#ffffff"]},{"id":"oceaan","naam":"Oceaan","sub":"Frisse petrol- en turquoisetinten","sw":["#0f4c5c","#d7ecee","#0e8a96","#e6f4f4","#ffffff"]},{"id":"grafiet","naam":"Grafiet","sub":"Strak en zakelijk: grijstinten met oranje accent","sw":["#262626","#e2e2e2","#f97316","#ececec","#ffffff"]},{"id":"koraal","naam":"Koraal","sub":"Zacht roze en koraal, vrolijk en modern","sw":["#f0506e","#fbe3e4","#f0506e","#fdf1f0","#ffffff"]},{"id":"nacht","naam":"Middernacht","sub":"Diep marineblauw met zachte blauwpaarse gloed","sw":["#070b18","#0f1530","#7c9cff","#0b1020","#141a30"]},{"id":"zon","naam":"Zonsopgang","sub":"Marineblauwe balk met zonnig amber, duidelijk en vriendelijk","sw":["#1f2a44","#fdeec6","#f5a524","#fff8e6","#ffffff"]}]);
+let cur='nacht';try{const v=localStorage.getItem('flux-stijl-v1');if(v!==null)cur=v}catch(e){}
 if(!ST.some(t=>t.id===cur))cur='klassiek';
 var apply=function(id){cur=id;const r=document.documentElement;if(id==='klassiek')r.removeAttribute('data-stijl');else r.setAttribute('data-stijl',id);
-  try{id==='klassiek'?localStorage.removeItem('flux-stijl-v1'):localStorage.setItem('flux-stijl-v1',id)}catch(e){}
+  try{localStorage.setItem('flux-stijl-v1',id)}catch(e){}
   document.querySelectorAll('#in-stg .stc2').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id?'true':'false'));
   try{window.dispatchEvent(new Event('resize'))}catch(e){}};
 $('in-stg').innerHTML=ST.map(t=>`<button type="button" class="stc2" data-id="${t.id}" aria-pressed="${t.id===cur}"><div class="pv"><i style="background:${t.sw[0]}"></i><i style="background:${t.sw[1]};opacity:.9"></i><div class="mid"><b style="background:${t.sw[1]}"></b><div class="cv" style="background:${t.sw[3]}"><u style="background:${t.sw[2]}"></u></div></div></div><b class="n">${t.naam}</b><span class="s">${t.sub}</span></button>`).join('');
