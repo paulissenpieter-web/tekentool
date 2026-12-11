@@ -9,7 +9,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="304">
+<meta name="app-version" content="305">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -4335,6 +4335,11 @@ const LCOL=[['geel','#ffd60a'],['groen','#2fb344'],['blauw','#1f6fe0'],['rood','
 const isLamp=d=>!!d&&!/motor|beveiliging/i.test(d.name||'')&&(/verlichting/i.test(d.cat||'')||/lamp|lichtpunt|spot/i.test(d.name||''));
 const isMotor=d=>!!d&&/motor/i.test(d.name||'')&&!/beveiliging/i.test(d.name||'')&&!/beveiliging/i.test(d.cat||'');
 const lampUI=(it,d)=>isLamp(d)?`<label>Kleur lamp (simulatie) <select id="bp-lc">${LCOL.map(([n,v])=>`<option value="${v}"${(it.lc||LCOL[0][1])===v?' selected':''}>${n}</option>`).join('')}</select></label>`:'';
+const cName=(s,d)=>{const ni=(d.info||[]).findIndex(r=>r.k==='naam');const v=ni>=0&&s.vals&&s.vals[ni]!=null?s.vals[ni]:(ni>=0?d.info[ni].d||'':'');return String(s.label||v||d.name).trim()};
+const symName=s=>{if(doc!=='p'){return s.label||''}const d=DD(s);if(!d)return s.label||'';if(isEcSym(s))return s.label||s.ecn||'';const ni=(d.info||[]).findIndex(r=>r.k==='naam');return String(s.label||(ni>=0&&s.vals&&s.vals[ni]!=null?s.vals[ni]:'')||'').trim()};
+function ecRefresh(){if(doc!=='p'||SIM.on)return;const g=pg(),L=(g.syms||[]).filter(x=>x.ec!=null&&isEcSym(x));if(!L.length)return;
+  const m=peekDoc('e',()=>{const o={};B.pages.forEach(q=>(q.syms||[]).forEach(y=>{const d=DD(y);if(d)o[y.id]=cName(y,d)}));return o});
+  L.forEach(x=>{const n=m[x.ec]||'';if(x.ecn!==n)x.ecn=n})}
 const isEcSym=s=>{const d=s&&DD(s);return !!d&&/^Eindschakelaar \(pneumatisch/.test(d.name||'')};
 const ecFind=id=>{const E=SIMB.e;if(!E||!E.pages)return null;for(const g of E.pages){const x=(g.syms||[]).find(y=>y.id===id);if(x)return x}return null};
 const ecAct=s=>{if(s.ec==null||!isEcSym(s))return false;const x=ecFind(s.ec);return !!x&&cyA(x)};
@@ -4353,7 +4358,7 @@ function symSvg(s,on,ghost){
     if(nv){const w3=((a%180?b[3]:b[2])/2)*k+10;o+=`<text x="${s.x-w3}" y="${s.y+7}" text-anchor="end" style="font:700 22px sans-serif;fill:#000">${esc(nv)}</text>`}}
   if(SIM.on&&SIM.el&&!ghost&&relKind(s)==='coil'){const c=esCount(s.id);if(c){const q=a%180!==0,hw=(q?b[3]:b[2])/2*k,hh=(q?b[2]:b[3])/2*k,run=c.md==='in'?c.r>0:(c.r>0&&c.r<c.T);o+=`<text x="${s.x+hw+10}" y="${s.y+hh+22}" style="font:700 20px sans-serif;fill:${run?'#d97706':(c.md==='in'?'#2fb344':'#666')}">${run?'\u23f1 ':''}${c.r.toFixed(1)} s / ${c.T} s</text>`}}
   if(SIM.on&&!ghost&&SIM.est&&SIM.est.has(s.id)){const q=a%180!==0,hw=(q?b[3]:b[2])/2*k,hh=(q?b[2]:b[3])/2*k;o+=`<circle class="sdot" cx="${s.x+hw+8}" cy="${s.y-hh+4}" r="6" fill="${SIM.est.get(s.id)?'#2fb344':'#fff'}"/>`}
-  if(s.label&&!ghost){const w2=(a%180?b[3]:b[2])/2*k+6;o+=`<text class="bl" x="${s.x+w2}" y="${s.y}">${esc(s.label)}</text>`}
+  {const lb=ghost?'':symName(s);if(lb){const w2=(a%180?b[3]:b[2])/2*k+6;o+=`<text class="bl" x="${s.x+w2}" y="${s.y}">${esc(lb)}</text>`}}
   return o;
 }
 const COLS=[['Standaard',''],['Zwart','#000000'],['Bruin','#8b4513'],['Blauw','#1f5fbf'],['Rood','#d63a2a'],['Groen','#2e8b3d'],['Geel','#e0b400'],['Oranje','#f08a00'],['Grijs','#808080'],['Paars','#7b3fb5']];
@@ -4518,7 +4523,7 @@ function grid(){
 }
 function render(){
   try{attScan(pg())}catch(e){}
-  const g=pg();grid();
+  const g=pg();ecRefresh();grid();
   L('b-sy').innerHTML=pageInner(g,sel);
   ov();
   $('b-pgl').textContent=`p. ${B.cur+1}/${B.pages.length}`;$('b-pp').disabled=B.cur<=0;$('b-pn').disabled=B.cur>=B.pages.length-1;
@@ -4709,7 +4714,7 @@ $('b-props').addEventListener('input',e=>{
   if(e.target.id==='bp-st'){pushU();[...sel].map(find).filter(Boolean).forEach(x=>{if(x.pts&&Array.isArray(x.pts))x.st=e.target.value});save();render();return}
   if(e.target.id==='bp-cc'){[...sel].map(find).filter(Boolean).forEach(x=>{if(colable(x))x.c=e.target.value});L('b-sy').innerHTML=pageInner(pg(),sel);save();return}
   if(e.target.dataset.yc){const k=e.target.dataset.yc;pushU();it['y'+k]=e.target.value?+e.target.value:null;save();return}
-  if(e.target.dataset.ec){pushU();it.ec=e.target.value?+e.target.value:null;save();render();return}
+  if(e.target.dataset.ec){pushU();it.ec=e.target.value?+e.target.value:null;{const q=ecList().find(y=>y.id===it.ec);it.ecn=q?q.n:''}save();render();return}
   if(e.target.dataset.cy){const k=e.target.dataset.cy;pushU();it.cy=Object.assign({c:null,e:'u'},it.cy);it.cy[k]=k==='c'?(e.target.value?+e.target.value:null):e.target.value;save();return}
   if(e.target.dataset.trg){const k=e.target.dataset.trg;pushU();it.trg=Object.assign({c:null,e:'u'},it.trg);it.trg[k]=k==='c'?(e.target.value?+e.target.value:null):e.target.value;save();return}
   if(e.target.dataset.cmpk){const k=e.target.dataset.cmpk,val=e.target.type==='checkbox'?e.target.checked:e.target.value;cmpEdit(it,o=>{o[k]=val});return}
@@ -5087,7 +5092,7 @@ const yList=()=>peekDoc('e',()=>{const o=[];B.pages.forEach(g=>(g.syms||[]).forE
 const cylList=()=>peekDoc('p',()=>B.pages.flatMap(g=>(g.syms||[]).filter(y=>{const d=DD(y);return d&&d.cmp&&(d.cmp.t==='cyl'||d.cmp.t==='rodl')}).map((y,i)=>({id:y.id,nm:y.label||('Cilinder '+(i+1))}))));
 function yUI(it,m){const sd=[['l','links'],['r','rechts']].filter(([k])=>ELK.includes(m[k]));if(!sd.length)return'';const ys=yList();
   return `<div class="cmp"><b>Elektrische bediening (simulatie)</b>${sd.map(([k,t])=>`<label>Spoel ${t} <select data-yc="${k}"><option value="">Geen spoel</option>${ys.map(y=>`<option value="${y.id}"${it['y'+k]===y.id?' selected':''}>${esc(y.nm)}</option>`).join('')}</select></label>`).join('')}${ys.length?'':'<p class="mute" style="font-size:12px;margin:4px 0 0">Teken eerst een ventielspoel in het elektrisch schema.</p>'}</div>`}
-const ecList=()=>peekDoc('e',()=>{const o=[];B.pages.forEach((g,pi)=>(g.syms||[]).forEach(s=>{const k=esKind(s);if(!k||(k.t!=='push'&&k.t!=='tog'))return;const d=DD(s);if(!d||!/indschakelaar|positieschakelaar|rolschakelaar/i.test(d.name||''))return;o.push({id:s.id,nm:(s.label||d.name)+(B.pages.length>1?' (blad '+(pi+1)+')':'')+(s.cy&&s.cy.c!=null?'':' \u2013 nog geen cilinder')})}));return o});
+const ecList=()=>peekDoc('e',()=>{const o=[];B.pages.forEach((g,pi)=>(g.syms||[]).forEach(s=>{const k=esKind(s);if(!k||(k.t!=='push'&&k.t!=='tog'))return;const d=DD(s);if(!d||!/indschakelaar|positieschakelaar|rolschakelaar/i.test(d.name||''))return;o.push({id:s.id,n:cName(s,d),nm:cName(s,d)+(s.label||cName(s,d)===d.name?'':'')+(cName(s,d)===d.name?'':' \u2013 '+d.name)+(B.pages.length>1?' (blad '+(pi+1)+')':'')+(s.cy&&s.cy.c!=null?'':' \u2013 nog geen cilinder')})}));return o});
 function ecUI(it){if(doc!=='p'||!isEcSym(it))return'';const L=ecList();
   return `<div class="cmp"><b>Gekoppeld contact (elektrisch schema)</b><label>Contact <select data-ec="1"><option value="">Geen</option>${L.map(y=>`<option value="${y.id}"${it.ec===y.id?' selected':''}>${esc(y.nm)}</option>`).join('')}</select></label><p class="mute" style="font-size:12px;margin:4px 0 0">${L.length?'Dit symbool wordt groen als dat contact in de simulatie bediend wordt door zijn cilinder.':'Plaats in het elektrisch schema eerst een eindschakelaar en kies daar de cilinder.'}</p></div>`}
 function cyUI(it){if(doc!=='e')return'';const k=esKind(it);if(!k||(k.t!=='push'&&k.t!=='tog'))return'';const cy=cylList(),t=Object.assign({c:null,e:'u'},it.cy);
