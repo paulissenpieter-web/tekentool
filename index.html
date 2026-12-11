@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="nl">
 <head>
+<script>try{document.documentElement.setAttribute("data-tegels",localStorage.getItem("flux-tegels-v1")||"twee")}catch(e){document.documentElement.setAttribute("data-tegels","twee")}</script>
 <script>try{var __s=localStorage.getItem("flux-stijl-v1");if(__s===null)__s="nacht";if(__s&&__s!=="klassiek")document.documentElement.setAttribute("data-stijl",__s)}catch(e){var __s0=1;document.documentElement.setAttribute("data-stijl","nacht")}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="293">
+<meta name="app-version" content="294">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -847,6 +848,31 @@ html[data-stijl="zon"] .stk:hover{box-shadow:0 0 0 2px #f5a524!important}
 .stc2 .pv .mid b{display:block}.stc2 .pv .cv{position:relative}.stc2 .pv .cv u{position:absolute;right:6px;bottom:5px;width:18px;height:8px;border-radius:4px;display:block}
 .stc2 b.n{font-size:14px;font-weight:600}.stc2 span.s{font-size:12px;color:var(--mute);line-height:1.3}
 .tabs #t-set{padding:0 10px!important;display:inline-flex;align-items:center}.tabs #t-set svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Home: vaste Middernacht-look + tegelgrootte ===== */
+#start{color-scheme:dark;--bg:#0b1020;--panel:#141a30;--ink:#e7ebff;--mute:#8d97c4;--line:#263056;--acc:#7c9cff;--onacc:#0b1020;--strip:#0f1530;--grid:#18203d;--hk:#7c3aed;background:#0b1020;color:#e7ebff}
+html[data-stijl] #start button.sec,html[data-stijl] #start .hstrip button,html[data-stijl] #start #h-prj button{border-radius:999px;background:#1a2248;color:#e7ebff;border:1px solid #2c3866}
+html[data-stijl] #start .hc{border-radius:14px;background:#141a30;border:1px solid #263056;box-shadow:none}
+html[data-stijl] #start input,html[data-stijl] #start textarea{border-radius:6px}
+html[data-tegels="vier"] #start .stw{max-width:1100px}html[data-tegels="vier"] .big{grid-template-columns:repeat(4,1fr);gap:14px}
+html[data-tegels="vier"] .tile{min-height:190px;padding:18px;border-radius:18px}html[data-tegels="vier"] .tile b{font-size:17px;max-width:100%}html[data-tegels="vier"] .tile>span{font-size:13px;max-width:100%}
+html[data-tegels="vier"] .tile .bd{width:44px;height:44px;padding:10px}html[data-tegels="vier"] .tile .art{width:70px;height:60px;right:10px;top:12px;bottom:auto;opacity:.55}
+html[data-tegels="vier"] #start h1{font-size:28px;margin-top:36px}
+@media(max-width:900px){html[data-tegels="vier"] .big{grid-template-columns:repeat(2,1fr)}}
+html[data-tegels="twee"] #start .stw{max-width:860px}html[data-tegels="twee"] .big{gap:14px}
+html[data-tegels="twee"] .tile{min-height:128px;padding:18px 20px;border-radius:18px}html[data-tegels="twee"] .tile b{font-size:18px;max-width:62%}html[data-tegels="twee"] .tile>span{font-size:13px;max-width:58%}
+html[data-tegels="twee"] .tile .bd{width:40px;height:40px;padding:9px;margin-bottom:4px}html[data-tegels="twee"] .tile .art{width:96px;height:84px;right:16px;bottom:14px}html[data-tegels="twee"] .tile .st{padding-top:6px}
+html[data-tegels="twee"] #start h1{font-size:28px;margin-top:26px}
+html[data-tegels="balken"] #start .stw{max-width:900px}html[data-tegels="balken"] .big{grid-template-columns:1fr;gap:10px}
+html[data-tegels="balken"] .tile{min-height:0;height:84px;padding:0 26px 0 96px;border-radius:16px;justify-content:center;gap:0}
+html[data-tegels="balken"] .tile .bd{position:absolute;left:22px;top:17px;width:50px;height:50px;margin:0}
+html[data-tegels="balken"] .tile b{font-size:18px;max-width:55%}html[data-tegels="balken"] .tile>span{font-size:13px;max-width:55%}
+html[data-tegels="balken"] .tile .st{position:absolute;right:150px;top:30px;margin:0;padding:0}
+html[data-tegels="balken"] .tile .art{width:70px;height:60px;right:22px;bottom:12px}
+html[data-tegels="balken"] #start h1{font-size:28px;margin-top:26px}
+.tgl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:6px}
+.tgl .stc2 .pv{display:block;height:74px;padding:8px;background:#0b1020}
+.tgl .pv i{display:block;border-radius:4px}
 </style>
 </head>
 <body>
@@ -898,6 +924,9 @@ html[data-stijl="zon"] .stk:hover{box-shadow:0 0 0 2px #f5a524!important}
     <h3>Stijl van het programma</h3>
     <p class="mute">Kies kleuren voor balken, knoppen en achtergronden. De keuze wordt onthouden op deze computer.</p>
     <div class="stg" id="in-stg"></div>
+    <h3 style="margin-top:22px">Tegels op het startscherm</h3>
+    <p class="mute">Kies hoe groot de tegels op het startscherm zijn. Het startscherm zelf houdt altijd zijn vaste donkere stijl.</p>
+    <div class="tgl" id="in-tgl"></div>
   </div>
 </dialog>
 <dialog id="prj-new" aria-labelledby="pn-t">
@@ -5479,9 +5508,18 @@ const d=$('inst');
 $('t-set').onclick=()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
 $('in-x').onclick=()=>{try{d.close()}catch(e){d.removeAttribute('open')}};
 d.addEventListener('click',e=>{if(e.target===d)$('in-x').click()});
-const chip=()=>{const t=ST.find(x=>x.id===cur);const c=$('st-setc');if(c&&t)c.textContent='Stijl: '+t.naam};
+const chip=()=>{const c=$('st-setc');if(c)c.textContent='Stijl en tegels'};
 const _ap=apply;apply=function(id){_ap(id);chip()};chip();
 $('st-set').onclick=()=>$('t-set').click();
+const TG=[['vier','Vier naast elkaar','Kleinste: één rij van vier','<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:100%"><i style="background:#f59e0b"></i><i style="background:#2563eb"></i><i style="background:#16a34a"></i><i style="background:#7c3aed"></i></div>'],
+['twee','Twee bij twee','Kleinere tegels in een raster','<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;height:100%"><i style="background:#f59e0b"></i><i style="background:#2563eb"></i><i style="background:#16a34a"></i><i style="background:#7c3aed"></i></div>'],
+['balken','Gekleurde balken','Vier brede balken onder elkaar','<div style="display:grid;grid-template-rows:repeat(4,1fr);gap:3px;height:100%"><i style="background:#f59e0b"></i><i style="background:#2563eb"></i><i style="background:#16a34a"></i><i style="background:#7c3aed"></i></div>']];
+let tcur='twee';try{tcur=localStorage.getItem('flux-tegels-v1')||'twee'}catch(e){}
+if(!TG.some(t=>t[0]===tcur))tcur='twee';
+function tapply(id){tcur=id;document.documentElement.setAttribute('data-tegels',id);try{localStorage.setItem('flux-tegels-v1',id)}catch(e){}
+  document.querySelectorAll('#in-tgl .stc2').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id?'true':'false'))}
+$('in-tgl').innerHTML=TG.map(t=>`<button type="button" class="stc2" data-id="${t[0]}" aria-pressed="${t[0]===tcur}"><div class="pv">${t[3]}</div><b class="n">${t[1]}</b><span class="s">${t[2]}</span></button>`).join('');
+$('in-tgl').onclick=e=>{const b=e.target.closest('.stc2');if(b)tapply(b.dataset.id)};
 window.__stijl={apply,list:()=>ST.map(t=>t.id)};
 })();
 </script>
