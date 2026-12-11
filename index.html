@@ -9,7 +9,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="301">
+<meta name="app-version" content="302">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -4294,7 +4294,7 @@ function loadDoc(n){let o=null;try{o=JSON.parse(localStorage.getItem(DK[n])||'nu
 function wl(){document.querySelectorAll('.wl').forEach(e=>e.textContent=doc==='p'?'Leiding':'Draad');const sb=document.getElementById('b-sim');if(sb)sb.hidden=false;const sw=document.getElementById('b-spw');if(sw)sw.hidden=doc==='b'}
 function useDoc(n){if(n===doc)return false;save();doc=n;setTimeout(wl,0);K=DK[n];loadDoc(n);try{undo.length=0}catch(e){}sel.clear();wd=null;armed=null;mode='sel';$('tab-bed').classList.toggle('kp',n==='p');return true}
 function peekDoc(n,fn){if(n===doc)return fn();const kB=B,kd=doc,kK=K;doc=n;K=DK[n];loadDoc(n);try{return fn()}finally{B=kB;doc=kd;K=kK}}
-let hovId=null,rmoved=false,sel=new Set(),mode='sel',armed=null,rotA=0,drag=null,wd=null,mouse={x:0,y:0},undo=[],spaceDown=false,pan=null,typing=false,vb={x:-20,y:-20,w:PW+40};
+let lastHit=null,hovId=null,rmoved=false,sel=new Set(),mode='sel',armed=null,rotA=0,drag=null,wd=null,mouse={x:0,y:0},undo=[],spaceDown=false,pan=null,typing=false,vb={x:-20,y:-20,w:PW+40};
 const cv=$('bcv'),L=id=>cv.querySelector('#'+id);
 const msg=t=>{$('b-msg').textContent=t||'';clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>$('b-msg').textContent='',5000)};
 const pushU=()=>{undo.push(JSON.stringify({pages:B.pages,sl:B.sl,cur:B.cur,nid:B.nid}));if(undo.length>100)undo.shift()};
@@ -4512,6 +4512,7 @@ function grid(){
   L('b-bd').setAttribute('width',PW);L('b-bd').setAttribute('height',PH);
 }
 function render(){
+  try{attScan(pg())}catch(e){}
   const g=pg();grid();
   L('b-sy').innerHTML=pageInner(g,sel);
   ov();
@@ -4643,8 +4644,25 @@ function endWire(){
   }
   wd=null;render();
 }
+const ATT=new Map();
+const wOn=(q,h,tol)=>{tol=tol||.6;for(let j=0;j<h.pts.length-1;j++){const a=h.pts[j],c=h.pts[j+1],dx=c.x-a.x,dy=c.y-a.y,l2=dx*dx+dy*dy;let t=l2?((q.x-a.x)*dx+(q.y-a.y)*dy)/l2:0;t=Math.max(0,Math.min(1,t));if(Math.hypot(q.x-(a.x+t*dx),q.y-(a.y+t*dy))<=tol)return j}return -1};
+const attK=(g,w,ix)=>doc+'|'+g.id+'|'+w.id+'|'+(ix?'L':'F');
+/* vrije draadeinden die op een andere draad aansluiten (aftakkingen) onthouden, zodat ze meebewegen */
+function attScan(g){g.wires.forEach(w=>{if(w.pts.length<2)return;[0,w.pts.length-1].forEach(ix=>{const q=w.pts[ix],k=attK(g,w,ix);if(q.r){ATT.delete(k);return}if(ATT.has(k))return;const h=g.wires.find(x=>x!==w&&x.pts.length>1&&wOn(q,x)>=0);if(h)ATT.set(k,h.id)})})}
+function attFix(g){g.wires.forEach(w=>{if(w.pts.length<2)return;[0,w.pts.length-1].forEach(ix=>{const q=w.pts[ix],k=attK(g,w,ix),hid=ATT.get(k);if(hid==null)return;
+  if(q.r){ATT.delete(k);return}
+  const h=g.wires.find(x=>x.id===hid);if(!h||h===w||h.pts.length<2){ATT.delete(k);return}
+  if(wOn(q,h)>=0)return;
+  const nb=w.pts[ix?ix-1:1],hz=Math.abs(nb.y-q.y)<.6&&Math.abs(nb.x-q.x)>=.6,vt=Math.abs(nb.x-q.x)<.6&&Math.abs(nb.y-q.y)>=.6;
+  let best=null,bd=1e9;
+  if(hz||vt){for(let j=0;j<h.pts.length-1;j++){const a=h.pts[j],c=h.pts[j+1];
+    if(hz&&Math.abs(a.x-c.x)<.6&&q.y>=Math.min(a.y,c.y)-.6&&q.y<=Math.max(a.y,c.y)+.6){const d=Math.abs(a.x-q.x);if(d<bd){bd=d;best={x:a.x,y:q.y}}}
+    if(vt&&Math.abs(a.y-c.y)<.6&&q.x>=Math.min(a.x,c.x)-.6&&q.x<=Math.max(a.x,c.x)+.6){const d=Math.abs(a.y-q.y);if(d<bd){bd=d;best={x:q.x,y:a.y}}}}}
+  if(!best){for(let j=0;j<h.pts.length-1;j++){const a=h.pts[j],c=h.pts[j+1],dx=c.x-a.x,dy=c.y-a.y,l2=dx*dx+dy*dy;let t=l2?((q.x-a.x)*dx+(q.y-a.y)*dy)/l2:0;t=Math.max(0,Math.min(1,t));const px=a.x+t*dx,py=a.y+t*dy,d=Math.hypot(q.x-px,q.y-py);if(d<bd){bd=d;best={x:px,y:py}}}}
+  if(best){q.x=best.x;q.y=best.y}})})}
 function resolve(){
-  pg().wires.forEach(w=>{
+  const g0=pg();
+  g0.wires.forEach(w=>{
     [0,w.pts.length-1].forEach(ix=>{const p=w.pts[ix];if(!p||!p.r)return;
       if(p.r.pp!=null){const q=(pg().pps||[]).find(y=>y.id===p.r.pp);if(!q){delete p.r;return}if(Math.abs(q.x-p.x)>.01||Math.abs(q.y-p.y)>.01){const nb=w.pts[ix?ix-1:1];if(nb&&!nb.r){if(Math.abs(nb.x-p.x)<.5)nb.x=q.x;else if(Math.abs(nb.y-p.y)<.5)nb.y=q.y}p.x=q.x;p.y=q.y}return}
       const s=pg().syms.find(y=>y.id===p.r.s),d=s&&DD(s);
@@ -4652,12 +4670,15 @@ function resolve(){
       const q=ptPos(s,p.r.i);if(Math.abs(q.x-p.x)<.01&&Math.abs(q.y-p.y)<.01)return;
       const nb=w.pts[ix?ix-1:1];if(nb&&!nb.r){if(Math.abs(nb.x-p.x)<.5)nb.x=q.x;else if(Math.abs(nb.y-p.y)<.5)nb.y=q.y}
       p.x=q.x;p.y=q.y});
+  });
+  const fixShape=()=>g0.wires.forEach(w=>{
     for(let j=0;j<w.pts.length-1;j++){const a=w.pts[j],b=w.pts[j+1];if(Math.abs(a.x-b.x)>.5&&Math.abs(a.y-b.y)>.5){
       const pv=j>0?w.pts[j-1]:null,nx=j+2<w.pts.length?w.pts[j+2]:null;let hf=true;
       if(pv)hf=Math.abs(pv.y-a.y)<.5;else if(nx)hf=!(Math.abs(nx.y-b.y)<.5);
       w.pts.splice(j+1,0,hf?{x:b.x,y:a.y}:{x:a.x,y:b.y})}}
     if(!(drag&&drag.k==='seg'))tidy(w.pts);
   });
+  fixShape();attFix(g0);fixShape();attFix(g0);fixShape();attScan(g0);
 }
 /* selectie en eigenschappen */
 const find=id=>{const g=pg();return g.syms.find(x=>x.id===id)||g.wires.find(x=>x.id===id)||g.texts.find(x=>x.id===id)||(g.pots||[]).find(x=>x.id===id)||(g.pps||[]).find(x=>x.id===id)||(g.bhs||[]).find(x=>x.id===id)};
@@ -4785,7 +4806,26 @@ function uncutWires(g,gone){
     if(!(l1.r&&l1.r.s===s.id&&f2.r&&f2.r.s===s.id))return;
     const m={id:w1.id,pts:w1.pts.slice(0,-1).concat(w2.pts.slice(1))};if(w1.c)m.c=w1.c;else if(w2.c)m.c=w2.c;
     const ix=g.wires.indexOf(w1);g.wires.splice(ix,1,m);g.wires=g.wires.filter(x=>x!==w2)})})}
-function delSel(){if(!sel.size)return;pushU();const g=pg();(g.pps||[]).forEach(q=>{if(q.rf&&sel.has(q.id)){const P=refPartner(q);if(P){P.q.to=null;P.q.n=null}}});const gone=new Set(g.syms.filter(x=>sel.has(x.id)).map(x=>x.id)),gonePP=new Set((g.pps||[]).filter(x=>sel.has(x.id)).map(x=>x.id));uncutWires(g,gone);g.syms=g.syms.filter(x=>!sel.has(x.id));g.wires=g.wires.filter(x=>!sel.has(x.id)&&!x.pts.some(q=>q.r&&((q.r.s!=null&&gone.has(q.r.s))||(q.r.pp!=null&&gonePP.has(q.r.pp)))));g.texts=g.texts.filter(x=>!sel.has(x.id));g.pots=(g.pots||[]).filter(x=>!sel.has(x.id));g.pps=(g.pps||[]).filter(x=>!sel.has(x.id));g.bhs=(g.bhs||[]).filter(x=>!sel.has(x.id));sel.clear();resolve();save();render()}
+function delPiece(w){
+  if(!lastHit||lastHit.id!==w.id||w.pts.length<2)return false;
+  const g=pg(),nr=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)<.8;
+  const J=[];g.wires.forEach(o=>{if(o===w||o.pts.length<2)return;[o.pts[0],o.pts[o.pts.length-1]].forEach(q=>J.push({x:q.x,y:q.y}))});(g.pps||[]).forEach(q=>J.push({x:q.x,y:q.y}));
+  const out=[{...w.pts[0]}];
+  for(let j=0;j<w.pts.length-1;j++){const a=w.pts[j],c=w.pts[j+1];
+    const ins=J.filter(q=>!nr(q,a)&&!nr(q,c)&&wOn(q,{pts:[a,c]})>=0).sort((u,v)=>Math.hypot(u.x-a.x,u.y-a.y)-Math.hypot(v.x-a.x,v.y-a.y));
+    ins.forEach(q=>{if(!nr(q,out[out.length-1]))out.push({x:q.x,y:q.y})});out.push({...c})}
+  const cuts=[0];for(let k=1;k<out.length-1;k++)if(J.some(q=>nr(q,out[k])))cuts.push(k);cuts.push(out.length-1);
+  if(cuts.length<=2)return false;
+  let bi=0,bd=1e9;for(let i=0;i<out.length-1;i++){const a=out[i],c=out[i+1],vx=c.x-a.x,vy=c.y-a.y,l2=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((lastHit.x-a.x)*vx+(lastHit.y-a.y)*vy)/l2)),d=Math.hypot(lastHit.x-(a.x+t*vx),lastHit.y-(a.y+t*vy));if(d<bd){bd=d;bi=i}}
+  let ci=0;for(let i=0;i<cuts.length-1;i++)if(cuts[i]<=bi&&bi<cuts[i+1])ci=i;
+  pushU();
+  const base={};Object.keys(w).forEach(k=>{if(k!=='pts'&&k!=='id')base[k]=w[k]});
+  const keep=[];for(let i=0;i<cuts.length-1;i++){if(i===ci)continue;const pts=out.slice(cuts[i],cuts[i+1]+1);if(pts.length>=2)keep.push(pts)}
+  [...ATT.keys()].forEach(k=>{if(k.split('|')[2]===String(w.id))ATT.delete(k)});
+  const at=g.wires.indexOf(w);g.wires.splice(at,1,...keep.map((pts,i)=>Object.assign({},base,{id:i===0?w.id:B.nid++,pts})));
+  return true}
+function delSel(){if(sel.size===1){const wid=[...sel][0],w=pg().wires.find(x=>x.id===wid);if(w&&delPiece(w)){sel.clear();resolve();save();render();return}}
+  if(!sel.size)return;pushU();const g=pg();(g.pps||[]).forEach(q=>{if(q.rf&&sel.has(q.id)){const P=refPartner(q);if(P){P.q.to=null;P.q.n=null}}});const gone=new Set(g.syms.filter(x=>sel.has(x.id)).map(x=>x.id)),gonePP=new Set((g.pps||[]).filter(x=>sel.has(x.id)).map(x=>x.id));uncutWires(g,gone);g.syms=g.syms.filter(x=>!sel.has(x.id));g.wires=g.wires.filter(x=>!sel.has(x.id)&&!x.pts.some(q=>q.r&&((q.r.s!=null&&gone.has(q.r.s))||(q.r.pp!=null&&gonePP.has(q.r.pp)))));g.texts=g.texts.filter(x=>!sel.has(x.id));g.pots=(g.pots||[]).filter(x=>!sel.has(x.id));g.pps=(g.pps||[]).filter(x=>!sel.has(x.id));g.bhs=(g.bhs||[]).filter(x=>!sel.has(x.id));sel.clear();resolve();save();render()}
 function cmpUI(it,d){const c=d&&d.cmp&&CMPB[d.cmp.t];if(!c)return'';const o=it.opt||d.cmp.o||c.def;
   if(d.cmp.t==='cyl'||d.cmp.t==='rodl'){const m=Object.assign({},c.def,o),sel=(k,l)=>`<select data-cmpk="${k}">${l.map(([v,t])=>`<option value="${v}"${v===m[k]?' selected':''}>${esc(t)}</option>`).join('')}</select>`,cb=(k,t)=>`<label class="ck"><input type="checkbox" data-cmpk="${k}"${m[k]?' checked':''}> ${t}</label>`;
     return d.cmp.t==='cyl'?`<div class="cmp"><b>Cilinder</b><label>Werking ${sel('w',c.w)}</label><label>Buffering ${sel('b',c.bf)}</label>${m.b?`<label>Buffering aan ${sel('s',c.sd)}</label>`:''}<label>Opstelling ${sel('u',c.u2)}</label>${cb('m','Magneet')}${cb('d','Doorlopende zuigerstang')}${cb('z','Dubbele zuigerstang')}${cb('g','Geleiding')}</div>`
@@ -5117,7 +5157,7 @@ cv.addEventListener('pointerdown',e=>{
   {const hh=e.target.closest&&e.target.closest('[data-h]');if(hh&&mode==='sel'){pushU();drag={k:'rs',id:+hh.dataset.id2,h:hh.dataset.h};cv.setPointerCapture(e.pointerId);return}}
   const hit=e.target.closest('[data-id]');
   if(hit){
-    const id=+hit.dataset.id;
+    const id=+hit.dataset.id;lastHit={id,x:p.x,y:p.y};
     if(e.shiftKey||e.ctrlKey||e.metaKey){sel.has(id)?sel.delete(id):sel.add(id)}else if(!sel.has(id))sel=new Set([id]);
     {const w=pg().wires.find(x=>x.id===id);
      if(w&&sel.size===1&&sel.has(id)&&!(e.shiftKey||e.ctrlKey||e.metaKey)&&w.pts.length>=2){
