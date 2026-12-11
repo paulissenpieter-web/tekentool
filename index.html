@@ -7,7 +7,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="291">
+<meta name="app-version" content="292">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -848,6 +848,7 @@ html[data-stijl="zon"] .stk:hover{box-shadow:0 0 0 2px #f5a524!important}
             <button id="st-huis" class="stk"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 44V22L32 6l24 16v22zM26 44V30h12v14"/></svg><b>Huishoudelijk elektrisch schema</b><span>Eendraadsschema, situatieschema, legende.</span><i class="chip" data-st="huis"></i></button>
             <button id="st-pneu" class="stk"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="8" y="14" width="48" height="20"/><path d="M24 14v20M4 24h4M56 24h4M32 34v10"/></svg><b>(Elektro)pneumatisch schema</b><span>Pneumatisch en elektrisch schema, gekoppeld.</span><i class="chip" data-st="pneu"></i></button>
             <button id="st-bed" class="stk"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 12h16v24h16V12h24"/><circle cx="20" cy="12" r="2.6"/><circle cx="36" cy="36" r="2.6"/></svg><b>Bedradingsschema</b><span>Symbolen verbinden met draden op een blad.</span><i class="chip" data-st="bed"></i></button>
+            <button id="st-set" class="stk" type="button"><svg viewBox="0 0 64 48" aria-hidden="true"><circle cx="32" cy="24" r="8"/><path d="M32 6v6M32 36v6M14 24h6M44 24h6M19 11l4 4M41 33l4 4M19 37l4-4M41 15l4-4"/></svg><b>Instellingen</b><span>Kies de stijl van het programma.</span><i class="chip on" id="st-setc"></i></button>
           </div>
         </section>
         <section class="hc">
@@ -5439,16 +5440,19 @@ const $=id=>document.getElementById(id);
 const ST=[{id:'klassiek',naam:'Klassiek',sub:'De huidige lichte stijl',sw:['#eef0ec','#e9edf6','#1f5fbf','#eef0ec','#ffffff']}].concat([{"id":"fjord","naam":"Fjord","sub":"Licht en koel met blauwe balken","sw":["#1d4ed8","#f3f7fc","#2563eb","#eaf0f7","#ffffff"]},{"id":"studio","naam":"Studio donker","sub":"Antraciet met turquoise accent","sw":["#0c1015","#10151a","#2dd4bf","#12171d","#1b222b"]},{"id":"zand","naam":"Zandsteen","sub":"Warm crème met terracotta","sw":["#3a2e26","#f0e7da","#d9622b","#f4efe7","#fffdf9"]},{"id":"bos","naam":"Bos","sub":"Saliegroen met donkergroene balk","sw":["#14532d","#dbe8de","#15803d","#e8efe9","#fbfdfb"]},{"id":"indigo","naam":"Indigo verloop","sub":"Indigo-paarse verlopen, ronde knoppen","sw":["#5b2bd6","#ece9fb","#6d4aff","#f1f0fa","#ffffff"]},{"id":"oceaan","naam":"Oceaan","sub":"Frisse petrol- en turquoisetinten","sw":["#0f4c5c","#d7ecee","#0e8a96","#e6f4f4","#ffffff"]},{"id":"grafiet","naam":"Grafiet","sub":"Strak en zakelijk: grijstinten met oranje accent","sw":["#262626","#e2e2e2","#f97316","#ececec","#ffffff"]},{"id":"koraal","naam":"Koraal","sub":"Zacht roze en koraal, vrolijk en modern","sw":["#f0506e","#fbe3e4","#f0506e","#fdf1f0","#ffffff"]},{"id":"nacht","naam":"Middernacht","sub":"Diep marineblauw met zachte blauwpaarse gloed","sw":["#070b18","#0f1530","#7c9cff","#0b1020","#141a30"]},{"id":"zon","naam":"Zonsopgang","sub":"Marineblauwe balk met zonnig amber, duidelijk en vriendelijk","sw":["#1f2a44","#fdeec6","#f5a524","#fff8e6","#ffffff"]}]);
 let cur='klassiek';try{cur=localStorage.getItem('flux-stijl-v1')||'klassiek'}catch(e){}
 if(!ST.some(t=>t.id===cur))cur='klassiek';
-function apply(id){cur=id;const r=document.documentElement;if(id==='klassiek')r.removeAttribute('data-stijl');else r.setAttribute('data-stijl',id);
+var apply=function(id){cur=id;const r=document.documentElement;if(id==='klassiek')r.removeAttribute('data-stijl');else r.setAttribute('data-stijl',id);
   try{id==='klassiek'?localStorage.removeItem('flux-stijl-v1'):localStorage.setItem('flux-stijl-v1',id)}catch(e){}
   document.querySelectorAll('#in-stg .stc2').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id?'true':'false'));
-  try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+  try{window.dispatchEvent(new Event('resize'))}catch(e){}};
 $('in-stg').innerHTML=ST.map(t=>`<button type="button" class="stc2" data-id="${t.id}" aria-pressed="${t.id===cur}"><div class="pv"><i style="background:${t.sw[0]}"></i><i style="background:${t.sw[1]};opacity:.9"></i><div class="mid"><b style="background:${t.sw[1]}"></b><div class="cv" style="background:${t.sw[3]}"><u style="background:${t.sw[2]}"></u></div></div></div><b class="n">${t.naam}</b><span class="s">${t.sub}</span></button>`).join('');
 $('in-stg').onclick=e=>{const b=e.target.closest('.stc2');if(b)apply(b.dataset.id)};
 const d=$('inst');
 $('t-set').onclick=()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
 $('in-x').onclick=()=>{try{d.close()}catch(e){d.removeAttribute('open')}};
 d.addEventListener('click',e=>{if(e.target===d)$('in-x').click()});
+const chip=()=>{const t=ST.find(x=>x.id===cur);const c=$('st-setc');if(c&&t)c.textContent='Stijl: '+t.naam};
+const _ap=apply;apply=function(id){_ap(id);chip()};chip();
+$('st-set').onclick=()=>$('t-set').click();
 window.__stijl={apply,list:()=>ST.map(t=>t.id)};
 })();
 </script>
