@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="nl">
 <head>
+<script>try{var __s=localStorage.getItem("flux-stijl-v1");if(__s)document.documentElement.setAttribute("data-stijl",__s)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="290">
+<meta name="app-version" content="291">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -534,7 +535,7 @@ body.m-bed #t-sch,body.m-bed #t-sit,body.m-bed #t-leg,body.m-pneu #t-sch,body.m-
 body:not(.m-bed):not(.m-pneu) #t-bed{display:none}
 body:not(.m-pneu) #t-el{display:none}
 #tab-bed.kp [data-tool=pot],#tab-bed.kp [data-tool=pp],#tab-bed.kp [data-tool=rf]{display:none}
-.tabs #t-home{margin-left:auto;font-size:13px;color:var(--mute)}.tabs #t-home+.adm{margin-left:0}
+.tabs #t-home{margin-left:0;color:var(--mute)}
 #bcv .by .sh{vector-effect:none}
 #bcv .by.on .sh{stroke:var(--acc)}#bcv .by.on .sh.f{fill:var(--acc)}
 #bcv .by{cursor:move}#bcv .bbl,.bcvp .bbl{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:8 5}
@@ -575,6 +576,246 @@ main:has(#tab-sch:not([hidden])) .tabs,main:has(#tab-sit:not([hidden])) .tabs,ma
 main:has(#tab-sch:not([hidden])) .stool,main:has(#tab-sit:not([hidden])) .stool,main:has(#tab-bed:not([hidden])) .stool{position:sticky;top:32px;z-index:40;margin-top:0}
 .trw{display:inline-flex;align-items:center;gap:6px;margin-left:auto}.trw .trr{width:80px}.trw[hidden]{display:none}.trb[aria-pressed=true]{background:var(--acc);color:#fff}.trb[aria-pressed=true] svg{stroke:#fff}
 .otx{cursor:move}
+</style>
+<style id="stijlen-css">
+/* ===== Stijlen (instelbaar via Instellingen) ===== */
+html[data-stijl] .tabs{height:48px!important;padding:0 16px!important;gap:2px!important;margin:0!important;align-items:center!important}
+html[data-stijl] .tabs button{height:36px!important;padding:0 14px!important;border:0!important;border-radius:10px!important;transition:all .15s;font-size:14px}
+html[data-stijl] .tabs button[aria-current=true]{font-weight:600}
+html[data-stijl] .tabs #t-sym{order:100;margin-left:auto!important;height:34px!important}
+html[data-stijl] .stool{box-sizing:border-box!important;padding:0 16px!important;margin:0!important;gap:2px!important;border-width:0 0 1px!important;border-style:solid!important}
+html[data-stijl] .stool button{height:54px;padding:4px 7px!important;font-size:11.5px!important;border-radius:10px!important;min-width:44px;transition:background .15s}
+html[data-stijl] .stool button svg{width:22px!important;height:22px!important}
+html[data-stijl] .stool label{font-size:12px}
+html[data-stijl] .stool input{height:30px;padding:2px 8px}
+html[data-stijl] #tab-sit .stool .pgb button{height:24px;font-size:12px!important}
+html[data-stijl] .pal.pal2{grid-template-columns:76px minmax(0,1fr)!important}
+html[data-stijl] #tab-sit .pal.pal2,html[data-stijl] #tab-bed .pal.pal2{grid-template-columns:76px minmax(0,1fr)!important}
+html[data-stijl] #tab-sit .og,html[data-stijl] #tab-bed .og{grid-template-columns:306px minmax(0,1fr)!important}
+html[data-stijl] .pcs{width:76px}
+html[data-stijl] .pcb{border-radius:12px!important;margin:5px 6px;width:64px;border:0!important;padding:8px 2px 6px!important;transition:all .15s}
+html[data-stijl] #tab-sit .pcb,html[data-stijl] #tab-bed .pcb{padding:8px 2px 6px!important}
+html[data-stijl] main:has(#tab-leg:not([hidden])),html[data-stijl] main:has(#tab-prn:not([hidden])){max-width:none!important;padding:0!important;margin:0!important}
+html[data-stijl] #tab-leg,html[data-stijl] #tab-prn{padding:0 0 24px}
+html[data-stijl] #tab-leg::before,html[data-stijl] #tab-prn::before{display:flex;align-items:center;height:68px;padding:0 20px;font-size:18px;font-weight:600;box-sizing:border-box;border-bottom:1px solid var(--line);margin-bottom:18px}
+html[data-stijl] #tab-leg::before{content:'Legende'}
+html[data-stijl] #tab-prn::before{content:'Afdrukken'}
+html[data-stijl] #tab-leg>*:not(.lgc),html[data-stijl] #tab-prn>*{margin-left:24px;margin-right:24px}
+html[data-stijl] #tab-prn>h1,html[data-stijl] #tab-prn>.lead{display:none}
+html[data-stijl] button,html[data-stijl] input,html[data-stijl] textarea,html[data-stijl] select{transition:background .15s,border-color .15s,box-shadow .15s}
+html[data-stijl] main:has(#tab-leg:not([hidden])) .tabs,html[data-stijl] main:has(#tab-prn:not([hidden])) .tabs{padding:0 16px!important;margin:0!important;max-width:none!important;width:100%!important;box-sizing:border-box}
+html[data-stijl] .stool .pgb button{height:25px!important;min-width:0;flex-direction:row!important;gap:6px;padding:0 8px!important;font-size:12px!important}
+html[data-stijl] .stool .pgb{gap:0}
+@media (min-width:1300px){
+html[data-stijl] .stool{height:68px!important;min-height:68px!important;max-height:68px;flex-wrap:nowrap!important;overflow:hidden}
+}
+@media (max-width:1299px){
+html[data-stijl] .stool{min-height:68px!important;flex-wrap:wrap!important;padding:4px 16px!important}
+}
+/* Fjord */
+:root[data-stijl="fjord"]{--bg:#eaf0f7;--panel:#ffffff;--ink:#14263d;--mute:#5f7189;--line:#d3deeb;--grid:#e3ebf4;--acc:#2563eb;--onacc:#fff;--strip:#e1eaf6;--selrow:#e0ecff}
+html[data-stijl="fjord"] body{background:var(--bg)}
+html[data-stijl="fjord"] .tabs{background:linear-gradient(180deg,#1e3a8a,#1d4ed8)!important;border:0!important;box-shadow:0 2px 8px rgba(20,40,100,.25)}
+html[data-stijl="fjord"] .tabs button{color:#cfe0ff!important;background:transparent!important}
+html[data-stijl="fjord"] .tabs button:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
+html[data-stijl="fjord"] .tabs button[aria-current=true]{background:#fff!important;color:#1d4ed8!important}
+html[data-stijl="fjord"] .tabs #t-sym{background:#fff!important;color:#1d4ed8!important;border:0!important}
+html[data-stijl="fjord"] .tabs .mute,html[data-stijl="fjord"] #t-sav,html[data-stijl="fjord"] #t-ver,html[data-stijl="fjord"] .tabs .adm{color:#a9c1f0!important}
+html[data-stijl="fjord"] .stool{background:#fff!important;border-color:var(--line)!important;box-shadow:0 2px 6px rgba(30,60,120,.07)}
+html[data-stijl="fjord"] .stool button:hover{background:#eaf1ff!important}
+html[data-stijl="fjord"] .stool button[aria-pressed=true]{background:#2563eb!important;color:#fff!important}
+html[data-stijl="fjord"] .pcs{background:#f3f7fc!important}
+html[data-stijl="fjord"] .pcb[aria-pressed=true]{background:#2563eb!important;color:#fff!important;box-shadow:0 4px 10px rgba(37,99,235,.35)!important}
+html[data-stijl="fjord"] .pcb:hover{background:#e3ecfb}
+html[data-stijl="fjord"] button.pri{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important;border-radius:10px!important}
+html[data-stijl="fjord"] .hc,html[data-stijl="fjord"] .stk,html[data-stijl="fjord"] #prj-new{border-radius:16px!important;box-shadow:0 4px 18px rgba(30,60,120,.08);border-color:#dbe5f2!important}
+html[data-stijl="fjord"] .stk:hover{box-shadow:0 8px 22px rgba(37,99,235,.2)!important;transform:translateY(-2px)}
+/* Studio donker */
+:root[data-stijl="studio"]{color-scheme:dark;--bg:#12171d;--panel:#1b222b;--ink:#e8eef4;--mute:#8fa0b1;--line:#2c3743;--grid:#222b35;--acc:#2dd4bf;--onacc:#06231f;--strip:#161c23;--selrow:#1f3a38;--pt:#ff6b5a}
+html[data-stijl="studio"] body{background:var(--bg)}
+html[data-stijl="studio"] .tabs{background:#0c1015!important;border:0!important;border-bottom:1px solid #26303b!important}
+html[data-stijl="studio"] .tabs button{color:#8fa0b1!important;background:transparent!important}
+html[data-stijl="studio"] .tabs button:hover{background:#1b222b!important;color:#fff!important}
+html[data-stijl="studio"] .tabs button[aria-current=true]{background:#1b222b!important;color:#2dd4bf!important;box-shadow:inset 0 -2px 0 #2dd4bf}
+html[data-stijl="studio"] .tabs #t-sym{background:transparent!important;border:1.5px solid #2dd4bf!important;color:#2dd4bf!important}
+html[data-stijl="studio"] .stool{background:#161c23!important;border-color:#26303b!important}
+html[data-stijl="studio"] .stool button{color:#c8d3de!important}
+html[data-stijl="studio"] .stool button:hover{background:#222c37!important}
+html[data-stijl="studio"] .stool button[aria-pressed=true]{background:#2dd4bf!important;color:#06231f!important}
+html[data-stijl="studio"] .pcs{background:#10151a!important}
+html[data-stijl="studio"] .pcb{color:#8fa0b1!important}
+html[data-stijl="studio"] .pcb:hover{background:#1b222b!important}
+html[data-stijl="studio"] .pcb[aria-pressed=true]{background:#2dd4bf!important;color:#06231f!important;box-shadow:0 0 14px rgba(45,212,191,.35)!important}
+html[data-stijl="studio"] .pal.pal2,html[data-stijl="studio"] .pal{background:#161c23!important}
+html[data-stijl="studio"] button.pri{background:#2dd4bf!important;border-color:#2dd4bf!important;color:#06231f!important;border-radius:10px!important}
+html[data-stijl="studio"] button{background:#222b36;color:#e8eef4;border-color:#34414f}
+html[data-stijl="studio"] .hc,html[data-stijl="studio"] .stk,html[data-stijl="studio"] #prj-new{border-radius:14px!important;border-color:#2c3743!important;background:#1b222b!important}
+html[data-stijl="studio"] .stk:hover{box-shadow:0 0 0 2px #2dd4bf!important}
+html[data-stijl="studio"] .sheet{color-scheme:light}
+/* Zandsteen */
+:root[data-stijl="zand"]{--bg:#f4efe7;--panel:#fffdf9;--ink:#33281f;--mute:#85766a;--line:#e3d8c9;--grid:#ece3d6;--acc:#d9622b;--onacc:#fff;--strip:#efe6d9;--selrow:#fbe6d6}
+html[data-stijl="zand"] body{background:var(--bg)}
+html[data-stijl="zand"] .tabs{background:#3a2e26!important;border:0!important}
+html[data-stijl="zand"] .tabs button{color:#d9c9b8!important;background:transparent!important}
+html[data-stijl="zand"] .tabs button:hover{background:rgba(255,255,255,.1)!important;color:#fff!important}
+html[data-stijl="zand"] .tabs button[aria-current=true]{background:#d9622b!important;color:#fff!important}
+html[data-stijl="zand"] .tabs #t-sym{background:#fffdf9!important;color:#b94a18!important;border:0!important}
+html[data-stijl="zand"] .tabs .mute,html[data-stijl="zand"] #t-sav,html[data-stijl="zand"] #t-ver,html[data-stijl="zand"] .tabs .adm{color:#b9a794!important}
+html[data-stijl="zand"] .stool{background:#fffdf9!important;border-color:var(--line)!important}
+html[data-stijl="zand"] .stool button:hover{background:#f7ead9!important}
+html[data-stijl="zand"] .stool button[aria-pressed=true]{background:#d9622b!important;color:#fff!important}
+html[data-stijl="zand"] .pcs{background:#f0e7da!important}
+html[data-stijl="zand"] .pcb:hover{background:#e8dccb}
+html[data-stijl="zand"] .pcb[aria-pressed=true]{background:#d9622b!important;color:#fff!important;box-shadow:0 3px 8px rgba(217,98,43,.35)!important}
+html[data-stijl="zand"] button.pri{background:#d9622b!important;border-color:#d9622b!important;color:#fff!important;border-radius:999px!important;padding:6px 18px}
+html[data-stijl="zand"] .hc,html[data-stijl="zand"] .stk,html[data-stijl="zand"] #prj-new{border-radius:18px!important;box-shadow:0 3px 14px rgba(90,60,30,.08);border-color:#e6dccd!important}
+html[data-stijl="zand"] .stk:hover{box-shadow:0 0 0 2px #d9622b!important}
+/* Bos */
+:root[data-stijl="bos"]{--bg:#e8efe9;--panel:#fbfdfb;--ink:#1c2e24;--mute:#5d7366;--line:#cfdcd2;--grid:#dde8e0;--acc:#15803d;--onacc:#fff;--strip:#dce8df;--selrow:#d9f0e0}
+html[data-stijl="bos"] body{background:var(--bg)}
+html[data-stijl="bos"] .tabs{background:#14532d!important;border:0!important}
+html[data-stijl="bos"] .tabs button{color:#bfe3cc!important;background:transparent!important}
+html[data-stijl="bos"] .tabs button:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
+html[data-stijl="bos"] .tabs button[aria-current=true]{background:#dcfce7!important;color:#14532d!important}
+html[data-stijl="bos"] .tabs #t-sym{background:#4ade80!important;color:#052e16!important;border:0!important}
+html[data-stijl="bos"] .tabs .mute,html[data-stijl="bos"] #t-sav,html[data-stijl="bos"] #t-ver,html[data-stijl="bos"] .tabs .adm{color:#9fd1b1!important}
+html[data-stijl="bos"] .stool{background:#f4faf5!important;border-color:var(--line)!important}
+html[data-stijl="bos"] .stool button:hover{background:#dcefe1!important}
+html[data-stijl="bos"] .stool button[aria-pressed=true]{background:#15803d!important;color:#fff!important}
+html[data-stijl="bos"] .pcs{background:#dbe8de!important}
+html[data-stijl="bos"] .pcb:hover{background:#cfe0d4}
+html[data-stijl="bos"] .pcb[aria-pressed=true]{background:#15803d!important;color:#fff!important;box-shadow:0 3px 9px rgba(21,128,61,.35)!important}
+html[data-stijl="bos"] button.pri{background:#15803d!important;border-color:#15803d!important;color:#fff!important;border-radius:10px!important}
+html[data-stijl="bos"] .hc,html[data-stijl="bos"] .stk,html[data-stijl="bos"] #prj-new{border-radius:14px!important;border-color:#cfdcd2!important;box-shadow:0 2px 10px rgba(20,80,40,.07)}
+html[data-stijl="bos"] .stk:hover{box-shadow:0 0 0 2px #15803d!important}
+/* Indigo verloop */
+:root[data-stijl="indigo"]{--bg:#f1f0fa;--panel:#ffffff;--ink:#1f1b3a;--mute:#6b6890;--line:#dcd9f0;--grid:#e8e6f6;--acc:#6d4aff;--onacc:#fff;--strip:#e9e6fb;--selrow:#ece7ff}
+html[data-stijl="indigo"] body{background:linear-gradient(180deg,#f1f0fa,#e8e5f9)}
+html[data-stijl="indigo"] .tabs{background:linear-gradient(90deg,#3b2bd6,#7c3aed 60%,#c026d3)!important;border:0!important;box-shadow:0 3px 12px rgba(80,40,200,.3)}
+html[data-stijl="indigo"] .tabs button{color:#e7defe!important;background:transparent!important}
+html[data-stijl="indigo"] .tabs button:hover{background:rgba(255,255,255,.16)!important;color:#fff!important}
+html[data-stijl="indigo"] .tabs button[aria-current=true]{background:rgba(255,255,255,.95)!important;color:#5b21b6!important}
+html[data-stijl="indigo"] .tabs #t-sym{background:#fff!important;color:#6d28d9!important;border:0!important}
+html[data-stijl="indigo"] .tabs .mute,html[data-stijl="indigo"] #t-sav,html[data-stijl="indigo"] #t-ver,html[data-stijl="indigo"] .tabs .adm{color:#d6c6fb!important}
+html[data-stijl="indigo"] .stool{background:rgba(255,255,255,.9)!important;border-color:var(--line)!important}
+html[data-stijl="indigo"] .stool button:hover{background:#efeaff!important}
+html[data-stijl="indigo"] .stool button[aria-pressed=true]{background:linear-gradient(135deg,#6d4aff,#a855f7)!important;color:#fff!important}
+html[data-stijl="indigo"] .pcs{background:#ece9fb!important}
+html[data-stijl="indigo"] .pcb:hover{background:#ddd8f7}
+html[data-stijl="indigo"] .pcb[aria-pressed=true]{background:linear-gradient(135deg,#6d4aff,#a855f7)!important;color:#fff!important;box-shadow:0 5px 12px rgba(109,74,255,.4)!important}
+html[data-stijl="indigo"] button.pri{background:linear-gradient(135deg,#6d4aff,#a855f7)!important;border:0!important;color:#fff!important;border-radius:999px!important;padding:7px 20px}
+html[data-stijl="indigo"] .hc,html[data-stijl="indigo"] .stk,html[data-stijl="indigo"] #prj-new{border-radius:20px!important;border-color:#e2dff4!important;box-shadow:0 6px 22px rgba(80,50,200,.1)}
+html[data-stijl="indigo"] .stk:hover{box-shadow:0 10px 26px rgba(109,74,255,.25)!important;transform:translateY(-2px)}
+/* Oceaan */
+:root[data-stijl="oceaan"]{--bg:#e6f4f4;--panel:#ffffff;--ink:#0f2a30;--mute:#55767c;--line:#c5dfe0;--grid:#d6eaeb;--acc:#0e8a96;--onacc:#fff;--strip:#d7ecee;--selrow:#d3f1f3}
+html[data-stijl="oceaan"] body{background:var(--bg)}
+html[data-stijl="oceaan"] .tabs{background:linear-gradient(90deg,#0f4c5c,#0e7490)!important;border:0!important;box-shadow:0 2px 8px rgba(10,60,80,.25)}
+html[data-stijl="oceaan"] .tabs button{color:#bfe4ea!important;background:transparent!important}
+html[data-stijl="oceaan"] .tabs button:hover{background:rgba(255,255,255,.14)!important;color:#fff!important}
+html[data-stijl="oceaan"] .tabs button[aria-current=true]{background:#fff!important;color:#0e6f7c!important}
+html[data-stijl="oceaan"] .tabs #t-sym{background:#5eead4!important;color:#042f2e!important;border:0!important}
+html[data-stijl="oceaan"] .tabs .mute,html[data-stijl="oceaan"] #t-sav,html[data-stijl="oceaan"] #t-ver,html[data-stijl="oceaan"] .tabs .adm{color:#9fd3dc!important}
+html[data-stijl="oceaan"] .stool{background:#fff!important;border-color:var(--line)!important}
+html[data-stijl="oceaan"] .stool button:hover{background:#e2f4f5!important}
+html[data-stijl="oceaan"] .stool button[aria-pressed=true]{background:#0e8a96!important;color:#fff!important}
+html[data-stijl="oceaan"] .pcs{background:#d7ecee!important}
+html[data-stijl="oceaan"] .pcb:hover{background:#c5e1e4}
+html[data-stijl="oceaan"] .pcb[aria-pressed=true]{background:#0e8a96!important;color:#fff!important;box-shadow:0 4px 10px rgba(14,138,150,.35)!important}
+html[data-stijl="oceaan"] button.pri{background:#0e8a96!important;border-color:#0e8a96!important;color:#fff!important;border-radius:12px!important}
+html[data-stijl="oceaan"] .hc,html[data-stijl="oceaan"] .stk,html[data-stijl="oceaan"] #prj-new,html[data-stijl="oceaan"] #inst{border-radius:16px!important;box-shadow:0 4px 16px rgba(10,80,90,.09);border-color:#c9e2e3!important}
+html[data-stijl="oceaan"] .stk:hover{box-shadow:0 0 0 2px #0e8a96!important}
+/* Grafiet */
+:root[data-stijl="grafiet"]{--bg:#ececec;--panel:#ffffff;--ink:#1a1a1a;--mute:#6b6b6b;--line:#d4d4d4;--grid:#e2e2e2;--acc:#f97316;--onacc:#fff;--strip:#e2e2e2;--selrow:#ffe9d6}
+html[data-stijl="grafiet"] body{background:var(--bg)}
+html[data-stijl="grafiet"] .tabs{background:#262626!important;border:0!important}
+html[data-stijl="grafiet"] .tabs button{color:#b5b5b5!important;background:transparent!important;border-radius:6px!important}
+html[data-stijl="grafiet"] .tabs button:hover{background:#3a3a3a!important;color:#fff!important}
+html[data-stijl="grafiet"] .tabs button[aria-current=true]{background:#f97316!important;color:#fff!important}
+html[data-stijl="grafiet"] .tabs #t-sym{background:#fff!important;color:#1a1a1a!important;border:0!important}
+html[data-stijl="grafiet"] .tabs .mute,html[data-stijl="grafiet"] #t-sav,html[data-stijl="grafiet"] #t-ver,html[data-stijl="grafiet"] .tabs .adm{color:#8a8a8a!important}
+html[data-stijl="grafiet"] .stool{background:#fafafa!important;border-color:var(--line)!important}
+html[data-stijl="grafiet"] .stool button{border-radius:6px!important}
+html[data-stijl="grafiet"] .stool button:hover{background:#ececec!important}
+html[data-stijl="grafiet"] .stool button[aria-pressed=true]{background:#262626!important;color:#fff!important}
+html[data-stijl="grafiet"] .pcs{background:#e2e2e2!important}
+html[data-stijl="grafiet"] .pcb{border-radius:6px!important}
+html[data-stijl="grafiet"] .pcb:hover{background:#d4d4d4}
+html[data-stijl="grafiet"] .pcb[aria-pressed=true]{background:#262626!important;color:#fff!important;box-shadow:inset 3px 0 0 #f97316!important}
+html[data-stijl="grafiet"] button.pri{background:#f97316!important;border-color:#f97316!important;color:#fff!important;border-radius:6px!important}
+html[data-stijl="grafiet"] button,html[data-stijl="grafiet"] input:not([type=checkbox]),html[data-stijl="grafiet"] textarea,html[data-stijl="grafiet"] select{border-radius:6px!important}
+html[data-stijl="grafiet"] .hc,html[data-stijl="grafiet"] .stk,html[data-stijl="grafiet"] #prj-new,html[data-stijl="grafiet"] #inst{border-radius:8px!important;border-color:#d4d4d4!important}
+html[data-stijl="grafiet"] .stk:hover{box-shadow:0 0 0 2px #f97316!important}
+/* Koraal */
+:root[data-stijl="koraal"]{--bg:#fdf1f0;--panel:#ffffff;--ink:#3a2330;--mute:#8f6f7a;--line:#f2d8d8;--grid:#f6e5e4;--acc:#f0506e;--onacc:#fff;--strip:#fbe3e4;--selrow:#ffe3e8}
+html[data-stijl="koraal"] body{background:var(--bg)}
+html[data-stijl="koraal"] .tabs{background:linear-gradient(90deg,#ff7a85,#f0506e)!important;border:0!important;box-shadow:0 3px 10px rgba(240,80,110,.28)}
+html[data-stijl="koraal"] .tabs button{color:#ffe3e8!important;background:transparent!important;border-radius:999px!important}
+html[data-stijl="koraal"] .tabs button:hover{background:rgba(255,255,255,.2)!important;color:#fff!important}
+html[data-stijl="koraal"] .tabs button[aria-current=true]{background:#fff!important;color:#d6355a!important}
+html[data-stijl="koraal"] .tabs #t-sym{background:#fff!important;color:#d6355a!important;border:0!important}
+html[data-stijl="koraal"] .tabs .mute,html[data-stijl="koraal"] #t-sav,html[data-stijl="koraal"] #t-ver,html[data-stijl="koraal"] .tabs .adm{color:#ffd0d8!important}
+html[data-stijl="koraal"] .stool{background:#fff!important;border-color:var(--line)!important}
+html[data-stijl="koraal"] .stool button:hover{background:#ffeef0!important}
+html[data-stijl="koraal"] .stool button[aria-pressed=true]{background:#f0506e!important;color:#fff!important}
+html[data-stijl="koraal"] .pcs{background:#fbe3e4!important}
+html[data-stijl="koraal"] .pcb:hover{background:#f7d3d6}
+html[data-stijl="koraal"] .pcb[aria-pressed=true]{background:#f0506e!important;color:#fff!important;box-shadow:0 4px 10px rgba(240,80,110,.4)!important}
+html[data-stijl="koraal"] button.pri{background:#f0506e!important;border-color:#f0506e!important;color:#fff!important;border-radius:999px!important;padding:6px 18px}
+html[data-stijl="koraal"] .hc,html[data-stijl="koraal"] .stk,html[data-stijl="koraal"] #prj-new,html[data-stijl="koraal"] #inst{border-radius:22px!important;box-shadow:0 6px 20px rgba(200,80,100,.1);border-color:#f4dcdc!important}
+html[data-stijl="koraal"] .stk:hover{box-shadow:0 8px 24px rgba(240,80,110,.28)!important;transform:translateY(-2px)}
+/* Middernacht */
+:root[data-stijl="nacht"]{color-scheme:dark;--bg:#0b1020;--panel:#141a30;--ink:#e7ebff;--mute:#8d97c4;--line:#263056;--grid:#18203d;--acc:#7c9cff;--onacc:#0b1020;--strip:#0f1530;--selrow:#222c57;--pt:#ff7a8a}
+html[data-stijl="nacht"] body{background:var(--bg)}
+html[data-stijl="nacht"] .tabs{background:#070b18!important;border:0!important;border-bottom:1px solid #1d2646!important}
+html[data-stijl="nacht"] .tabs button{color:#8d97c4!important;background:transparent!important}
+html[data-stijl="nacht"] .tabs button:hover{background:#141a30!important;color:#fff!important}
+html[data-stijl="nacht"] .tabs button[aria-current=true]{background:linear-gradient(135deg,#3b5bdb,#7c4dff)!important;color:#fff!important;box-shadow:0 0 16px rgba(124,156,255,.35)}
+html[data-stijl="nacht"] .tabs #t-sym{background:transparent!important;border:1.5px solid #7c9cff!important;color:#a9bcff!important}
+html[data-stijl="nacht"] .stool{background:#0f1530!important;border-color:#1d2646!important}
+html[data-stijl="nacht"] .stool button{color:#cbd3f5!important}
+html[data-stijl="nacht"] .stool button:hover{background:#1a2248!important}
+html[data-stijl="nacht"] .stool button[aria-pressed=true]{background:linear-gradient(135deg,#3b5bdb,#7c4dff)!important;color:#fff!important}
+html[data-stijl="nacht"] .pcs{background:#0a0f20!important}
+html[data-stijl="nacht"] .pcb{color:#8d97c4!important}
+html[data-stijl="nacht"] .pcb:hover{background:#141a30!important}
+html[data-stijl="nacht"] .pcb[aria-pressed=true]{background:linear-gradient(135deg,#3b5bdb,#7c4dff)!important;color:#fff!important;box-shadow:0 0 16px rgba(124,156,255,.4)!important}
+html[data-stijl="nacht"] .pal.pal2,html[data-stijl="nacht"] .pal{background:#0f1530!important}
+html[data-stijl="nacht"] button.pri{background:linear-gradient(135deg,#3b5bdb,#7c4dff)!important;border:0!important;color:#fff!important;border-radius:12px!important}
+html[data-stijl="nacht"] button{background:#1a2248;color:#e7ebff;border-color:#2c3866}
+html[data-stijl="nacht"] .hc,html[data-stijl="nacht"] .stk,html[data-stijl="nacht"] #prj-new,html[data-stijl="nacht"] #inst{border-radius:16px!important;border-color:#263056!important;background:#141a30!important}
+html[data-stijl="nacht"] .stk:hover{box-shadow:0 0 0 2px #7c9cff!important}
+html[data-stijl="nacht"] .sheet{color-scheme:light}
+/* Zonsopgang */
+:root[data-stijl="zon"]{--bg:#fff8e6;--panel:#ffffff;--ink:#1f2a44;--mute:#6b7491;--line:#f0e2b8;--grid:#f6ecca;--acc:#d98a00;--onacc:#1f2a44;--strip:#fdeec6;--selrow:#ffeab8}
+html[data-stijl="zon"] body{background:var(--bg)}
+html[data-stijl="zon"] .tabs{background:#1f2a44!important;border:0!important}
+html[data-stijl="zon"] .tabs button{color:#c3cae0!important;background:transparent!important}
+html[data-stijl="zon"] .tabs button:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
+html[data-stijl="zon"] .tabs button[aria-current=true]{background:#f5a524!important;color:#1f2a44!important}
+html[data-stijl="zon"] .tabs #t-sym{background:#f5a524!important;color:#1f2a44!important;border:0!important}
+html[data-stijl="zon"] .tabs .mute,html[data-stijl="zon"] #t-sav,html[data-stijl="zon"] #t-ver,html[data-stijl="zon"] .tabs .adm{color:#9aa4c4!important}
+html[data-stijl="zon"] .stool{background:#fff!important;border-color:var(--line)!important}
+html[data-stijl="zon"] .stool button:hover{background:#fff2d1!important}
+html[data-stijl="zon"] .stool button[aria-pressed=true]{background:#f5a524!important;color:#1f2a44!important}
+html[data-stijl="zon"] .pcs{background:#fdeec6!important}
+html[data-stijl="zon"] .pcb:hover{background:#fbe3a8}
+html[data-stijl="zon"] .pcb[aria-pressed=true]{background:#f5a524!important;color:#1f2a44!important;box-shadow:0 4px 10px rgba(245,165,36,.4)!important}
+html[data-stijl="zon"] button.pri{background:#f5a524!important;border-color:#f5a524!important;color:#1f2a44!important;border-radius:12px!important;font-weight:600}
+html[data-stijl="zon"] .hc,html[data-stijl="zon"] .stk,html[data-stijl="zon"] #prj-new,html[data-stijl="zon"] #inst{border-radius:16px!important;box-shadow:0 3px 14px rgba(120,90,10,.09);border-color:#f0e2b8!important}
+html[data-stijl="zon"] .stk:hover{box-shadow:0 0 0 2px #f5a524!important}
+#inst{border:1px solid var(--line);border-radius:14px;padding:0;background:var(--panel);color:var(--ink);width:min(760px,94vw);max-height:92vh}
+#inst::backdrop{background:rgba(0,0,0,.45)}
+#inst .ih{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}#inst .ih h2{margin:0;font-size:18px}
+#inst .ib{padding:16px 20px 20px;overflow:auto;max-height:calc(92vh - 70px)}
+#inst h3{margin:0 0 4px;font-size:15px}#inst .ib>p{margin:0 0 12px;font-size:13px}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.stc2{display:flex;flex-direction:column;gap:6px;text-align:left;padding:8px;border-radius:12px;border:2px solid var(--line);background:var(--panel);cursor:pointer}
+.stc2[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.stc2 .pv{display:grid;grid-template-rows:12px 14px 1fr;height:74px;border-radius:7px;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+.stc2 .pv i{display:block}.stc2 .pv .mid{display:grid;grid-template-columns:16px 1fr}
+.stc2 .pv .mid b{display:block}.stc2 .pv .cv{position:relative}.stc2 .pv .cv u{position:absolute;right:6px;bottom:5px;width:18px;height:8px;border-radius:4px;display:block}
+.stc2 b.n{font-size:14px;font-weight:600}.stc2 span.s{font-size:12px;color:var(--mute);line-height:1.3}
+.tabs #t-set{padding:0 10px!important;display:inline-flex;align-items:center}.tabs #t-set svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -625,6 +866,14 @@ main:has(#tab-sch:not([hidden])) .stool,main:has(#tab-sit:not([hidden])) .stool,
     </details>
   </div>
 </div>
+<dialog id="inst" aria-labelledby="in-t">
+  <div class="ih"><h2 id="in-t">Instellingen</h2><button type="button" id="in-x" aria-label="Sluiten">Sluiten</button></div>
+  <div class="ib">
+    <h3>Stijl van het programma</h3>
+    <p class="mute">Kies kleuren voor balken, knoppen en achtergronden. De keuze wordt onthouden op deze computer.</p>
+    <div class="stg" id="in-stg"></div>
+  </div>
+</dialog>
 <dialog id="prj-new" aria-labelledby="pn-t">
   <form method="dialog" id="pn-f">
     <h2 id="pn-t" style="margin:0 0 10px">Nieuw project</h2>
@@ -653,7 +902,7 @@ main:has(#tab-sch:not([hidden])) .stool,main:has(#tab-sit:not([hidden])) .stool,
   </div>
 </dialog>
 <main>
-  <nav class="tabs" aria-label="Onderdelen"><button id="t-sym" title="Open de symbolenbibliotheek">Symbolen</button><button id="t-sch">Eendraadsschema</button><button id="t-sit">Situatieschema</button><button id="t-leg">Legende</button><button id="t-bed">Schema</button><button id="t-el">Elektrisch schema</button><button id="t-prn">Afdrukken</button><button id="t-home"></button><span id="t-sav" aria-live="polite"></span><span id="t-ver" class="mute" style="align-self:center;font-size:12px;margin:0 8px" title="Versie van het programma"></span><button id="t-upd" hidden title="Laad een nieuw programmabestand (index.html) om het Windows-programma bij te werken">Bijwerken</button><button id="adm" class="adm" aria-pressed="false" title="Inloggen als beheerder of bijdrager">Inloggen</button></nav>
+  <nav class="tabs" aria-label="Onderdelen"><button id="t-sym" title="Open de symbolenbibliotheek">Symbolen</button><button id="t-sch">Eendraadsschema</button><button id="t-sit">Situatieschema</button><button id="t-leg">Legende</button><button id="t-bed">Schema</button><button id="t-el">Elektrisch schema</button><button id="t-prn">Afdrukken</button><button id="t-home"></button><span id="t-sav" aria-live="polite"></span><span id="t-ver" class="mute" style="align-self:center;font-size:12px;margin:0 8px" title="Versie van het programma"></span><button id="t-upd" hidden title="Laad een nieuw programmabestand (index.html) om het Windows-programma bij te werken">Bijwerken</button><button id="t-set" title="Instellingen: stijl van het programma" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button id="adm" class="adm" aria-pressed="false" title="Inloggen als beheerder of bijdrager">Inloggen</button></nav>
 
   <section id="tab-sch" hidden>
     <div class="stool">
@@ -5181,6 +5430,26 @@ home();syncName();
     if(api.onOpenFile)api.onOpenFile(f=>{if(f)openText(f.text,f.name)});
   }
 })();
+})();
+</script>
+<script>
+/* ---- instellingen: stijl ---- */
+(()=>{
+const $=id=>document.getElementById(id);
+const ST=[{id:'klassiek',naam:'Klassiek',sub:'De huidige lichte stijl',sw:['#eef0ec','#e9edf6','#1f5fbf','#eef0ec','#ffffff']}].concat([{"id":"fjord","naam":"Fjord","sub":"Licht en koel met blauwe balken","sw":["#1d4ed8","#f3f7fc","#2563eb","#eaf0f7","#ffffff"]},{"id":"studio","naam":"Studio donker","sub":"Antraciet met turquoise accent","sw":["#0c1015","#10151a","#2dd4bf","#12171d","#1b222b"]},{"id":"zand","naam":"Zandsteen","sub":"Warm crème met terracotta","sw":["#3a2e26","#f0e7da","#d9622b","#f4efe7","#fffdf9"]},{"id":"bos","naam":"Bos","sub":"Saliegroen met donkergroene balk","sw":["#14532d","#dbe8de","#15803d","#e8efe9","#fbfdfb"]},{"id":"indigo","naam":"Indigo verloop","sub":"Indigo-paarse verlopen, ronde knoppen","sw":["#5b2bd6","#ece9fb","#6d4aff","#f1f0fa","#ffffff"]},{"id":"oceaan","naam":"Oceaan","sub":"Frisse petrol- en turquoisetinten","sw":["#0f4c5c","#d7ecee","#0e8a96","#e6f4f4","#ffffff"]},{"id":"grafiet","naam":"Grafiet","sub":"Strak en zakelijk: grijstinten met oranje accent","sw":["#262626","#e2e2e2","#f97316","#ececec","#ffffff"]},{"id":"koraal","naam":"Koraal","sub":"Zacht roze en koraal, vrolijk en modern","sw":["#f0506e","#fbe3e4","#f0506e","#fdf1f0","#ffffff"]},{"id":"nacht","naam":"Middernacht","sub":"Diep marineblauw met zachte blauwpaarse gloed","sw":["#070b18","#0f1530","#7c9cff","#0b1020","#141a30"]},{"id":"zon","naam":"Zonsopgang","sub":"Marineblauwe balk met zonnig amber, duidelijk en vriendelijk","sw":["#1f2a44","#fdeec6","#f5a524","#fff8e6","#ffffff"]}]);
+let cur='klassiek';try{cur=localStorage.getItem('flux-stijl-v1')||'klassiek'}catch(e){}
+if(!ST.some(t=>t.id===cur))cur='klassiek';
+function apply(id){cur=id;const r=document.documentElement;if(id==='klassiek')r.removeAttribute('data-stijl');else r.setAttribute('data-stijl',id);
+  try{id==='klassiek'?localStorage.removeItem('flux-stijl-v1'):localStorage.setItem('flux-stijl-v1',id)}catch(e){}
+  document.querySelectorAll('#in-stg .stc2').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id?'true':'false'));
+  try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+$('in-stg').innerHTML=ST.map(t=>`<button type="button" class="stc2" data-id="${t.id}" aria-pressed="${t.id===cur}"><div class="pv"><i style="background:${t.sw[0]}"></i><i style="background:${t.sw[1]};opacity:.9"></i><div class="mid"><b style="background:${t.sw[1]}"></b><div class="cv" style="background:${t.sw[3]}"><u style="background:${t.sw[2]}"></u></div></div></div><b class="n">${t.naam}</b><span class="s">${t.sub}</span></button>`).join('');
+$('in-stg').onclick=e=>{const b=e.target.closest('.stc2');if(b)apply(b.dataset.id)};
+const d=$('inst');
+$('t-set').onclick=()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}};
+$('in-x').onclick=()=>{try{d.close()}catch(e){d.removeAttribute('open')}};
+d.addEventListener('click',e=>{if(e.target===d)$('in-x').click()});
+window.__stijl={apply,list:()=>ST.map(t=>t.id)};
 })();
 </script>
 </body>
