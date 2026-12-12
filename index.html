@@ -18,7 +18,7 @@ if(q.get("fresh")){P.forEach(function(k){try{r.call(localStorage,pre+k)}catch(e)
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="362">
+<meta name="app-version" content="363">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -3893,6 +3893,8 @@ function ghostWall(a,b){
   return `<g class="gh"><g transform="translate(${a.x} ${a.y}) rotate(${deg})"><rect class="g" x="${-t/2}" y="${-t/2}" width="${L+t}" height="${t}"/></g></g>`+
     `<circle class="dot" cx="${a.x}" cy="${a.y}" r="${px(4)}"/>`+(L>0?label((a.x+b.x)/2,(a.y+b.y)/2-t/2-px(8),`${rnd(L)} cm · ${rnd(ang)}°`):'');
 }
+/* standaard symboolgrootte: stopcontacten en toestellen 50%, de rest 70% */
+const dsz=it=>/^(stopcontacten|toestellen)$/i.test(String((it&&it.cat)||'').trim())?50:70;
 function overlay(){
   if(!vis())return;let r='';
   if(tool==='muur'){
@@ -3905,8 +3907,8 @@ function overlay(){
     else if(tool==='raam'&&!pend){const b=nearWall();if(b){const q=wp(b.w,clamp(sn(b.lx),0,b.L));r+=cross(q.x,q.y)}}
     if(tool==='raam'&&pend){const w=byId(M.walls,pend.wall);if(w){const q=wp(w,pend.a);r+=`<circle class="dot" cx="${q.x}" cy="${q.y}" r="${px(4)}"/>`}}
   }else if(tool==='sym'){
-    if(symA&&mev){const p=toW(mev),q={x:sn(p.x),y:sn(p.y)},ws=wallSnap(p,symA.it.sym,70,symRot);
-      r+=`<g class="gh">${symG({key:symA.it.key,x:ws?ws.x:q.x,y:ws?ws.y:q.y,rot:ws?ws.rot:symRot,sz:70},true,symA.it.sym)}</g>`+(ws?'':cross(q.x,q.y))}
+    if(symA&&mev){const p=toW(mev),q={x:sn(p.x),y:sn(p.y)},ws=wallSnap(p,symA.it.sym,dsz(symA.it),symRot);
+      r+=`<g class="gh">${symG({key:symA.it.key,x:ws?ws.x:q.x,y:ws?ws.y:q.y,rot:ws?ws.rot:symRot,sz:dsz(symA.it)},true,symA.it.sym)}</g>`+(ws?'':cross(q.x,q.y))}
   }else if(tool==='trapr'||tool==='trapb'){
     if(mev){const p=toW(mev),q={x:sn(p.x),y:sn(p.y)};
       if(pend){const s=stairFrom(q);if(s)r+=`<g class="gh">${stairSvg(s,true)}</g>`+label(q.x,q.y-px(12),pend.st?`${rnd(s.l2)} cm`:`${rnd(s.l)} cm`);
@@ -3961,8 +3963,8 @@ cv.addEventListener('pointerdown',e=>{
   if(tool==='sym'){
     if(!symA)return;const q={x:sn(p.x),y:sn(p.y)},it=symA.it;
     if(placedN(it.ref)>=(it.cnt||1)){setTool('sel');msg('Dit symbool is al het opgegeven aantal keer geplaatst.');return}
-    const ws=wallSnap(p,it.sym,70,symRot);
-    push();M.sl[it.key]=it.sym;M.syms.push({id:M.nid++,ref:it.ref,key:it.key,tak:symA.letter,x:ws?ws.x:q.x,y:ws?ws.y:q.y,rot:ws?ws.rot:symRot,sz:70,xr:ws?symRot:0,nr:it.n});save();
+    const ws=wallSnap(p,it.sym,dsz(it),symRot);
+    push();M.sl[it.key]=it.sym;M.syms.push({id:M.nid++,ref:it.ref,key:it.key,tak:symA.letter,x:ws?ws.x:q.x,y:ws?ws.y:q.y,rot:ws?ws.rot:symRot,sz:dsz(it),xr:ws?symRot:0,nr:it.n});save();
     if(placedN(it.ref)>=(it.cnt||1)){if(!nextArm()){setTool('sel');msg('Alle symbolen van alle takken zijn geplaatst.')}}else refresh();return}
   if(tool==='trapr'||tool==='trapb'){
     const q={x:sn(p.x),y:sn(p.y)};
