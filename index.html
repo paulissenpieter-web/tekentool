@@ -9,7 +9,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="312">
+<meta name="app-version" content="317">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -879,6 +879,7 @@ html[data-tegels="balken"] #start h1{font-size:28px;margin-top:26px}
 #inst .adm{margin:0}
 .tabs #t-sym{margin-left:auto}
 #t-prn:not([aria-current]){display:none}
+body:not(.m-san) .pwt{display:none!important}
 body:not(.m-san) #t-inv,body:not(.m-san) #t-afv,body.m-prn #t-inv,body.m-prn #t-afv{display:none}
 #tab-inv{padding:18px 22px;overflow:auto}#tab-inv h1{margin:0 0 4px}#tab-inv .ivh{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 16px;margin:12px 0}#tab-inv .ivh label{display:block;font-size:13px;color:var(--mute)}#tab-inv .ivh textarea,#tab-inv .ivh input{width:100%;margin-top:3px}#tab-inv table{border-collapse:collapse;width:100%;min-width:900px;margin:10px 0}#tab-inv th,#tab-inv td{border:1px solid var(--line);padding:2px 4px;text-align:left;font-size:13px}#tab-inv th{background:var(--panel2,var(--panel));position:sticky;top:0}#tab-inv td input[type=text],#tab-inv td input:not([type]),#tab-inv td input[type=number]{width:100%;background:transparent;border:0;color:var(--ink);padding:4px;font:inherit;min-width:60px}#tab-inv td.c{text-align:center;width:70px}#tab-inv td.n{width:60px}#tab-inv .tk{color:var(--mute);font-size:12px}
 body.m-prn #t-sch,body.m-prn #t-sit,body.m-prn #t-leg,body.m-prn #t-bed,body.m-prn #t-el{display:none}
@@ -1089,6 +1090,8 @@ html[data-wit] #scv,html[data-wit] #ocv,html[data-wit] #bcv,html[data-wit] #cv{c
         <span id="o-bgk2" hidden><label>Echte afstand <input type="number" id="o-bgd" min="1" step="1"> cm</label><button id="o-bgok">OK</button></span>
         <button id="o-bgv">Verwijderen</button>
       </span>
+      <span id="o-pbn" hidden><b id="o-pbt"></b> <button id="o-pbb" type="button">← Terug naar het uitvoeringsplan</button></span>
+      <label title="Kopieert de muren, deuren en trappen van een uitvoeringsplan naar deze pagina van het situatieschema.">Plattegrond overnemen uit <select id="o-impl"><option value="">kies…</option><option value="w">Uitvoeringsplan sanitair</option><option value="a">Uitvoeringsplan afvoer</option></select></label>
       <span id="o-pg" class="mute"></span>
       <span class="sp"></span><span id="o-msg" class="mute"></span>
     </div>
@@ -1126,6 +1129,12 @@ html[data-wit] #scv,html[data-wit] #ocv,html[data-wit] #bcv,html[data-wit] #cv{c
         <button data-tool="pot" aria-pressed="false"><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M3 10h38M3 26h38M12 10v8M30 26v-8"/></svg>Potentiaal (rail)</button>
         <button data-tool="pp" aria-pressed="false"><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M12 10h20M22 10v16"/><circle cx="22" cy="26" r="2.4"/></svg>Potentiaalpunt</button>
         <button data-tool="rf" aria-pressed="false" title="Verwijzing naar een punt op een ander blad (dubbelklik om erheen te gaan)"><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M4 18h34M26 9l9 9-9 9M18 9l9 9-9 9"/></svg>Verwijzing</button>
+        <button data-tool="ps" class="pwt" aria-pressed="false" title="Plattegrond selecteren: klik op een muur, deur, raam of trap om hem te kiezen, te verslepen of te wijzigen. Delete verwijdert."><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M12 5l18 12-8 2-3 8z"/><rect x="4" y="26" width="36" height="6" style="fill:color-mix(in srgb,currentColor 22%,transparent)"/></svg>Plattegrond kiezen</button>
+        <button data-tool="pm" class="pwt" aria-pressed="false" title="Muur tekenen: klik een beginpunt en daarna telkens het volgende punt. Shift houdt haaks. Rechtsklik of Esc stopt."><svg viewBox="0 0 44 36" aria-hidden="true"><rect x="4" y="13" width="36" height="10" style="fill:color-mix(in srgb,currentColor 22%,transparent)"/></svg>Muur</button>
+        <button data-tool="pd" class="pwt" aria-pressed="false" title="Deur: klik op een muur. Spatie spiegelt de deur."><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M2 30h9M33 30h9M11 30V8M11 8A22 22 0 0 1 33 30"/></svg>Deur</button>
+        <button data-tool="pr" class="pwt" aria-pressed="false" title="Raam: klik het begin op een muur en daarna het einde."><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M2 18h9M33 18h9"/><rect x="11" y="13" width="22" height="10"/><path d="M11 18h22"/></svg>Raam</button>
+        <button data-tool="pt" class="pwt" aria-pressed="false" title="Rechte trap: klik het begin en daarna het einde."><svg viewBox="0 0 44 36" aria-hidden="true"><rect x="13" y="3" width="18" height="30"/><path d="M13 9h18M13 15h18M13 21h18M13 27h18"/></svg>Rechte trap</button>
+        <button data-tool="pb" class="pwt" aria-pressed="false" title="Trap met bocht: klik het begin, het einde van de eerste vlucht en het einde van de tweede."><svg viewBox="0 0 44 36" aria-hidden="true"><rect x="4" y="22" width="12" height="12"/><rect x="4" y="8" width="12" height="14"/><rect x="16" y="8" width="24" height="14"/><path d="M4 27h12M4 31h12M22 8v14M28 8v14M34 8v14"/></svg>Trap met bocht</button>
         <button data-tool="vp" aria-pressed="false"><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M4 18h36M22 4v28"/><circle cx="22" cy="18" r="4.5" fill="currentColor"/></svg>Verbindingspunt</button>
       </div><div id="b-syms" hidden></div></div></aside>
       <div class="ocw">
@@ -1150,6 +1159,9 @@ html[data-wit] #scv,html[data-wit] #ocv,html[data-wit] #bcv,html[data-wit] #cv{c
         <label>Materiaal <select id="b-mat"></select></label>
         <label title="Toont de muren van het situatieschema als onderlegger. Zonder elektrische symbolen, tenzij je dat hieronder aanvinkt."><input type="checkbox" id="b-plan"> Plattegrond</label>
         <label title="Toont ook de elektrische symbolen van het situatieschema als kleine cirkels."><input type="checkbox" id="b-planel"> Elektrische symbolen</label>
+        <label title="Aan: er is één gedeelde plattegrond. Wat je tekent in het situatieschema of in een uitvoeringsplan, verandert overal mee. Uit: dit uitvoeringsplan krijgt een eigen kopie."><input type="checkbox" id="b-live"> Live (gedeeld)</label>
+        <button id="b-pled" type="button" title="Open de tekenaar van het situatieschema om de plattegrond van dit uitvoeringsplan te tekenen (muren, deuren, ramen, trappen, schaal...).">Plattegrond (volledige tekenaar)</button>
+        <label title="Neem de plattegrond (muren, deuren, trappen) over uit een ander schema. Daarna is hij los van dat schema aan te passen. Kies 'Volg situatieschema' om weer de live plattegrond van het situatieschema te tonen.">Plattegrond overnemen uit <select id="b-pls"></select></label><span id="b-pst" class="mute"></span>
         <label title="Leidingen lopen enkel horizontaal en verticaal. Anders mogen ze schuin lopen (wel op het grid)."><input type="checkbox" id="b-hk"> Alleen haakse bochten</label>
       </span>
       <label id="b-autol" title="Draden zoeken zelf een netjes pad met rechte hoeken, om symbolen heen en naast andere draden. Houd Shift ingedrukt voor een eigen hoek."><input type="checkbox" id="b-auto"> Draden automatisch leggen</label>
@@ -3347,7 +3359,7 @@ persist();
 <script>
 /* ---------- situatieplan ---------- */
 (()=>{
-const $=id=>document.getElementById(id),cv=$('ocv'),K='situatie-v1';
+const $=id=>document.getElementById(id),cv=$('ocv'),K0='situatie-v1';let K=K0;
 const DEF={pages:[{id:1,name:'',compact:true,walls:[],ops:[],stairs:[],syms:[]}],cur:0,nid:1,sl:{},lbl:true,schaal:100,raster:10,snap:true,grid:true,thick:20,dw:90,rw:120};
 function link(m){['walls','ops','stairs','syms'].forEach(k=>Object.defineProperty(m,k,{get(){return m.pages[m.cur][k]},set(v){m.pages[m.cur][k]=v},enumerable:false,configurable:true}));return m}
 let M=link(JSON.parse(JSON.stringify(DEF)));
@@ -3366,6 +3378,62 @@ function load(d){
 try{load(JSON.parse(localStorage.getItem(K)||'null'))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(M))}catch(e){msg('Let op: bewaren in de browser lukt niet (te groot, bv. door een plattegrond). Gebruik Opslaan om je project als bestand te bewaren.')}};
 const snap=()=>JSON.stringify({pages:M.pages,cur:M.cur,nid:M.nid});
+window.__sitUse=(key,label)=>{if(key===K){$('o-pbn').hidden=!label;if(label)$('o-pbt').textContent=label;return}try{save()}catch(_){}K=key;let d=null;try{d=JSON.parse(localStorage.getItem(K)||'null')}catch(_){}
+  M=link(JSON.parse(JSON.stringify(DEF)));load(d);undo=[];sel=null;multi.clear();ds=null;symA=null;pend=null;fitted=false;try{buildCol()}catch(_){}
+  $('o-pbn').hidden=!label;$('o-pbt').textContent=label||'';if(vis()){try{fit();fitted=true}catch(_){}refresh()}};
+$('o-pbb').onclick=()=>{const n=window.__planBack;window.__sitUse(K0);if(n&&window.__bedBack)window.__bedBack(n)};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='t-sit'&&(K!==K0||!$('o-pbn').hidden))window.__sitUse(K0)},true);
+window.__planG=(d,pi,prk,syms,ssel)=>{const oM=M,oP=PRK,oS=sel,oU=multi;try{M=link(Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(d))));M.cur=Math.min(Math.max(pi|0,0),M.pages.length-1);PRK=prk||1;sel=ssel||null;multi=new Set();
+  const ws=M.walls.map(wallSvg);return `<g>${M.stairs.map(x=>stairSvg(x)).join('')}</g><g>${ws.map(x=>x[0]).join('')+ws.map(x=>x[1]).join('')}</g><g>${M.ops.map(o=>opSvg(o)).join('')}</g>${syms?`<g>${M.syms.map(y=>symG(y)).join('')}</g>`:''}`}catch(e){return''}finally{M=oM;PRK=oP;sel=oS;multi=oU}};
+window.__planCmd=(key,c,prk)=>{const oM=M,oK=K,oS=sel,oU=undo,oP=PRK,oMu=multi;let d=null;try{d=JSON.parse(localStorage.getItem(key)||'null')}catch(_){}
+  const keep=key===K0;M=link(JSON.parse(JSON.stringify(DEF)));load(d);K=key;undo=[];sel=null;multi=new Set();PRK=prk||1;
+  try{return planRun(c)}catch(e){return{m:'Fout: '+e.message}}finally{if(keep){K=K0;undo=oU;PRK=oP;multi=oMu;sel=null}else{M=oM;K=oK;sel=oS;undo=oU;PRK=oP;multi=oMu}}};
+function planRun(c){
+  const tol=c.tol||10,snp=v=>Math.round(v/M.raster)*M.raster,S=p=>({x:snp(p.x),y:snp(p.y)});
+  const spt=(p,base,shift)=>{const q=S(p);if(shift&&base){const dx=q.x-base.x,dy=q.y-base.y;if(Math.abs(dx)>=Math.abs(dy))q.y=base.y;else q.x=base.x;return q}let best=null,bd=tol;M.walls.forEach(w=>[[w.x1,w.y1],[w.x2,w.y2]].forEach(k=>{const dd=Math.hypot(k[0]-p.x,k[1]-p.y);if(dd<bd){bd=dd;best={x:k[0],y:k[1]}}}));return best||q};
+  const nearP=p=>{let best=null,bd=Infinity;M.walls.forEach(w=>{const L=wl(w),a=wa(w),dx=p.x-w.x1,dy=p.y-w.y1,lx=dx*Math.cos(a)+dy*Math.sin(a),ly=-dx*Math.sin(a)+dy*Math.cos(a);if(lx<-w.t||lx>L+w.t)return;const d=Math.abs(ly);if(d<bd&&d<=w.t/2+tol){bd=d;best={w,lx,ly,L}}});return best};
+  const dOp=(p,flip)=>{const b=nearP(p);if(!b||M.dw>b.L)return null;return{id:0,kind:'deur',wall:b.w.id,c:clamp(snp(b.lx),M.dw/2,b.L-M.dw/2),w:M.dw,flip:flip|0,side:b.ly>=0?1:-1}};
+  const wOp=(pd,p)=>{const w=byId(M.walls,pd.wall);if(!w)return null;const L=wl(w),a=wa(w),lx=(p.x-w.x1)*Math.cos(a)+(p.y-w.y1)*Math.sin(a),b=clamp(snp(lx),0,L);let s0=Math.min(pd.a,b),e0=Math.max(pd.a,b);if(e0-s0<20){e0=Math.min(L,s0+20);s0=e0-20}return{id:0,kind:'raam',wall:w.id,c:(s0+e0)/2,w:e0-s0,flip:0,side:1,end:b}};
+  const clash=o=>M.ops.some(x=>x.wall===o.wall&&Math.abs(x.c-o.c)<(x.w+o.w)/2-.01);
+  const stF=(kind,a,st,q)=>{if(!st){const dx=q.x-a.x,dy=q.y-a.y;if(Math.hypot(dx,dy)<10)return null;const rot=(Math.round(Math.atan2(dx,-dy)*180/Math.PI/90)*90+360)%360,rr=rot*Math.PI/180,l=Math.max(30,rnd(dx*Math.sin(rr)-dy*Math.cos(rr)));return{id:0,kind:kind==='trapb'?'bocht':'recht',x:a.x,y:a.y,rot,w:100,l,n:Math.max(1,Math.round(l/25)),l2:200,n2:8,dir:1}}
+    const rr=st.rot*Math.PI/180,lx=(q.x-a.x)*Math.cos(rr)+(q.y-a.y)*Math.sin(rr),l2=Math.max(30,rnd(Math.abs(lx)-st.w/2));return Object.assign({},st,{dir:lx<0?1:-1,l2,n2:Math.max(1,Math.round(l2/25))})};
+  const item=s0=>s0&&(s0.t==='w'?byId(M.walls,s0.id):s0.t==='o'?byId(M.ops,s0.id):byId(M.stairs,s0.id));
+  switch(c.t){
+    case 'noop':return{};
+    case 'gwall':{const q=spt(c.p,c.a,c.shift);return{svg:(c.a?ghostWall(c.a,q):'')+cross(q.x,q.y)}}
+    case 'wall':{const q=spt(c.p,c.a,c.shift);if(!c.a)return{q};return{q,ok:addWall(c.a,q)}}
+    case 'gdoor':{const o=dOp(c.p,c.flip);if(!o)return{svg:''};const w=byId(M.walls,o.wall),q=wp(w,o.c);return{svg:`<g class="gh">${opSvg(o,true)}</g>`+cross(q.x,q.y)}}
+    case 'door':{const o=dOp(c.p,c.flip);if(!o)return{m:'Klik op een muur om een deur te plaatsen.'};if(clash(o))return{m:'Hier staat al een deur of raam.'};push();o.id=M.nid++;M.ops.push(o);save();return{ok:1}}
+    case 'gwin':{if(!c.pend){const b=nearP(c.p);if(!b)return{svg:''};const q=wp(b.w,clamp(snp(b.lx),0,b.L));return{svg:cross(q.x,q.y)}}
+      const o=wOp(c.pend,c.p);if(!o)return{svg:''};const w=byId(M.walls,o.wall),q=wp(w,o.end),m=wp(w,o.c);return{svg:`<g class="gh">${opSvg(o,true)}</g>`+cross(q.x,q.y)+label(m.x,m.y-w.t/2-px(10),`${rnd(o.w)} cm`)}}
+    case 'win':{if(!c.pend){const b=nearP(c.p);if(!b)return{m:'Klik op een muur om het begin van het raam te kiezen.'};return{pend:{wall:b.w.id,a:clamp(snp(b.lx),0,b.L)},m:'Klik nu op het einde van het raam.'}}
+      const o=wOp(c.pend,c.p);if(!o||o.w<20)return{};if(clash(o))return{m:'Hier staat al een deur of raam.'};delete o.end;push();o.id=M.nid++;M.ops.push(o);save();return{ok:1,m:''}}
+    case 'gstair':{const q=S(c.p);let svg='';if(c.p1){const s0=stF(c.kind,c.p1,c.st,q);if(s0)svg+=`<g class="gh">${stairSvg(s0,true)}</g>`+label(q.x,q.y-px(12),c.st?`${rnd(s0.l2)} cm`:`${rnd(s0.l)} cm`);svg+=`<circle class="dot" cx="${c.p1.x}" cy="${c.p1.y}" r="${px(4)}"/>`}return{svg:svg+cross(q.x,q.y)}}
+    case 'stair':{const q=S(c.p);if(!c.p1)return{p1:q,m:c.kind==='trapb'?'Klik het einde van de eerste vlucht, daarna het einde van de tweede.':'Klik nu op het einde van de trap.'};const s0=stF(c.kind,c.p1,c.st,q);if(!s0)return{};if(c.kind==='trapb'&&!c.st)return{st:s0,m:'Klik nu op het einde van de tweede vlucht.'};push();s0.id=M.nid++;M.stairs.push(s0);save();return{ok:1,m:''}}
+    case 'hit':{const p=c.p;
+      for(const o of M.ops){const w=byId(M.walls,o.wall);if(!w)continue;const a=wa(w),dx=p.x-w.x1,dy=p.y-w.y1,lx=dx*Math.cos(a)+dy*Math.sin(a),ly=-dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(ly)<=w.t/2+tol*.4&&lx>=o.c-o.w/2&&lx<=o.c+o.w/2)return{t:'o',id:o.id}}
+      for(const s0 of M.stairs){const r=-(s0.rot||0)*Math.PI/180,dx=p.x-s0.x,dy=p.y-s0.y,lx=dx*Math.cos(r)-dy*Math.sin(r),ly=dx*Math.sin(r)+dy*Math.cos(r);let inn=Math.abs(lx)<=s0.w/2&&ly<=0&&ly>=-s0.l;
+        if(!inn&&s0.kind==='bocht'){const xs=-(s0.dir||1),x0=xs*s0.w/2,x1=xs*(s0.w/2+s0.l2);inn=lx>=Math.min(x0,x1)&&lx<=Math.max(x0,x1)&&ly<=-s0.l&&ly>=-s0.l-s0.w}
+        if(inn)return{t:'s',id:s0.id}}
+      let best=null,bd=1e9;M.walls.forEach(w=>{const L=wl(w),a=wa(w),dx=p.x-w.x1,dy=p.y-w.y1,lx=dx*Math.cos(a)+dy*Math.sin(a),ly=-dx*Math.sin(a)+dy*Math.cos(a);if(lx<-w.t/2||lx>L+w.t/2)return;const d=Math.abs(ly);if(d<=w.t/2+tol*.4&&d<bd){bd=d;best={t:'w',id:w.id}}});return best||{}}
+    case 'get':{const it=item(c.sel);if(!it)return{};const r={it:JSON.parse(JSON.stringify(it))};if(c.sel.t==='w')r.len=rnd(wl(it));if(c.sel.t==='o'){const w=byId(M.walls,it.wall);r.wlen=w?rnd(wl(w)):0}return r}
+    case 'del':{const s0=c.sel;if(!s0||!item(s0))return{};push();if(s0.t==='w'){M.walls=M.walls.filter(w=>w.id!==s0.id);M.ops=M.ops.filter(o=>o.wall!==s0.id)}else if(s0.t==='o')M.ops=M.ops.filter(o=>o.id!==s0.id);else M.stairs=M.stairs.filter(x=>x.id!==s0.id);save();return{ok:1}}
+    case 'move':{const s0=c.sel,it=item(s0);if(!it)return{};const dx=snp(c.dx),dy=snp(c.dy);
+      if(s0.t==='w'){coin([[it.x1,it.y1],[it.x2,it.y2]]).forEach(k=>{if(k.e===1){k.w.x1+=dx;k.w.y1+=dy}else{k.w.x2+=dx;k.w.y2+=dy}});fixOps()}
+      else if(s0.t==='o'){const w=byId(M.walls,it.wall);if(w){const L=wl(w),a=wa(w),lx=(c.p.x-w.x1)*Math.cos(a)+(c.p.y-w.y1)*Math.sin(a);it.c=clamp(snp(lx),it.w/2,L-it.w/2)}}
+      else{it.x+=dx;it.y+=dy}
+      save();return{ok:1}}
+    case 'set':{const s0=c.sel,it=item(s0);if(!it)return{};push();const v=+c.v;
+      if(c.k==='len'&&s0.t==='w'){const L=wl(it);if(v>=1&&L>0){const f=v/L;it.x2=it.x1+(it.x2-it.x1)*f;it.y2=it.y1+(it.y2-it.y1)*f}}
+      else if(c.k==='flip'||c.k==='side'||c.k==='dir'){it[c.k]=c.k==='flip'?(it.flip?0:1):-(it[c.k]||1)}
+      else if(['t','w','l','n','l2','n2'].includes(c.k)&&isFinite(v)&&v>0)it[c.k]=v;
+      fixOps();save();return{ok:1}}
+  }
+  return{}}
+$('o-impl').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;let o=null;try{o=JSON.parse(localStorage.getItem(v==='w'?'sanitair-plan-v1':'sanitair-afvoer-plan-v1')||'null')}catch(_){}
+  const pl=o&&Array.isArray(o.pages)&&o.pages[Math.min(Math.max(o.cur|0,0),o.pages.length-1)];if(!pl||!(pl.walls||[]).length){msg('Dat uitvoeringsplan heeft nog geen eigen plattegrond. Teken of neem hem daar eerst over.');return}
+  push();nid();const mp={};(pl.walls||[]).forEach(w=>{const id=M.nid++;mp[w.id]=id;M.walls.push(Object.assign({},w,{id}))});(pl.ops||[]).forEach(q=>{if(mp[q.wall]!=null)M.ops.push(Object.assign({},q,{id:M.nid++,wall:mp[q.wall]}))});(pl.stairs||[]).forEach(q=>M.stairs.push(Object.assign({},q,{id:M.nid++})));
+  save();try{fit()}catch(_){}refresh();msg('Plattegrond overgenomen uit het uitvoeringsplan.')};
 function push(){undo.push(snap());if(undo.length>100)undo.shift()}
 function doUndo(){const s=undo.pop();if(!s){msg('Er is niets om ongedaan te maken.');return}Object.assign(M,JSON.parse(s));sel=null;ds=null;typed=null;save();refresh()}
 function msg(t){$('o-msg').textContent=t||''}
@@ -4311,6 +4379,19 @@ const DEF=()=>({pages:[{id:1,name:'Blad 1',syms:[],wires:[],texts:[],pots:[],pps
 let B=DEF(),doc='b',K=DK.b;
 const SW=()=>doc==='w'||doc==='a';
 const LTS={kw:{n:'Koud water',c:'#1f6fe0',st:''},ww:{n:'Warm water',c:'#d63a2a',st:''},cir:{n:'Circulatie / retour warm water',c:'#d63a2a',st:'d1'},rw:{n:'Regenwater',c:'#2e9e44',st:''},zon:{n:'Zonnecircuit',c:'#f08a00',st:''},af:{n:'Afvoer vuil water',c:'#8b5a2b',st:''},afr:{n:'Afvoer regenwater',c:'#0f9d8a',st:''},vl:{n:'Ventilatie',c:'#808080',st:'d2'}};
+const PLN={sit:'Situatieschema',w:'Uitvoeringsplan sanitair',a:'Uitvoeringsplan afvoer'};
+const PLM=new Set(['pm','pd','pr','pt','pb','ps']),PL={ds:null,pend:null,p1:null,st:null,sel:null,flip:0,drag:null};
+const PKEY={w:'sanitair-plan-v1',a:'sanitair-afvoer-plan-v1'},PLJ={};
+function plJson(key){let raw=null;try{raw=localStorage.getItem(key)}catch(e){}if(!raw)return null;const c=PLJ[key];if(c&&c.raw===raw)return c;let d=null;try{d=JSON.parse(raw)}catch(e){}if(!d||!Array.isArray(d.pages)||!d.pages.length)return null;return PLJ[key]={raw,d}}
+function plSrc(){const key=PKEY[doc];
+  if(B.pl&&key&&!localStorage.getItem(key)){const P=B.pl;try{localStorage.setItem(key,JSON.stringify({pages:[{id:1,name:'',compact:true,walls:P.walls||[],ops:(P.ops||[]).map(q=>q.k==='raam'?Object.assign({},q,{kind:'raam'}):q),stairs:P.stairs||[],syms:[]}],cur:0,nid:(P.nid||1)+1000,sl:{},lbl:true,schaal:100,raster:10,snap:true,grid:true,thick:20,dw:90,rw:120}))}catch(e){}if(P.k&&!B.pt)B.pt={k:P.k,ox:P.ox,oy:P.oy};B.pls='own'}
+  if(B.pl)delete B.pl;
+  if(B.pls==='own'&&key){const o=plJson(key);if(o)return{d:o.d,raw:o.raw,pi:Math.min(Math.max(o.d.cur|0,0),o.d.pages.length-1)}}
+  const o=plJson('situatie-v1');return o?{d:o.d,raw:o.raw,pi:Math.min(Math.max(B.planPg|0,0),o.d.pages.length-1)}:null}
+function plRaw(k){if(k==='sit'){const o=plJson('situatie-v1');if(!o)return null;const d=JSON.parse(o.raw);d.cur=Math.min(Math.max(B.planPg|0,0),d.pages.length-1);return JSON.stringify(d)}
+  let st=null;try{st=JSON.parse(localStorage.getItem(DK[k])||'null')}catch(e){}
+  if(st&&st.pls==='own'){const o=plJson(PKEY[k]);if(o)return o.raw}
+  const o=plJson('situatie-v1');if(!o)return null;const d=JSON.parse(o.raw);d.cur=Math.min(Math.max((st&&st.planPg)|0,0),d.pages.length-1);return JSON.stringify(d)}
 const MATS=['Alpex','Koper','Galva staal','VPE'],MATA=['PVC','PP','Gietijzer','Polyethyleen'],matL=()=>doc==='a'?MATA:MATS;
 const DNS=[12,16,20,25,26,32,40,50,63,75,90,110,125,160];
 const DNM={'Alpex':[16,20,26,32,40,50],'Koper':[10,12,15,18,22,28,35,42,54],'Galva staal':['1/2"','3/4"','1"','5/4"','6/4"'],'VPE':[16,20,26,32,40,50]},DNI={'1/2"':15,'3/4"':20,'1"':25,'5/4"':32,'6/4"':40};
@@ -4338,7 +4419,7 @@ let lastHit=null,hovId=null,rmoved=false,sel=new Set(),mode='sel',armed=null,rot
 const cv=$('bcv'),L=id=>cv.querySelector('#'+id);
 const msg=t=>{$('b-msg').textContent=t||'';clearTimeout(msg.t);if(t)msg.t=setTimeout(()=>$('b-msg').textContent='',5000)};
 const pushU=()=>{undo.push(JSON.stringify({pages:B.pages,sl:B.sl,cur:B.cur,nid:B.nid}));if(undo.length>100)undo.shift()};
-function doUndo(){if(!undo.length)return msg('Niets om ongedaan te maken.');const o=JSON.parse(undo.pop());B.pages=o.pages;B.sl=o.sl;B.cur=Math.min(o.cur,o.pages.length-1);B.nid=o.nid;sel.clear();wd=null;render();save()}
+function doUndo(){if(!undo.length)return msg('Niets om ongedaan te maken.');const o=JSON.parse(undo.pop());if(o.plan){try{if(o.raw)localStorage.setItem(o.key,o.raw);else localStorage.removeItem(o.key)}catch(_){}PL.sel=null;if(window.__planCmd)window.__planCmd(o.key,{t:'noop'});render();props();return}B.pages=o.pages;B.sl=o.sl;B.cur=Math.min(o.cur,o.pages.length-1);B.nid=o.nid;sel.clear();wd=null;render();save()}
 /* geometrie */
 const SIM={on:false,el:false,ew:null,eon:null,est:null,pos:{},tog:{},mom:{},mem:{},val:{},wp:new Set(),speed:.5};
 window.__SIM=SIM;
@@ -4554,30 +4635,23 @@ function relSync(){
 }
 function relGroupN(it){if(it.rel==null)return 0;const k=relKind(it);let n=0;B.pages.forEach(pgx=>(pgx.syms||[]).forEach(s=>{if(s.rel===it.rel&&relKind(s)===k)n++}));return n}
 function relCoils(){const o=[];B.pages.forEach((pgx,pi)=>(pgx.syms||[]).forEach(s=>{if(relKind(s)==='coil'&&s.rl&&!isYSp(s))o.push({id:s.id,nm:s.rl.l+s.rl.n,pi})}));return o.sort((a,b)=>a.nm.localeCompare(b.nm,'nl',{numeric:true}))}
-let PLC={raw:null,v:null};
+let PLC={key:'',raw:'',n:0,svg:''};
 let PLK=0;
 function planK(){if(B.plan===false)return 0;PLK=0;planSvg();return PLK}
 function planSvg(){
   PLK=0;if(B.plan===false)return'';
-  let raw=null;try{raw=localStorage.getItem('situatie-v1')}catch(e){}
-  if(!raw)return'';
-  if(PLC.raw!==raw){let o=null;try{o=JSON.parse(raw)}catch(e){}PLC={raw,v:o}}
-  const o=PLC.v;if(!o||!Array.isArray(o.pages)||!o.pages.length)return'';
-  const g=o.pages[Math.max(0,Math.min(B.planPg|0,o.pages.length-1))];if(!g)return'';
+  const sd=plSrc();if(!sd)return'';const g=sd.d.pages[sd.pi];if(!g)return'';
   const W=(g.walls||[]).filter(w=>w&&isFinite(w.x1)&&isFinite(w.y1)&&isFinite(w.x2)&&isFinite(w.y2));
   const SY=B.planel?(g.syms||[]).filter(y=>isFinite(y.x)&&isFinite(y.y)):[];
   if(!W.length&&!SY.length)return'';
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   W.forEach(w=>{const t=(w.t||20)/2;[[w.x1,w.y1],[w.x2,w.y2]].forEach(([x,y])=>{x0=Math.min(x0,x-t);y0=Math.min(y0,y-t);x1=Math.max(x1,x+t);y1=Math.max(y1,y+t)})});
   if(!W.length)SY.forEach(y=>{x0=Math.min(x0,y.x);y0=Math.min(y0,y.y);x1=Math.max(x1,y.x);y1=Math.max(y1,y.y)});
-  const bw=Math.max(1,x1-x0),bh=Math.max(1,y1-y0),k=Math.min((PW-160)/bw,(PH-160)/bh),ox=(PW-bw*k)/2-x0*k,oy=(PH-bh*k)/2-y0*k;PLK=k;
-  let r='';
-  W.forEach(w=>{const L=Math.hypot(w.x2-w.x1,w.y2-w.y1),a=Math.atan2(w.y2-w.y1,w.x2-w.x1)*180/Math.PI,t=(w.t||20);
-    const gaps=(g.ops||[]).filter(q=>q.wall===w.id).map(q=>[Math.max(0,q.c-q.w/2),Math.min(L,q.c+q.w/2)]).sort((p,q)=>p[0]-q[0]);
-    let x=0;const segs=[];gaps.forEach(([a0,b0])=>{if(a0>x)segs.push([x,a0]);x=Math.max(x,b0)});if(x<L)segs.push([x,L]);
-    r+=`<g transform="translate(${w.x1*k+ox} ${w.y1*k+oy}) rotate(${a}) scale(${k})">${segs.map(([a0,b0])=>`<rect x="${a0<=.01?-t/2:a0}" y="${-t/2}" width="${(b0>=L-.01?L+t/2:b0)-(a0<=.01?-t/2:a0)}" height="${t}"/>`).join('')}</g>`});
-  const ss=SY.map(y=>`<circle cx="${y.x*k+ox}" cy="${y.y*k+oy}" r="5" fill="none" stroke="#9aa3b2" stroke-width="1.5"/>`).join('');
-  return `<g class="bplan" pointer-events="none" fill="#8e97a8" opacity=".5">${r}</g>${ss?`<g class="bplan" pointer-events="none">${ss}</g>`:''}`;
+  const bw=Math.max(1,x1-x0),bh=Math.max(1,y1-y0);let k=Math.min((PW-160)/bw,(PH-160)/bh),ox=(PW-bw*k)/2-x0*k,oy=(PH-bh*k)/2-y0*k;
+  if(!B.pt)B.pt={k,ox,oy};else{k=B.pt.k;ox=B.pt.ox;oy=B.pt.oy}
+  PLK=k;const key=sd.raw.length+'|'+sd.raw.slice(0,40)+'|'+sd.pi+'|'+(B.planel?1:0)+'|'+Math.round(k*1000)+'|'+PLC.n+'|'+JSON.stringify(PL.sel);
+  if(PLC.key!==key||PLC.raw!==sd.raw){PLC={key,raw:sd.raw,n:PLC.n,svg:window.__planG?window.__planG(sd.d,sd.pi,k*.6,!!B.planel,PL.sel):''}}
+  return `<g class="bplan" pointer-events="none" transform="translate(${ox} ${oy}) scale(${k})">${PLC.svg}</g>`;
 }
 function ltLegend(g){
   const keys=[...new Set(g.syms.map(y=>y.key))].map(k=>B.sl[k]).filter(d=>d&&d.name!=='Collector'&&d.name!=='Afsluiter'&&d.name!=='Terugslagklep'&&d.name!=='Drukverminderingsklep');
@@ -4626,7 +4700,7 @@ function render(){
   $('b-r').value=B.raster;$('b-snap').checked=B.snap;$('b-auto').checked=B.auto!==false;$('b-grid').checked=B.grid;$('b-sz').value=B.sz;
   $('b-sel').setAttribute('aria-pressed',mode==='sel');$('b-wire').setAttribute('aria-pressed',mode==='wire');$('b-txt').setAttribute('aria-pressed',mode==='text');
   document.querySelectorAll('#b-tools button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===mode)));
-  {const w=SW();$('b-wx').hidden=!w;$('b-autol').hidden=w&&!B.haaks;if(w){const lt=$('b-lt');if(!lt.options.length)lt.innerHTML=Object.keys(LTS).map(k=>`<option value="${k}">${LTS[k].n}</option>`).join('');lt.value=B.lt||(doc==='a'?'af':'kw');{const mt=$('b-mat'),L=matL();mt.innerHTML=L.map(v=>`<option>${v}</option>`).join('');mt.value=L.includes(B.mat)?B.mat:L[0];const dn=$('b-dn'),d0=dnFit(B.dn,mt.value);dn.innerHTML=dnOpts(dnL(mt.value),d0);dn.value=String(d0)}$('b-plan').checked=B.plan!==false;$('b-planel').checked=!!B.planel;$('b-hk').checked=!!B.haaks}}
+  {const w=SW();$('b-wx').hidden=!w;$('b-autol').hidden=w&&!B.haaks;if(w){const lt=$('b-lt');if(!lt.options.length)lt.innerHTML=Object.keys(LTS).map(k=>`<option value="${k}">${LTS[k].n}</option>`).join('');lt.value=B.lt||(doc==='a'?'af':'kw');{const ps=$('b-pls');ps.innerHTML='<option value="">kies…</option>'+['sit','w','a'].filter(k=>k!==doc).map(k=>`<option value="${k}">${PLN[k]}</option>`).join('')+'<option value="fit">Plattegrond opnieuw passen op het blad</option>';ps.value='';$('b-pst').textContent=B.pls==='own'?'Eigen plattegrond':'';$('b-live').checked=B.pls!=='own'}{const mt=$('b-mat'),L=matL();mt.innerHTML=L.map(v=>`<option>${v}</option>`).join('');mt.value=L.includes(B.mat)?B.mat:L[0];const dn=$('b-dn'),d0=dnFit(B.dn,mt.value);dn.innerHTML=dnOpts(dnL(mt.value),d0);dn.value=String(d0)}$('b-plan').checked=B.plan!==false;$('b-planel').checked=!!B.planel;$('b-hk').checked=!!B.haaks}}
   props();hint();
 }
 function ov(){
@@ -4642,6 +4716,7 @@ function ov(){
   if(mode==='sel'&&sel.size===1){const b=(pg().bhs||[]).find(x=>sel.has(x.id));if(b)[['nw',b.x,b.y],['ne',b.x+b.w,b.y],['sw',b.x,b.y+b.h],['se',b.x+b.w,b.y+b.h]].forEach(([h,x,y])=>{o+=`<rect class="bhd" data-h="${h}" data-id2="${b.id}" x="${x-5}" y="${y-5}" width="10" height="10"/>`})}
   if(drag&&drag.k==='marq')o+=`<rect class="mq" x="${Math.min(drag.x0,mouse.x)}" y="${Math.min(drag.y0,mouse.y)}" width="${Math.abs(mouse.x-drag.x0)}" height="${Math.abs(mouse.y-drag.y0)}"/>`;
   if(mode==='wire'||wd){pg().syms.forEach(s=>symPts(s).forEach(i=>{const p=ptPos(s,i);o+=`<circle class="bpt" cx="${p.x}" cy="${p.y}" r="3"/>`}));(pg().pps||[]).forEach(q=>{o+=`<circle class="bpt" cx="${q.x}" cy="${q.y}" r="3"/>`})}
+  if(PLM.has(mode))o+=plGhost();
   L('b-ov').innerHTML=o;
 }
 /* draad-hulp */
@@ -4790,6 +4865,7 @@ function resolve(){
 /* selectie en eigenschappen */
 const find=id=>{const g=pg();return g.syms.find(x=>x.id===id)||g.wires.find(x=>x.id===id)||g.texts.find(x=>x.id===id)||(g.pots||[]).find(x=>x.id===id)||(g.pps||[]).find(x=>x.id===id)||(g.bhs||[]).find(x=>x.id===id)};
 function props(){
+  if(mode==='ps'){plProps();return}
   const og=document.querySelector('#tab-bed .og'),ids=[...sel].filter(find);og.classList.toggle('has-sel',ids.length>0);
   const el0=$('b-props');if(!ids.length){el0.innerHTML='';return}
   if(ids.length>1){el0.innerHTML=`<div class="bp"><h2>${ids.length} items geselecteerd</h2>${ids.some(i=>colable(find(i)))?colHtml(''):''}<button id="bp-rot">Draai 90°</button> <button id="bp-del">Verwijderen</button></div>`;return}
@@ -4936,7 +5012,7 @@ function delPiece(w){
   [...ATT.keys()].forEach(k=>{if(k.split('|')[2]===String(w.id))ATT.delete(k)});
   const at=g.wires.indexOf(w);g.wires.splice(at,1,...keep.map((pts,i)=>Object.assign({},base,{id:i===0?w.id:B.nid++,pts})));
   return true}
-function delSel(){if(sel.size===1){const wid=[...sel][0],w=pg().wires.find(x=>x.id===wid);if(w&&delPiece(w)){sel.clear();resolve();save();render();return}}
+function delSel(){if(mode==='ps'&&PL.sel){plDel();return}if(sel.size===1){const wid=[...sel][0],w=pg().wires.find(x=>x.id===wid);if(w&&delPiece(w)){sel.clear();resolve();save();render();return}}
   if(!sel.size)return;pushU();const g=pg();(g.pps||[]).forEach(q=>{if(q.rf&&sel.has(q.id)){const P=refPartner(q);if(P){P.q.to=null;P.q.n=null}}});const gone=new Set(g.syms.filter(x=>sel.has(x.id)).map(x=>x.id)),gonePP=new Set((g.pps||[]).filter(x=>sel.has(x.id)).map(x=>x.id));uncutWires(g,gone);g.syms=g.syms.filter(x=>!sel.has(x.id));g.wires=g.wires.filter(x=>!sel.has(x.id)&&!x.pts.some(q=>q.r&&((q.r.s!=null&&gone.has(q.r.s))||(q.r.pp!=null&&gonePP.has(q.r.pp)))));g.texts=g.texts.filter(x=>!sel.has(x.id));g.pots=(g.pots||[]).filter(x=>!sel.has(x.id));g.pps=(g.pps||[]).filter(x=>!sel.has(x.id));g.bhs=(g.bhs||[]).filter(x=>!sel.has(x.id));sel.clear();resolve();save();render()}
 function cmpUI(it,d){const c=d&&d.cmp&&CMPB[d.cmp.t];if(!c)return'';const o=it.opt||d.cmp.o||c.def;
   if(d.cmp.t==='cyl'||d.cmp.t==='rodl'){const m=Object.assign({},c.def,o),sel=(k,l)=>`<select data-cmpk="${k}">${l.map(([v,t])=>`<option value="${v}"${v===m[k]?' selected':''}>${esc(t)}</option>`).join('')}</select>`,cb=(k,t)=>`<label class="ck"><input type="checkbox" data-cmpk="${k}"${m[k]?' checked':''}> ${t}</label>`;
@@ -5222,7 +5298,7 @@ function duoPanel(){let el=document.getElementById('es-panel');
   el.querySelectorAll('button[data-es]').forEach(b=>{const id=+b.dataset.es,on=b.dataset.t==='push'?!!E.mom[id]:!!E.sw[id];b.style.background=on?'#e8590c':'#f1f3f5';b.style.color=on?'#fff':'#222'});
   el.querySelectorAll('[data-esl]').forEach(s=>{const id=+s.dataset.esl,on=E.eon&&E.eon.has(id);let c='';grp.forEach(q=>q.lamps.forEach(l=>{if(l.id===id)c=l.c}));s.style.background=on?c:'transparent';s.style.boxShadow=on?`0 0 8px ${c}`:'none'})}
 
-function setMode(m){if(SIM.on)simStop();mode=m;armed=m==='place'?armed:null;wd=null;if(m!=='sel')sel.clear();render();symPal()}
+function setMode(m){if(SIM.on)simStop();mode=m;PL.ds=PL.pend=PL.p1=PL.st=null;PL.drag=null;if(m!=='ps')PL.sel=null;{const H={pm:'Klik een beginpunt en daarna telkens het volgende punt. Shift houdt haaks. Rechtsklik of Esc stopt.',pd:'Klik op een muur om een deur te plaatsen. Spatie spiegelt de deur.',pr:'Klik het begin van het raam op een muur en daarna het einde.',pt:'Klik het begin en daarna het einde van de trap.',pb:'Klik het begin, het einde van de eerste vlucht en het einde van de tweede.',ps:'Klik op een muur, deur, raam of trap. Sleep om te verplaatsen, Delete verwijdert.'};if(H[m])msg(H[m])}armed=m==='place'?armed:null;wd=null;if(m!=='sel')sel.clear();render();symPal()}
 $('b-sim').onclick=()=>SIM.on?simStop():simStart();$('b-sel').onclick=()=>setMode('sel');$('b-wire').onclick=()=>setMode('wire');$('b-txt').onclick=()=>setMode('text');
 $('b-del').onclick=delSel;$('b-cp').onclick=copySel;$('b-ps').onclick=pasteClip;$('b-un').onclick=doUndo;$('b-zr').onclick=()=>{fit();ov()};
 /* pagina's */
@@ -5241,7 +5317,50 @@ $('b-grid').onchange=e=>{B.grid=e.target.checked;save();render()};
 $('b-r').onchange=e=>{B.raster=Math.max(1,+e.target.value||10);save();render()};
 $('b-auto').onchange=e=>{B.auto=e.target.checked;save()};
 $('b-lt').onchange=e=>{B.lt=e.target.value;const ws=[...sel].map(find).filter(x=>x&&x.pts);if(ws.length){pushU();ws.forEach(x=>x.lt=B.lt)}save();render()};
-$('b-mat').onchange=e=>{B.mat=e.target.value;B.dn=dnFit(B.dn,B.mat);const ws=[...sel].map(find).filter(x=>x&&x.pts);if(ws.length){pushU();ws.forEach(x=>{x.mat=B.mat;x.dn=dnFit(x.dn,x.mat)})}save();render()};
+$('b-pls').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;
+  if(v==='live'){B.pls='sit';delete B.pt;save();render();msg('De plattegrond volgt weer het situatieschema.');return}
+  if(v==='fit'){delete B.pt;save();render();msg('Plattegrond opnieuw op het blad gepast. Let op: leidingen die je al tekende schuiven niet mee.');return}
+  const raw=plRaw(v),key=PKEY[doc];if(!raw||!key){msg('Dat schema heeft nog geen plattegrond.');return}
+  try{localStorage.setItem(key,raw)}catch(x){}B.pls='own';B.plan=true;delete B.pt;save();render();msg('Plattegrond overgenomen uit '+PLN[v].toLowerCase()+'.')};
+$('b-live').onchange=e=>{if(e.target.checked){B.pls='sit';delete B.pt;save();render();msg('Live: de plattegrond is nu gedeeld met het situatieschema en de andere uitvoeringsplannen.')}else{const raw=plRaw('sit'),key=PKEY[doc];if(raw&&key){try{localStorage.setItem(key,raw)}catch(x){}}B.pls='own';save();render();msg('Dit uitvoeringsplan heeft nu een eigen kopie van de plattegrond.')}};
+function openPlanEdit(tl){const key=PKEY[doc];if(!key)return;B.plan=true;
+  let k=key,label='Plattegrond van het '+(doc==='a'?'uitvoeringsplan afvoer':'uitvoeringsplan sanitair');
+  if(B.pls!=='own'||!plJson(key)){B.pls='sit';k='situatie-v1';label='Gedeelde plattegrond (live, ook in het situatieschema)'}
+  save();['tab-bed','tab-inv','tab-prn'].forEach(i=>{const e=$(i);if(e)e.hidden=true});['t-bed','t-el','t-inv','t-afv','t-prn'].forEach(i=>$(i).removeAttribute('aria-current'));
+  window.__planBack=doc;window.__sitUse(k,label);$('t-sit').click();
+  if(tl)setTimeout(()=>{const b=document.querySelector('#tab-sit [data-tool="'+tl+'"]');if(b)b.click()},60)}
+$('b-pled').onclick=()=>openPlanEdit();
+$('b-tools').addEventListener('click',e=>{const t=e.target.closest('[data-ptool]');if(t){e.stopPropagation();openPlanEdit(t.dataset.ptool)}},true);
+window.__bedBack=n=>showTab(n);
+function plKey(){const own=PKEY[doc];return(B.pls==='own'&&own&&plJson(own))?own:'situatie-v1'}
+function plT(){if(!B.pt)B.pt={k:.8,ox:100,oy:100};return B.pt}
+function plSc(){const r=cv.getBoundingClientRect();return r.width>0?r.width/(vb.w||PW):1}
+function plPt(p){const t=plT();return{x:(p.x-t.ox)/t.k,y:(p.y-t.oy)/t.k}}
+function plCmd(c){const t=plT(),sc=plSc();if(!window.__planCmd)return{};return window.__planCmd(plKey(),Object.assign({tol:14/(sc*t.k)},c),t.k*sc)}
+function plU(){const k=plKey();undo.push(JSON.stringify({plan:1,key:k,raw:localStorage.getItem(k)||''}));if(undo.length>100)undo.shift()}
+function plMut(c){plU();const r=plCmd(c);if(!r.ok)undo.pop();return r}
+function plDown(p,e){const q=plPt(p);B.plan=true;
+  if(mode==='pm'){if(PL.ds)plU();const r=plCmd({t:'wall',p:q,a:PL.ds,shift:e.shiftKey});if(PL.ds&&!r.ok)undo.pop();if(r.q)PL.ds=r.q;render();return}
+  if(mode==='pd'){const r=plMut({t:'door',p:q,flip:PL.flip});if(r.m)msg(r.m);render();return}
+  if(mode==='pr'){if(!PL.pend){const r=plCmd({t:'win',p:q});if(r.pend)PL.pend=r.pend;if(r.m)msg(r.m)}else{const r=plMut({t:'win',p:q,pend:PL.pend});if(r.ok||!r.m)PL.pend=null;if(r.m!=null)msg(r.m)}render();return}
+  if(mode==='pt'||mode==='pb'){const kind=mode==='pt'?'trapr':'trapb';const r=plMut({t:'stair',kind,p:q,p1:PL.p1,st:PL.st});if(r.p1)PL.p1=r.p1;if(r.st)PL.st=r.st;if(r.ok){PL.p1=PL.st=null}if(r.m!=null)msg(r.m);render();return}
+  if(mode==='ps'){const h=plCmd({t:'hit',p:q});PL.sel=h&&h.t?h:null;if(PL.sel){plU();PL.drag={sel:PL.sel,p0:q,raw:localStorage.getItem(plKey())||'',moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}}render();props();return}}
+function plGhost(){const t=plT(),q={x:(mouse.x-t.ox)/t.k,y:(mouse.y-t.oy)/t.k};let c=null;
+  if(mode==='pm')c={t:'gwall',p:q,a:PL.ds};else if(mode==='pd')c={t:'gdoor',p:q,flip:PL.flip};else if(mode==='pr')c={t:'gwin',p:q,pend:PL.pend};else if(mode==='pt'||mode==='pb')c={t:'gstair',p:q,kind:mode==='pt'?'trapr':'trapb',p1:PL.p1,st:PL.st};
+  if(!c)return'';const r=plCmd(c);return r&&r.svg?`<g transform="translate(${t.ox} ${t.oy}) scale(${t.k})" pointer-events="none">${r.svg}</g>`:''}
+function plDel(){if(!PL.sel)return;plMut({t:'del',sel:PL.sel});PL.sel=null;render();props()}
+function plProps(){const og=document.querySelector('#tab-bed .og'),el0=$('b-props');og.classList.toggle('has-sel',!!PL.sel);if(!PL.sel){el0.innerHTML='';return}
+  const r=plCmd({t:'get',sel:PL.sel});if(!r||!r.it){el0.innerHTML='';return}const it=r.it,n=(id,l,v,m)=>`<label>${l} <input id="pl-${id}" type="number" min="${m||1}" step="1" value="${Math.round(v*10)/10}"></label>`;let h='';
+  if(PL.sel.t==='w')h=`<h2>Muur</h2>${n('len','Lengte (cm)',r.len)}${n('t','Dikte (cm)',it.t)}`;
+  else if(PL.sel.t==='o')h=`<h2>${it.kind==='raam'?'Raam':'Deur'}</h2>${n('w','Breedte (cm)',it.w,20)}${it.kind==='deur'?'<button id="pl-flip" type="button">Spiegelen</button> <button id="pl-side" type="button">Andere zijde</button>':''}`;
+  else h=`<h2>${it.kind==='bocht'?'Trap met bocht':'Rechte trap'}</h2>${n('w','Breedte (cm)',it.w,30)}${n('l',it.kind==='bocht'?'Lengte vlucht 1 (cm)':'Lengte (cm)',it.l,30)}${n('n','Aantal treden',it.n)}${it.kind==='bocht'?n('l2','Lengte vlucht 2 (cm)',it.l2,30)+n('n2','Treden vlucht 2',it.n2)+'<button id="pl-dir" type="button">Andere kant</button>':''}`;
+  el0.innerHTML=`<div class="bp">${h}<button id="pl-del" type="button">Verwijderen</button></div>`}
+$('b-props').addEventListener('change',e=>{const t=e.target;if(mode!=='ps'||!PL.sel||!t.id||t.id.indexOf('pl-')!==0)return;plMut({t:'set',sel:PL.sel,k:t.id.slice(3),v:t.value});render();props()});
+$('b-props').addEventListener('click',e=>{const t=e.target;if(mode!=='ps'||!PL.sel||!t.id||t.id.indexOf('pl-')!==0)return;if(t.id==='pl-del'){plDel();return}if(['pl-flip','pl-side','pl-dir'].includes(t.id)){plMut({t:'set',sel:PL.sel,k:t.id.slice(3)});render();props()}});
+cv.addEventListener('pointermove',e=>{if(!PL.drag)return;const p=plPt(toP(e)),D=PL.drag;try{localStorage.setItem(plKey(),D.raw)}catch(_){}plCmd({t:'move',sel:D.sel,dx:p.x-D.p0.x,dy:p.y-D.p0.y,p});D.moved=true;render()});
+const plEnd=()=>{if(PL.drag){if(!PL.drag.moved)undo.pop();PL.drag=null;render();props()}};
+cv.addEventListener('pointerup',plEnd);cv.addEventListener('pointercancel',plEnd);
+$('b-mat').onchange=$('b-mat').onchange=e=>{B.mat=e.target.value;B.dn=dnFit(B.dn,B.mat);const ws=[...sel].map(find).filter(x=>x&&x.pts);if(ws.length){pushU();ws.forEach(x=>{x.mat=B.mat;x.dn=dnFit(x.dn,x.mat)})}save();render()};
 $('b-dn').onchange=e=>{B.dn=dnP(e.target.value);const ws=[...sel].map(find).filter(x=>x&&x.pts);if(ws.length){pushU();ws.forEach(x=>x.dn=B.dn)}save();render()};
 $('b-plan').onchange=e=>{B.plan=e.target.checked;save();render()};
 $('b-planel').onchange=e=>{B.planel=e.target.checked;save();render()};
@@ -5259,6 +5378,7 @@ cv.addEventListener('pointerdown',e=>{
   if(mode==='place'&&armed){
     pushU();const q0=alignPos(armed,B.sz,rotA,p.x,p.y);{const mg=magOff([{key:armed,x:q0.x,y:q0.y,rot:rotA,sz:B.sz}],0,0);q0.x+=mg[0];q0.y+=mg[1]}const s={id:B.nid++,key:armed,x:q0.x,y:q0.y,rot:rotA,sz:B.sz,label:'',vals:(B.sl[armed].info||[]).map(r=>r.d||'')};pg().syms.push(s);autoName(s);autoTap(s);cutWire(s);resolve();save();render();return}
   if(mode==='text'){pushU();const t={id:B.nid++,x:snapG(p.x),y:snapG(p.y),s:'Tekst',z:18};pg().texts.push(t);sel=new Set([t.id]);mode='sel';save();render();symPal();setTimeout(()=>{const i=$('bp-tx');if(i){i.focus();i.select()}},30);return}
+  if(PLM.has(mode)){plDown(p,e);return}
   if(mode==='beh'){drag={k:'beh',x0:snapG(p.x),y0:snapG(p.y)};cv.setPointerCapture(e.pointerId);return}
   if(mode==='pot'){pushU();const g=pg(),side=p.y<PH/2?'t':'b',n=g.pots.filter(r=>r.side===side).length,r={id:B.nid++,side,off:30+n*30,name:POTN[g.pots.length%POTN.length]};g.pots.push(r);reorderPots(g,side);resolve();sel=new Set([r.id]);save();render();symPal();return}
   if(mode==='vp'){pushU();const q={id:B.nid++,x:snapG(p.x),y:snapG(p.y),v:1};pg().pps.push(q);save();render();return}
@@ -5328,7 +5448,7 @@ cv.addEventListener('pointermove',e=>{
     if(h.includes('n')){const r=b.y+b.h;b.y=Math.min(sy,r-10);b.h=r-b.y}else b.h=Math.max(10,sy-b.y);
     L('b-sy').innerHTML=pageInner(pg(),sel);ov();props()}return}
   if(drag&&(drag.k==='marq'||drag.k==='beh')){ov();return}
-  if(mode==='place'||mode==='wire'||wd)ov();
+  if(mode==='place'||mode==='wire'||wd||PLM.has(mode))ov();
 });
 function up(e){if(SIM.on){simUp();pan=null;drag=null;return}
   if(pan){pan=null;return}
@@ -5359,10 +5479,11 @@ document.addEventListener('keydown',e=>{
   if(e.key==='z'&&(e.ctrlKey||e.metaKey)&&!typingIn){e.preventDefault();doUndo();return}
   if((e.ctrlKey||e.metaKey)&&!typingIn){const k=e.key.toLowerCase();if(k==='c'){e.preventDefault();copySel();return}if(k==='x'){e.preventDefault();if(copySel())delSel();return}if(k==='v'){e.preventDefault();pasteClip();return}if(k==='d'){e.preventDefault();if(copySel())pasteClip();return}}
   if(typingIn)return;
+  if(e.code==='Space'&&mode==='pd'){e.preventDefault();PL.flip=PL.flip?0:1;ov();return}
   if(e.code==='Space'&&wd&&mode==='wire'){e.preventDefault();wd.alt=(wd.alt||0)+1;ov();return}
   if(e.code==='Space'){e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
     if(mode==='place'){rotA=(rotA+90)%360;ov()}else if(sel.size)rotSel();else if(hovId!=null&&pg().syms.concat(pg().pps||[]).some(x=>x.id===hovId)){sel=new Set([hovId]);rotSel()}return}
-  if(e.key==='Delete'||e.key==='Backspace'){if(sel.size){e.preventDefault();delSel()}return}
+  if(e.key==='Delete'||e.key==='Backspace'){if(mode==='ps'&&PL.sel){e.preventDefault();plDel();return}if(sel.size){e.preventDefault();delSel()}return}
   if(e.key==='Enter'&&wd){endWire();return}
   if(e.key==='Escape'){if(wd){endWire()}else if(mode!=='sel'||sel.size){setMode('sel')}return}
   if(e.key==='r'||e.key==='R'){if(mode==='place'){rotA=(rotA+90)%360;ov()}else rotSel()}
@@ -5516,7 +5637,7 @@ inp.onchange=()=>{const fl=inp.files[0];if(!fl)return;const rd=new FileReader();
 (()=>{
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const KEYS=['eendraad-v1','situatie-v1','legende-v1','print-v1','bedrading-v1','pneumatica-v1','pneumatica-el-v1','sanitair-v1','sanitair-afvoer-v1'];
+const KEYS=['eendraad-v1','situatie-v1','legende-v1','print-v1','bedrading-v1','pneumatica-v1','pneumatica-el-v1','sanitair-v1','sanitair-afvoer-v1','sanitair-plan-v1','sanitair-afvoer-plan-v1'];
 const DKX={b:'bedrading-v1',p:'pneumatica-v1',e:'pneumatica-el-v1',w:'sanitair-v1',a:'sanitair-afvoer-v1'};
 const MK='flux-meta-v1',EK='flux-eigen-v1',RK='flux-recent-v1',PK='flux-prj-';
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){return v===undefined?null:false}};
