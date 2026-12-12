@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="nl">
 <head>
+<script>(function(){try{var q=new URLSearchParams(location.search),w=(q.get("w")||"").replace(/[^0-9a-z]/gi,"");window.__ws=w;if(!w)return;
+var P=["eendraad-v1","situatie-v1","legende-v1","print-v1","bedrading-v1","pneumatica-v1","pneumatica-el-v1","sanitair-v1","sanitair-afvoer-v1","sanitair-plan-v1","sanitair-afvoer-plan-v1","ventilatie-v1","ventilatie-plan-v1","maattekening-v1","projnaam-v1","flux-meta-v1"];
+var pre="w"+w+"~",map=function(k){return P.indexOf(k)>=0?pre+k:k};
+var g=Storage.prototype.getItem,s=Storage.prototype.setItem,r=Storage.prototype.removeItem;
+Storage.prototype.getItem=function(k){return g.call(this,this===localStorage?map(k):k)};
+Storage.prototype.setItem=function(k,v){return s.call(this,this===localStorage?map(k):k,v)};
+Storage.prototype.removeItem=function(k){return r.call(this,this===localStorage?map(k):k)};
+if(q.get("fresh")){P.forEach(function(k){try{r.call(localStorage,pre+k)}catch(e){}});q.delete("fresh");history.replaceState(null,"",location.pathname+"?"+q.toString()+location.hash)}
+}catch(e){}})()</script>
 <script>try{document.documentElement.setAttribute("data-tegels",localStorage.getItem("flux-tegels-v1")||"twee")}catch(e){document.documentElement.setAttribute("data-tegels","twee")}</script>
 <script>try{if(localStorage.getItem("flux-wit-v1")==="1")document.documentElement.setAttribute("data-wit","1")}catch(e){}</script>
 <script>try{var __s=localStorage.getItem("flux-stijl-v1");if(__s===null)__s="nacht";if(__s&&__s!=="klassiek")document.documentElement.setAttribute("data-stijl",__s)}catch(e){var __s0=1;document.documentElement.setAttribute("data-stijl","nacht")}</script>
@@ -9,7 +18,7 @@
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="357">
+<meta name="app-version" content="359">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -538,7 +547,7 @@ main:has(#tab-sch:not([hidden])) .tabs button,main:has(#tab-bed:not([hidden])) .
 #start #h-prj{margin:0 auto 6px;max-width:980px;border-radius:18px}
 .big{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 @media(max-width:760px){.big{grid-template-columns:1fr}}
-.tile{position:relative;text-align:left;border:0;color:#fff;border-radius:22px;padding:26px;min-height:210px;display:flex;flex-direction:column;gap:6px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,80,.18);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.tile{position:relative;text-align:left;border:0;color:#fff;border-radius:22px;padding:26px;min-height:calc(210px*var(--tz,1));display:flex;flex-direction:column;gap:6px;overflow:hidden;box-shadow:0 8px 24px rgba(20,40,80,.18);transition:transform .2s,box-shadow .2s;cursor:pointer}
 .tile:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(20,40,80,.3)}
 .tile .bd{width:54px;height:54px;border-radius:16px;padding:12px;margin-bottom:8px;background:rgba(255,255,255,.2);color:#fff}
 .tile b{font-size:21px;max-width:60%}.tile>span{color:rgba(255,255,255,.9);max-width:55%;font-size:14.5px}
@@ -849,6 +858,7 @@ html[data-stijl="zon"] .stk:hover{box-shadow:0 0 0 2px #f5a524!important}
 .stc2 .pv i{display:block}.stc2 .pv .mid{display:grid;grid-template-columns:16px 1fr}
 .stc2 .pv .mid b{display:block}.stc2 .pv .cv{position:relative}.stc2 .pv .cv u{position:absolute;right:6px;bottom:5px;width:18px;height:8px;border-radius:4px;display:block}
 .stc2 b.n{font-size:14px;font-weight:600}.stc2 span.s{font-size:12px;color:var(--mute);line-height:1.3}
+.tabs #t-new{padding:0 10px!important;display:inline-flex;align-items:center}.tabs #t-new svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#t-ws{font-size:12px;font-weight:700;padding:2px 9px;border-radius:9px;background:var(--acc,#6366f1);color:#fff;align-self:center}#t-ws[hidden]{display:none}
 .tabs #t-set{padding:0 10px!important;display:inline-flex;align-items:center}.tabs #t-set svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* ===== Home: vaste Middernacht-look + tegelgrootte ===== */
@@ -857,21 +867,32 @@ html[data-stijl] #start button.sec,html[data-stijl] #start .hstrip button,html[d
 html[data-stijl] #start .hc{border-radius:14px;background:#141a30;border:1px solid #263056;box-shadow:none}
 html[data-stijl] #start input,html[data-stijl] #start textarea{border-radius:6px}
 html[data-tegels="vier"] #start .stw{max-width:1100px}html[data-tegels="vier"] .big{grid-template-columns:repeat(4,1fr);gap:14px}
-html[data-tegels="vier"] .tile{min-height:190px;padding:18px;border-radius:18px}html[data-tegels="vier"] .tile b{font-size:17px;max-width:100%}html[data-tegels="vier"] .tile>span{font-size:13px;max-width:100%}
+html[data-tegels="vier"] .tile{min-height:calc(190px*var(--tz,1));padding:18px;border-radius:18px}html[data-tegels="vier"] .tile b{font-size:17px;max-width:100%}html[data-tegels="vier"] .tile>span{font-size:13px;max-width:100%}
 html[data-tegels="vier"] .tile .bd{width:44px;height:44px;padding:10px}html[data-tegels="vier"] .tile .art{width:70px;height:60px;right:10px;top:12px;bottom:auto;opacity:.55}
 html[data-tegels="vier"] #start h1{font-size:28px;margin-top:36px}
 @media(max-width:900px){html[data-tegels="vier"] .big{grid-template-columns:repeat(2,1fr)}html[data-tegels="twee"] #st-set{grid-column:auto}}
 html[data-tegels="twee"] #start .stw{max-width:860px}html[data-tegels="twee"] .big{gap:14px}
-html[data-tegels="twee"] .tile{min-height:128px;padding:18px 20px;border-radius:18px}html[data-tegels="twee"] .tile b{font-size:18px;max-width:62%}html[data-tegels="twee"] .tile>span{font-size:13px;max-width:58%}
+html[data-tegels="twee"] .tile{min-height:calc(128px*var(--tz,1));padding:18px 20px;border-radius:18px}html[data-tegels="twee"] .tile b{font-size:18px;max-width:62%}html[data-tegels="twee"] .tile>span{font-size:13px;max-width:58%}
 html[data-tegels="twee"] .tile .bd{width:40px;height:40px;padding:9px;margin-bottom:4px}html[data-tegels="twee"] .tile .art{width:96px;height:84px;right:16px;bottom:14px}html[data-tegels="twee"] .tile .st{padding-top:6px}
 html[data-tegels="twee"] #start h1{font-size:28px;margin-top:26px}
 html[data-tegels="balken"] #start .stw{max-width:900px}html[data-tegels="balken"] .big{grid-template-columns:1fr;gap:10px}
-html[data-tegels="balken"] .tile{min-height:0;height:84px;padding:0 26px 0 96px;border-radius:16px;justify-content:center;gap:0}
+html[data-tegels="balken"] .tile{min-height:0;height:calc(84px*var(--tz,1));padding:0 26px 0 96px;border-radius:16px;justify-content:center;gap:0}
 html[data-tegels="balken"] .tile .bd{position:absolute;left:22px;top:17px;width:50px;height:50px;margin:0}
 html[data-tegels="balken"] .tile b{font-size:18px;max-width:55%}html[data-tegels="balken"] .tile>span{font-size:13px;max-width:55%}
 html[data-tegels="balken"] .tile .st{position:absolute;right:150px;top:30px;margin:0;padding:0}
 html[data-tegels="balken"] .tile .art{width:70px;height:60px;right:22px;bottom:12px}
 html[data-tegels="balken"] #start h1{font-size:28px;margin-top:26px}
+html[data-tgr="klein"]{--tz:.78}html[data-tgr="groot"]{--tz:1.3}
+html[data-tgr="klein"] .tile b{font-size:15px!important}html[data-tgr="klein"] .tile>span{font-size:11.5px!important}html[data-tgr="klein"] .tile .bd{width:34px!important;height:34px!important;padding:7px!important}
+html[data-tgr="groot"] .tile b{font-size:23px!important}html[data-tgr="groot"] .tile>span{font-size:15px!important}
+html[data-tgr="groot"][data-tegels="balken"] .tile .bd{top:calc((100% - 50px)/2)!important}html[data-tgr="klein"][data-tegels="balken"] .tile .bd{top:calc((100% - 34px)/2)!important}
+.tgx{margin-top:14px}.tgx h4{margin:12px 0 6px;font-size:14px}
+.tgx .sz{display:flex;gap:8px;flex-wrap:wrap}.tgx .sz button{padding:7px 16px;border-radius:999px;border:2px solid var(--line);background:var(--panel);cursor:pointer;font:inherit;color:inherit}.tgx .sz button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.tgx .rw{display:flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;margin:5px 0;background:var(--panel)}
+.tgx .rw .nm{flex:1;min-width:90px;font-weight:600;font-size:14px}
+.tgx .sw{display:flex;gap:5px;flex-wrap:wrap}.tgx .sw i{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;display:block}.tgx .sw i[aria-pressed=true]{border-color:var(--text,#fff);box-shadow:0 0 0 2px var(--acc)}
+.tgx .mv{display:flex;gap:4px}.tgx .mv button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:inherit;font:inherit}.tgx .mv button:disabled{opacity:.35;cursor:default}
+.tgx .rs{margin-top:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;color:inherit;font:inherit}
 .tgl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:6px}
 .tgl .stc2 .pv{display:block;height:74px;padding:8px;background:#0b1020}
 .tgl .pv i{display:block;border-radius:4px}
@@ -932,7 +953,7 @@ html[data-wit] #scv,html[data-wit] #ocv,html[data-wit] #bcv,html[data-wit] #cv{c
 <symbol id="i-set" viewBox="0 0 48 48"><path d="M5 12h38M5 24h38M5 36h38" opacity=".35"/><g class="s1"><circle cx="14" cy="12" r="4.5" fill="var(--hk,#fff)"/></g><g class="s2"><circle cx="26" cy="24" r="4.5" fill="var(--hk,#fff)"/></g><g class="s3"><circle cx="18" cy="36" r="4.5" fill="var(--hk,#fff)"/></g></symbol>
 </defs></svg>
   <div class="stw">
-    <div class="hstrip"><svg class="slogo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#101418"/><g transform="translate(60 60) scale(.8) translate(-60 -68)"><path d="M60 70L106 92L60 114L14 92z" fill="#4b535d" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 54L106 76L60 98L14 76z" fill="#8a929c" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 38L106 60L60 82L14 60z" fill="#ffffff" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 22L106 44L60 66L14 44z" fill="#ffd34d" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(.46 .22 -.46 .22 60 22)"><path d="M25 0V100M0 25H100" stroke="#eab92b" stroke-width="2.4"/><path d="M50 0V100M0 50H100" stroke="#eab92b" stroke-width="2.4"/><path d="M75 0V100M0 75H100" stroke="#eab92b" stroke-width="2.4"/><path d="M25 78V55H75V25" fill="none" stroke="#101418" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="78" r="9" fill="#ffffff"/><circle cx="75" cy="25" r="9" fill="#38b6ff"/></g></g></svg><input class="hn" id="h-sn" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Naamloos project" title="Klik om de naam van het project te wijzigen" aria-label="Projectnaam"><span class="mute" id="h-sk"></span><span class="sp"></span><span class="ok" id="h-ok"></span><button type="button" id="h-pg" class="sec" aria-expanded="false">Projectgegevens</button><button type="button" id="h-open" class="sec">Openen…</button><button type="button" id="h-new" class="sec">Nieuw project</button><button type="button" id="h-back" class="sec" hidden>Verder tekenen</button></div>
+    <div class="hstrip"><svg class="slogo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#101418"/><g transform="translate(60 60) scale(.8) translate(-60 -68)"><path d="M60 70L106 92L60 114L14 92z" fill="#4b535d" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 54L106 76L60 98L14 76z" fill="#8a929c" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 38L106 60L60 82L14 60z" fill="#ffffff" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><path d="M60 22L106 44L60 66L14 44z" fill="#ffd34d" stroke="#101418" stroke-width="3" stroke-linejoin="round"/><g transform="matrix(.46 .22 -.46 .22 60 22)"><path d="M25 0V100M0 25H100" stroke="#eab92b" stroke-width="2.4"/><path d="M50 0V100M0 50H100" stroke="#eab92b" stroke-width="2.4"/><path d="M75 0V100M0 75H100" stroke="#eab92b" stroke-width="2.4"/><path d="M25 78V55H75V25" fill="none" stroke="#101418" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="78" r="9" fill="#ffffff"/><circle cx="75" cy="25" r="9" fill="#38b6ff"/></g></g></svg><input class="hn" id="h-sn" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Naamloos project" title="Klik om de naam van het project te wijzigen" aria-label="Projectnaam"><span class="mute" id="h-sk"></span><span class="sp"></span><span class="ok" id="h-ok"></span><button type="button" id="h-pg" class="sec" aria-expanded="false">Projectgegevens</button><button type="button" id="h-open" class="sec">Openen…</button><button type="button" id="h-new" class="sec">Nieuw project</button><button type="button" id="h-win" class="sec" title="Open een tweede venster met een eigen project">Nieuw venster</button><button type="button" id="h-back" class="sec" hidden>Verder tekenen</button></div>
     <section class="hc" id="h-prj" hidden>
       <div class="hk">
         <label class="hl w2">Projectnaam<input id="h-naam" maxlength="60" autocomplete="off" placeholder="Naamloos project"></label>
@@ -978,8 +999,9 @@ html[data-wit] #scv,html[data-wit] #ocv,html[data-wit] #bcv,html[data-wit] #cv{c
     <div class="stg" id="in-stg"></div>
     <label class="chk" style="margin:12px 0 0"><input type="checkbox" id="in-wit"> Tekenvelden altijd wit, ook in donkere stijlen</label>
     <h3 style="margin-top:22px">Tegels op het startscherm</h3>
-    <p class="mute">Kies hoe groot de tegels op het startscherm zijn. Het startscherm zelf houdt altijd zijn vaste donkere stijl.</p>
+    <p class="mute">Kies de indeling, grootte, volgorde en kleur van de tegels op het startscherm. Het startscherm zelf houdt altijd zijn vaste donkere stijl.</p>
     <div class="tgl" id="in-tgl"></div>
+    <div class="tgx" id="in-tgx"></div>
     <h3 style="margin-top:22px">Programma</h3>
     <div class="irow"><div><b>Versie</b><span id="t-ver" class="mute"></span></div><span class="ib2"><button id="t-chk" type="button" hidden>Controleren op updates</button><button id="t-upd" type="button" hidden title="Laad een nieuw programmabestand (index.html) om het Windows-programma bij te werken">Bijwerken</button></span></div>
     <p class="mute" id="t-chk-m" aria-live="polite" hidden style="margin:6px 0 0"></p>
@@ -1016,7 +1038,7 @@ html[data-wit] #scv,html[data-wit] #ocv,html[data-wit] #bcv,html[data-wit] #cv{c
   </div>
 </dialog>
 <main>
-  <nav class="tabs" aria-label="Onderdelen"><button id="t-sym" title="Open de symbolenbibliotheek">Symbolen</button><button id="t-sch">Eendraadsschema</button><button id="t-sit">Situatieschema</button><button id="t-leg">Legende</button><button id="t-bed">Schema</button><button id="t-inv">Inventaris</button><button id="t-afv">Uitvoeringsplan afvoer</button><button id="t-3d">3D weergave</button><button id="t-deb">Debieten</button><button id="t-mt">Maattekening</button><button id="t-mt3">3D geplooid</button><button id="t-el">Elektrisch schema</button><button id="t-prn">Afdrukken</button><button id="t-home"></button><span id="t-sav" aria-live="polite"></span><button id="t-set" title="Instellingen" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
+  <nav class="tabs" aria-label="Onderdelen"><button id="t-sym" title="Open de symbolenbibliotheek">Symbolen</button><button id="t-sch">Eendraadsschema</button><button id="t-sit">Situatieschema</button><button id="t-leg">Legende</button><button id="t-bed">Schema</button><button id="t-inv">Inventaris</button><button id="t-afv">Uitvoeringsplan afvoer</button><button id="t-3d">3D weergave</button><button id="t-deb">Debieten</button><button id="t-mt">Maattekening</button><button id="t-mt3">3D geplooid</button><button id="t-el">Elektrisch schema</button><button id="t-prn">Afdrukken</button><button id="t-home"></button><span id="t-sav" aria-live="polite"></span><span id="t-ws" hidden></span><button id="t-new" title="Nieuw venster: open een tweede project naast dit venster" aria-label="Nieuw venster"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="1.5"/><path d="M7 21h14V9M10 11v4M8 13h4"/></svg></button><button id="t-set" title="Instellingen" aria-label="Instellingen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></nav>
 
   <section id="tab-sch" hidden>
     <div class="stool">
@@ -6684,8 +6706,43 @@ $('in-tgl').innerHTML=TG.map(t=>`<button type="button" class="stc2" data-id="${t
 $('in-tgl').onclick=e=>{const b=e.target.closest('.stc2');if(b)tapply(b.dataset.id)};
 {const w=$('in-wit');try{w.checked=localStorage.getItem('flux-wit-v1')==='1'}catch(e){}
  w.onchange=()=>{const on=w.checked;if(on)document.documentElement.setAttribute('data-wit','1');else document.documentElement.removeAttribute('data-wit');try{localStorage.setItem('flux-wit-v1',on?'1':'0')}catch(e){}}}
+
+{const NAMES={'st-huis':'Woning & installatie','st-pneu':'Pneumatiek','st-bed':'Bedrading','st-san':'Sanitair','st-ven':'Ventilatie','st-mt':'Maattekening','st-prn':'Afdrukken','st-set':'Instellingen'};
+const DEF=Object.keys(NAMES);
+const GR=[['#f59e0b','#ef4444'],['#2563eb','#06b6d4'],['#16a34a','#84cc16'],['#7c3aed','#ec4899'],['#334155','#6366f1'],['#0ea5e9','#14b8a6'],['#10b981','#0ea5e9'],['#e11d48','#f97316'],['#0f766e','#22d3ee'],['#475569','#94a3b8']];
+const gr=i=>`linear-gradient(135deg,${GR[i][0]},${GR[i][1]})`;
+let T={size:'normaal',order:DEF.slice(),col:{}};
+try{const o=JSON.parse(localStorage.getItem('flux-tegels2-v1')||'null');if(o){if(['klein','normaal','groot'].includes(o.size))T.size=o.size;if(Array.isArray(o.order))T.order=o.order.filter(x=>DEF.includes(x));if(o.col&&typeof o.col==='object')T.col=o.col}}catch(e){}
+DEF.forEach(x=>{if(!T.order.includes(x))T.order.push(x)});
+const sv=()=>{try{localStorage.setItem('flux-tegels2-v1',JSON.stringify(T))}catch(e){}};
+function ap(){const big=document.querySelector('.big');
+  if(T.size==='normaal')document.documentElement.removeAttribute('data-tgr');else document.documentElement.setAttribute('data-tgr',T.size);
+  if(big)T.order.forEach(id=>{const b=document.getElementById(id);if(b)big.appendChild(b)});
+  DEF.forEach(id=>{const b=document.getElementById(id);if(!b)return;const c=T.col[id];b.style.background=(c!=null&&GR[c])?gr(c):''})}
+function ui(){const h=$('in-tgx');if(!h)return;
+  const nat={ 'st-huis':0,'st-pneu':1,'st-bed':2,'st-san':5,'st-ven':0,'st-mt':6,'st-prn':4,'st-set':3};
+  h.innerHTML='<h4>Grootte van de tegels</h4><div class="sz">'+[['klein','Klein'],['normaal','Normaal'],['groot','Groot']].map(a=>`<button type="button" data-sz="${a[0]}" aria-pressed="${T.size===a[0]}">${a[1]}</button>`).join('')+'</div>'
+  +'<h4>Volgorde en kleur</h4>'+T.order.map((id,i)=>{const cur=T.col[id];return `<div class="rw" data-id="${id}"><span class="nm">${NAMES[id]}</span><span class="sw">${GR.map((g,k)=>`<i data-c="${k}" title="Kleur ${k+1}" style="background:${gr(k)}" aria-pressed="${cur===k}"></i>`).join('')}</span><span class="mv"><button type="button" data-mv="-1" aria-label="Omhoog"${i===0?' disabled':''}>↑</button><button type="button" data-mv="1" aria-label="Omlaag"${i===T.order.length-1?' disabled':''}>↓</button></span></div>`}).join('')
+  +'<button type="button" class="rs" id="in-tgr">Standaard herstellen</button>'}
+$('in-tgx').onclick=e=>{const t=e.target;let b;
+  if(b=t.closest('[data-sz]'))T.size=b.dataset.sz;
+  else if(b=t.closest('[data-mv]')){const id=b.closest('.rw').dataset.id,i=T.order.indexOf(id),j=i+(+b.dataset.mv);if(j<0||j>=T.order.length)return;T.order.splice(i,1);T.order.splice(j,0,id)}
+  else if(b=t.closest('[data-c]')){const id=b.closest('.rw').dataset.id,k=+b.dataset.c;if(T.col[id]===k)delete T.col[id];else T.col[id]=k}
+  else if(t.closest('#in-tgr')){T={size:'normaal',order:DEF.slice(),col:{}}}
+  else return;
+  sv();ap();ui()};
+ap();ui();window.__tegels={get T(){return T},ap}}
 window.__stijl={apply,list:()=>ST.map(t=>t.id)};
 })();
 </script>
+<script>(function(){const $=id=>document.getElementById(id),ws=window.__ws||'';
+if(ws){const b=$('t-ws');if(b){b.textContent='Venster '+ws;b.hidden=false}}
+function nextId(){for(let n=2;n<100;n++){let used=false;try{used=localStorage.getItem('flux-ws-open-'+n)!==null||Object.keys(localStorage).some(k=>k.indexOf('w'+n+'~')===0)}catch(e){}if(!used)return n}return Date.now()%100000}
+$('h-win').onclick=()=>$('t-new').click();
+$('t-new').onclick=()=>{try{if(window.tekentool&&window.tekentool.newWindow){window.tekentool.newWindow();return}}catch(e){}
+ const base=location.href.split('?')[0].split('#')[0],id=nextId(),w=window.open(base+'?w='+id+'&fresh=1','_blank');
+ if(!w){const t=$('flux-toast')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'flux-toast'}));t.textContent='Het nieuwe venster werd geblokkeerd: sta pop-ups toe voor deze pagina.';t.hidden=false;setTimeout(()=>{t.hidden=true},4500)}};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&(e.key==='N'||e.key==='n')){e.preventDefault();$('t-new').click()}});
+})()</script>
 </body>
 </html>
