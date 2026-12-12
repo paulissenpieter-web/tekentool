@@ -18,7 +18,7 @@ if(q.get("fresh")){P.forEach(function(k){try{r.call(localStorage,pre+k)}catch(e)
 <title>Flux</title>
 <!-- compat: <title>Tekentool</title> (oudere versies van het programma controleren hierop bij het bijwerken) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%23101418%22/%3E%3Cg transform=%22translate%2860 60%29 scale%28.8%29 translate%28-60 -68%29%22%3E%3Cpath d=%22M60 70L106 92L60 114L14 92z%22 fill=%22%234b535d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 54L106 76L60 98L14 76z%22 fill=%22%238a929c%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 38L106 60L60 82L14 60z%22 fill=%22%23ffffff%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M60 22L106 44L60 66L14 44z%22 fill=%22%23ffd34d%22 stroke=%22%23101418%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22matrix%28.46 .22 -.46 .22 60 22%29%22%3E%3Cpath d=%22M25 0V100M0 25H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M50 0V100M0 50H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M75 0V100M0 75H100%22 stroke=%22%23eab92b%22 stroke-width=%222.4%22/%3E%3Cpath d=%22M25 78V55H75V25%22 fill=%22none%22 stroke=%22%23101418%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2225%22 cy=%2278%22 r=%229%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2275%22 cy=%2225%22 r=%229%22 fill=%22%2338b6ff%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
-<meta name="app-version" content="360">
+<meta name="app-version" content="361">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
 <style>
 .cvis{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;color:var(--mute);margin:-2px 0 10px}.cvis label{display:flex;gap:5px;align-items:center;margin:0;color:var(--ink)}.cvis input{margin:0}
@@ -1092,6 +1092,8 @@ html[data-wit] #scv,html[data-wit] #ocv,html[data-wit] #bcv,html[data-wit] #cv{c
     <div class="stool">
       <button id="o-sel" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.5 1.5L9.5 19z"/></svg>Selecteren</button>
       <button id="o-del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Verwijderen</button>
+      <button id="o-cp" title="Kopieer de selectie (Ctrl+C)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Kopiëren</button>
+      <button id="o-ps" title="Plak de gekopieerde selectie (Ctrl+V)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="1"/><path d="M9 5V3h6v2M9 11h6M9 15h6"/></svg>Plakken</button>
       <button id="o-un"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Ongedaan maken</button>
       <button id="o-zr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/></svg>Zoom herstellen</button>
       <button id="o-bgb" title="Voer een plattegrond in als onderlegger: afbeelding, PDF of DXF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h8v10M11 14h10"/></svg>Plattegrond</button><input type="file" id="o-bgf" accept=".png,.jpg,.jpeg,.gif,.webp,.svg,.pdf,.dxf,.dwg,image/*,application/pdf" hidden>
@@ -3974,6 +3976,9 @@ cv.addEventListener('pointerdown',e=>{
   if(hd&&sel&&sel.t==='w'){const w=byId(M.walls,sel.id),end=+hd.dataset.h;drag={k:'end',w,end,pts:coin([[end===1?w.x1:w.x2,end===1?w.y1:w.y2]]),moved:false};return}
   if(it){
     const key=it.dataset.t+it.dataset.id;
+    if(e.shiftKey){const cur=new Set(multi);if(!cur.size&&sel)cur.add(sel.t+sel.id);if(cur.has(key))cur.delete(key);else cur.add(key);multi.clear();sel=null;
+      if(cur.size===1){const k=[...cur][0];sel={t:k[0],id:+k.slice(1)}}else cur.forEach(k=>multi.add(k));
+      msg(cur.size>1?cur.size+' onderdelen geselecteerd (Shift+klik om toe te voegen of weg te halen).':'');refresh();return}
     if(multi.size>1&&multi.has(key)){
       const pts=[],sts=[];
       multi.forEach(k=>{const id=+k.slice(1);if(k[0]==='w'){const w=byId(M.walls,id);if(w)coin([[w.x1,w.y1],[w.x2,w.y2]]).forEach(c=>{if(!pts.some(q=>q.w===c.w&&q.e===c.e))pts.push(c)})}else if(k[0]==='s'){const s=byId(M.stairs,id);if(s)sts.push({s,ox:s.x,oy:s.y})}else if(k[0]==='y'){const s=byId(M.syms,id);if(s)sts.push({s,ox:s.x,oy:s.y})}else if(k[0]==='t'){const s=byId(TX(),id);if(s)sts.push({s,ox:s.x,oy:s.y})}});
@@ -4045,6 +4050,32 @@ cv.addEventListener('contextmenu',e=>{e.preventDefault();
 cv.addEventListener('wheel',e=>{e.preventDefault();const p=toW(e),f=e.deltaY>0?1.15:1/1.15,nw=clamp(view.w*f,80,PW()*8);const g=nw/view.w;
   view.x=p.x-(p.x-view.x)*g;view.y=p.y-(p.y-view.y)*g;view.w=nw;setView();draw();bar()},{passive:false});
 
+/* ---- kopiëren en plakken (meerdere onderdelen) ---- */
+let CLS=null,pasteS=0;
+function selKeysS(){return multi.size?[...multi]:(sel?[sel.t+sel.id]:[])}
+function copyS(){
+  const ks=selKeysS();if(!ks.length){msg('Selecteer eerst iets om te kopiëren (sleep een kader of Shift+klik).');return false}
+  const has=t=>new Set(ks.filter(k=>k[0]===t).map(k=>+k.slice(1))),W=has('w'),O=has('o'),S=has('s'),Y=has('y'),T=has('t');
+  const c={walls:M.walls.filter(w=>W.has(w.id)),stairs:M.stairs.filter(x=>S.has(x.id)),syms:M.syms.filter(x=>Y.has(x.id)),texts:TX().filter(x=>T.has(x.id))};
+  c.ops=M.ops.filter(o=>W.has(o.wall));
+  const n=c.walls.length+c.ops.length+c.stairs.length+c.syms.length+c.texts.length;
+  if(!n){msg('Een los deur of raam kopieer je door de muur mee te selecteren.');return false}
+  CLS=JSON.stringify(c);pasteS=0;msg(n+(n===1?' onderdeel':' onderdelen')+' gekopieerd. Plak met Ctrl+V of de knop Plakken.');return true}
+function pasteSel(){
+  if(!CLS){msg('Er is niets gekopieerd.');return}
+  const c=JSON.parse(CLS);pasteS++;const d=gs()*pasteS;push();
+  if(tool!=='sel')setTool('sel');
+  const keys=[],mp={};
+  c.walls.forEach(w=>{const id=M.nid++;mp[w.id]=id;w.id=id;w.x1+=d;w.y1+=d;w.x2+=d;w.y2+=d;M.walls.push(w);keys.push('w'+id)});
+  c.ops.forEach(o=>{if(mp[o.wall]==null)return;o.wall=mp[o.wall];o.id=M.nid++;M.ops.push(o)});
+  c.stairs.forEach(x=>{x.id=M.nid++;x.x+=d;x.y+=d;M.stairs.push(x);keys.push('s'+x.id)});
+  c.syms.forEach(x=>{x.id=M.nid++;x.x+=d;x.y+=d;M.syms.push(x);keys.push('y'+x.id)});
+  c.texts.forEach(x=>{x.id=M.nid++;x.x+=d;x.y+=d;TX().push(x);keys.push('t'+x.id)});
+  multi.clear();sel=null;
+  if(keys.length===1)sel={t:keys[0][0],id:+keys[0].slice(1)};else keys.forEach(k=>multi.add(k));
+  fixOps();save();msg(keys.length>1?keys.length+' onderdelen geplakt.':'Geplakt.');refresh()}
+$('o-cp').onclick=copyS;$('o-ps').onclick=pasteSel;
+window.__sitCp={copy:copyS,paste:pasteSel};
 function rotSym(){
   const y=byId(M.syms,sel.id);if(!y)return;push();const d=M.sl[y.key],xr=((y.xr||0)+90)%360;
   const ws=d&&d.wall?wallSnap({x:y.x,y:y.y},d,y.sz,xr):null;
@@ -4060,6 +4091,8 @@ document.addEventListener('keydown',e=>{
       if(L>0&&!isNaN(A)){typed={L,A};const q=fromTyped();const p={x:rnd(q.x,2),y:rnd(q.y,2)};if(addWall(ds,p)){ds=p}typed=null;document.activeElement.blur();refresh()}
       e.preventDefault()}
     return}
+  if((e.ctrlKey||e.metaKey)&&(e.key==='c'||e.key==='C'||e.key==='x'||e.key==='X')){e.preventDefault();if(copyS()&&/x/i.test(e.key))delSel();return}
+  if((e.ctrlKey||e.metaKey)&&(e.key==='v'||e.key==='V')){e.preventDefault();pasteSel();return}
   if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();delSel()}
   else if(e.key==='Escape'){if(ds||pend){ds=null;pend=null;typed=null;msg('');refresh()}else if(multi.size){multi.clear();refresh()}else if(tool!=='sel')setTool('sel');else{sel=null;refresh()}}
   else if(e.key===' '){
